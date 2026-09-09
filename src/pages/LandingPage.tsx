@@ -236,6 +236,14 @@ const TEAM = [
     linkedin: "https://www.linkedin.com/in/calebsakala",
     twitter: "https://x.com/bytecaleb",
   },
+  {
+    name: "Zaydaan Mahomed",
+    role: "Director · Strategy & Growth",
+    bio: "Zaydaan is a founder and director with close to a decade building ventures across technology, mining, and services. He founded and leads ZAR Miners and has held director and commercial leadership roles across South Africa, with deep experience in blockchain, digital assets, and operations. He brings a builder's instinct for turning emerging technology into working businesses.",
+    image: "/static/images/team/zaydaan.jpg",
+    linkedin: "https://www.linkedin.com/in/zaydaan-mahomed-91000a72",
+    twitter: "",
+  },
 ];
 
 const SectionRule = () => (
@@ -817,7 +825,7 @@ const LandingPage = () => {
               ))}
             </div>
 
-            <div className="mt-14 grid gap-6 md:grid-cols-2">
+            <div className="mt-10 grid gap-6 sm:mt-14 md:grid-cols-3">
               {TEAM.map((member, i) => (
                 <Reveal key={member.name} delay={i * 0.12}>
                   <div className="h-full rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
@@ -832,9 +840,11 @@ const LandingPage = () => {
                         <a href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex items-center justify-center rounded-full border border-border p-2.5 text-muted-foreground transition-colors hover:border-teal/30 hover:text-teal">
                           <Linkedin className="h-4 w-4" />
                         </a>
-                        <a href={member.twitter} target="_blank" rel="noopener noreferrer" aria-label="X" className="inline-flex items-center justify-center rounded-full border border-border p-2.5 text-muted-foreground transition-colors hover:border-teal/30 hover:text-teal">
-                          <Twitter className="h-4 w-4" />
-                        </a>
+                        {member.twitter && (
+                          <a href={member.twitter} target="_blank" rel="noopener noreferrer" aria-label="X" className="inline-flex items-center justify-center rounded-full border border-border p-2.5 text-muted-foreground transition-colors hover:border-teal/30 hover:text-teal">
+                            <Twitter className="h-4 w-4" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
