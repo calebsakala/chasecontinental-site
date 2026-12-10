@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import LandingPage from "./pages/LandingPage";
 
 const BlogPage = lazy(() => import("./pages/BlogPage"));
@@ -32,8 +33,6 @@ const DeterministicBlueprint = lazy(
 const FiveDayPilotChallenge = lazy(
   () => import("./pages/resources/FiveDayPilotChallenge"),
 );
-const CcidCaseStudy = lazy(() => import("./pages/resources/CcidCaseStudy"));
-const HeinekenCaseStudy = lazy(() => import("./pages/resources/HeinekenCaseStudy"));
 const NeutralVsProprietaryScorecard = lazy(
   () => import("./pages/resources/NeutralVsProprietaryScorecard"),
 );
@@ -63,6 +62,7 @@ const App = () => (
     <Sonner />
     <BrowserRouter>
       <ScrollToTop />
+      <ErrorBoundary>
       <Suspense fallback={routeFallback}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
@@ -105,14 +105,6 @@ const App = () => (
             element={<FiveDayPilotChallenge />}
           />
           <Route
-            path="/resources/ccid-case-study"
-            element={<CcidCaseStudy />}
-          />
-          <Route
-            path="/resources/heineken-case-study"
-            element={<HeinekenCaseStudy />}
-          />
-          <Route
             path="/resources/neutral-vs-proprietary-scorecard"
             element={<NeutralVsProprietaryScorecard />}
           />
@@ -132,6 +124,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      </ErrorBoundary>
     </BrowserRouter>
   </TooltipProvider>
 );

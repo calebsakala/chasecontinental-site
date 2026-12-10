@@ -1,19 +1,21 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ArrowRight, CheckSquare, Calculator, BookOpen, Activity, Layers, Shield, FileText, Zap, FileBarChart, Scale, ShoppingCart, User, Leaf } from "lucide-react";
+import { ArrowRight, CheckSquare, Calculator, BookOpen, Activity, Layers, Shield, FileText, Zap, Scale, ShoppingCart, User } from "lucide-react";
 
-const resources = [
-  {
-    slug: "research-automation-case-study",
-    href: "/case-study/",
-    title: "AI Enablement Case Study: Scaling a Research Practice",
-    badge: "Case Study",
-    description: "A three-week research cycle compressed to under an hour, a 10.4× productivity gain running for under $5/month. See the full breakdown.",
-    icon: FileBarChart,
-    accent: "from-teal-500 to-emerald-400",
-    status: "available" as const,
-  },
+type Resource = {
+  slug: string;
+  /** Set for static hosted pages; otherwise the card links to /resources/<slug>. */
+  href?: string;
+  title: string;
+  badge: string;
+  description: string;
+  icon: typeof ArrowRight;
+  accent: string;
+  status: "available" | "coming-soon";
+};
+
+const resources: Resource[] = [
   {
     slug: "silo-audit-checklist",
     title: "2026 AI Agent Silo Audit Checklist",
@@ -87,24 +89,6 @@ const resources = [
     status: "coming-soon" as const,
   },
   {
-    slug: "ccid-case-study",
-    title: "CCID Case Study Deep Dive + ROI",
-    badge: "Case Study",
-    description: "A real team cut errors and sped up reporting. Get the deep dive.",
-    icon: FileBarChart,
-    accent: "from-teal-500 to-cyan-400",
-    status: "coming-soon" as const,
-  },
-  {
-    slug: "heineken-case-study",
-    title: "Heineken Circular Economy Programme",
-    badge: "Case Study",
-    description: "How we cleaned and structured messy field data into a governed reporting system across four regions.",
-    icon: Leaf,
-    accent: "from-green-500 to-emerald-400",
-    status: "coming-soon" as const,
-  },
-  {
     slug: "neutral-vs-proprietary-scorecard",
     title: "Neutral vs Proprietary Scorecard",
     badge: "Scorecard",
@@ -142,7 +126,7 @@ const ResourcesPage = () => {
       <section className="relative pt-32 pb-16 px-6">
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <span className="inline-block mb-4 rounded-full border border-teal/30 bg-teal/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-teal">
+          <span className="inline-block mb-4 rounded-full border border-teal/30 bg-teal/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-teal-ink">
             Resources & Tools
           </span>
           <h1 className="text-4xl md:text-5xl font-bold font-heading leading-tight mb-4">
@@ -171,13 +155,13 @@ const ResourcesPage = () => {
                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">
                   {r.badge}
                 </span>
-                <h3 className="text-base sm:text-lg font-bold font-heading mb-2 group-hover:text-teal transition-colors">
+                <h3 className="text-base sm:text-lg font-bold font-heading mb-2 group-hover:text-teal-ink transition-colors">
                   {r.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                   {r.description}
                 </p>
-                <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-teal opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-teal-ink opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                   Explore <ArrowRight className="h-4 w-4" />
                 </div>
               </>

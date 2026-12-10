@@ -6,42 +6,46 @@
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 220 50% 8%;
+    /* Chase Continental brand: ink #0A111F, paper #F6F7F9, emerald #10B77F
+       (accent only), emerald-ink #0A7F59 (small emerald text on light
+       backgrounds), body grey #566173. */
+    --background: 220 20% 97.1%;
+    --foreground: 220 51.2% 8%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 50% 8%;
+    --card-foreground: 220 51.2% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 50% 8%;
+    --popover-foreground: 220 51.2% 8%;
 
-    --primary: 220 50% 8%;
-    --primary-foreground: 220 20% 97%;
+    --primary: 220 51.2% 8%;
+    --primary-foreground: 220 20% 97.1%;
 
     --secondary: 215 25% 93%;
-    --secondary-foreground: 220 50% 8%;
+    --secondary-foreground: 220 51.2% 8%;
 
     --muted: 215 25% 93%;
-    --muted-foreground: 220 15% 36%;
+    --muted-foreground: 217.2 14.4% 39.4%;
 
     --accent: 215 25% 88%;
-    --accent-foreground: 220 50% 8%;
+    --accent-foreground: 220 51.2% 8%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --teal: 160 84% 39%;
+    --teal: 159.9 83.9% 39%;
     --teal-foreground: 0 0% 100%;
+    --teal-ink: 160.5 85.4% 26.9%;
 
     --cyan: 190 95% 50%;
-    --cyan-foreground: 220 50% 8%;
+    --cyan-foreground: 220 51.2% 8%;
 
     --gold: 51 100% 50%;
-    --gold-foreground: 220 50% 8%;
+    --gold-foreground: 220 51.2% 8%;
 
     --border: 220 20% 90%;
     --input: 220 20% 90%;
-    --ring: 220 50% 8%;
+    --ring: 220 51.2% 8%;
 
     --radius: 0.5rem;
 
@@ -50,12 +54,12 @@
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 220 50% 8%;
+    --sidebar-primary: 220 51.2% 8%;
     --sidebar-primary-foreground: 0 0% 98%;
     --sidebar-accent: 215 25% 93%;
-    --sidebar-accent-foreground: 220 50% 8%;
+    --sidebar-accent-foreground: 220 51.2% 8%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 220 50% 8%;
+    --sidebar-ring: 220 51.2% 8%;
   }
 
   .dark {
@@ -83,8 +87,9 @@
     --destructive: 0 62% 30%;
     --destructive-foreground: 210 40% 98%;
 
-    --teal: 160 84% 39%;
+    --teal: 159.9 83.9% 39%;
     --teal-foreground: 0 0% 100%;
+    --teal-ink: 159.9 83.9% 39%;
 
     --cyan: 190 95% 50%;
     --cyan-foreground: 220 50% 8%;
@@ -232,6 +237,11 @@
 @layer utilities {
   .text-teal {
     color: hsl(var(--teal));
+  }
+
+  /* Emerald for small text on light backgrounds (#0A7F59, 5.1:1 on white). */
+  .text-teal-ink {
+    color: hsl(var(--teal-ink));
   }
 
   .bg-teal {

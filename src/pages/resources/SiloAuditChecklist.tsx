@@ -720,14 +720,8 @@ const SiloAuditChecklist = () => {
                   {
                     stat: "95%",
                     label:
-                      "of enterprise AI projects deliver no measurable ROI, often because they stay siloed",
-                    source: "MIT, 2025",
-                  },
-                  {
-                    stat: "$4T",
-                    label:
-                      "global digital transformation spend projected by 2027, much of it at risk from siloed deployments",
-                    source: "IDC",
+                      "of organisations report zero return from their generative AI investment",
+                    source: "MIT NANDA, 2025",
                   },
                 ].map((item, i) => (
                   <motion.div
@@ -1386,30 +1380,6 @@ const SiloAuditChecklist = () => {
           </motion.section>
         )}
       </AnimatePresence>
-
-      {/* ─── PROOF ─── */}
-      {phase === "landing" && (
-        <section className="py-10 md:py-16 px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground/60 mb-6">
-              Trusted by operations teams at
-            </p>
-            <div className="flex items-center justify-center gap-10 mb-8 opacity-50">
-              <span className="text-lg font-bold font-heading text-foreground">
-                CCID
-              </span>
-              <span className="text-lg font-bold font-heading text-foreground">
-                Heineken
-              </span>
-            </div>
-            <div className="inline-block px-6 py-3 rounded-xl border border-border bg-card">
-              <p className="text-sm font-medium text-muted-foreground italic">
-                "Errors down. Turnaround time down. Visibility up."
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ─── FAQ ─── */}
       <section className="py-12 md:py-20 px-6 bg-card/50">

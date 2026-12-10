@@ -226,7 +226,7 @@ const bandConfig = {
       {
         title: "Enhance with Open AI",
         detail:
-          "Integrate open AI models from Hugging Face to boost automation without lock-in. Reduces costs by ~20% vs proprietary alternatives.",
+          "Integrate open AI models from Hugging Face to boost automation without lock-in, often at lower cost than proprietary alternatives.",
       },
       {
         title: "Scale with Multi-Cloud",
@@ -253,7 +253,7 @@ const bandConfig = {
       {
         title: "Prioritize Database Migration",
         detail:
-          "Switch to PostgreSQL for 40% cost savings. Export via pg_dump, refactor queries for compatibility.",
+          "Consider PostgreSQL to cut licence costs. Export via pg_dump, refactor queries for compatibility.",
       },
       {
         title: "Adopt Modular Architecture",
@@ -290,7 +290,7 @@ const bandConfig = {
       {
         title: "Shift to Open Alternatives",
         detail:
-          "Replace proprietary AI with TensorFlow or Hugging Face. Can cut ML costs by 30%.",
+          "Replace proprietary AI with TensorFlow or Hugging Face to reduce ML costs and lock-in.",
       },
       {
         title: "Implement Data Portability",

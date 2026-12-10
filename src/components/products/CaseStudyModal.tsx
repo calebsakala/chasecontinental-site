@@ -153,24 +153,19 @@ const CaseStudyModal = ({
             </div>
           </div>
 
-          {/* Results */}
+          {/* What it measures (metric names only, no claimed results) */}
           <div>
             <h3 className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3 sm:mb-4">
-              Example Outcomes
+              What It Measures
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <div className="flex flex-wrap gap-2">
               {study.results.map((r) => (
-                <div
+                <span
                   key={r.label}
-                  className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-card border border-border/50 text-center"
+                  className="rounded-full border border-border/50 bg-card px-3 py-1.5 text-xs font-medium text-foreground"
                 >
-                  <div className="text-base sm:text-xl font-bold font-heading text-foreground">
-                    {r.value}
-                  </div>
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 sm:mt-1">
-                    {r.label}
-                  </div>
-                </div>
+                  {r.label}
+                </span>
               ))}
             </div>
           </div>

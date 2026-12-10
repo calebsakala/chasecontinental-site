@@ -21,8 +21,6 @@ const ROUTES = [
   "/products",
   "/resources",
   "/resources/charles",
-  "/resources/heineken-case-study",
-  "/resources/ccid-case-study",
   "/blogs",
   "/privacy",
   "/terms",

@@ -807,8 +807,6 @@ const AiRoiCalculator = () => {
               >
                 {[
                   { value: "12+", label: "Sectors" },
-                  { value: "100–300%", label: "Typical 3-yr ROI" },
-                  { value: "12–24mo", label: "Typical payback" },
                 ].map((stat, i) => (
                   <div key={i} className="text-center">
                     <div className="text-3xl font-bold text-foreground">
@@ -995,7 +993,7 @@ const AiRoiCalculator = () => {
                               These figures assume a well-scoped, well-adopted deployment and are
                               modelled on published AI/automation ROI research (Deloitte, Forrester
                               TEI, McKinsey, MIT, 2024-2025). Most AI programmes underperform this;
-                              MIT found ~95% of enterprise AI projects deliver no measurable ROI.
+                              MIT NANDA's 2025 GenAI Divide report found ~95% of organisations saw zero return from generative AI.
                               Real results depend far more on how the work is scoped and adopted than
                               on the technology. Use this as a directional range, then let us model
                               your actual workflows.

@@ -140,7 +140,7 @@ const workflows = [
       "ML-guided robots for picking, sorting, and packing with optimized travel paths.",
     breaksAt:
       "Hardware failures or mismatched item sizes disrupt flow; high initial costs.",
-    tip: "Start hybrid human-robot; use barcode integration for 99.5%+ accuracy.",
+    tip: "Start hybrid human-robot; use barcode integration to keep pick accuracy high.",
   },
   {
     id: 5,

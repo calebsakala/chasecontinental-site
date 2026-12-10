@@ -1,8 +1,12 @@
 import type { Context } from "https://edge.netlify.com";
 import {
+  DEFAULT_IMAGE_ALT,
   DEFAULT_META,
+  NOT_FOUND_META,
   ROUTE_META,
   SITE_ORIGIN,
+  isKnownRoute,
+  organizationJsonLd,
   type RouteMeta,
 } from "./lib/route-meta.ts";
 
@@ -52,7 +56,9 @@ async function fetchBlogMeta(slug: string): Promise<RouteMeta | null> {
       description:
         (post.description || "").toString().slice(0, 200) ||
         DEFAULT_META.description,
+      // Sanity crops to 1200x630 above, so the width/height tags still hold.
       image: img || DEFAULT_META.image,
+      imageAlt: img ? post.title : DEFAULT_IMAGE_ALT,
     };
   } catch {
     return null;
@@ -61,49 +67,83 @@ async function fetchBlogMeta(slug: string): Promise<RouteMeta | null> {
   }
 }
 
-async function resolveMeta(pathname: string): Promise<RouteMeta> {
+export type ResolvedMeta = { meta: RouteMeta; known: boolean };
+
+export async function resolveMeta(pathname: string): Promise<ResolvedMeta> {
   const normalized = pathname.replace(/\/+$/, "") || "/";
-  const blogMatch = normalized.match(/^\/blog\/([^\/]+)$/);
+  // Static table first: it covers the local essays without a Sanity round trip.
+  const fixed = ROUTE_META[normalized];
+  if (fixed) return { meta: fixed, known: true };
+  const blogMatch = normalized.match(/^\/blog\/([^/]+)$/);
   if (blogMatch) {
     const meta = await fetchBlogMeta(decodeURIComponent(blogMatch[1]));
-    if (meta) return meta;
-    return DEFAULT_META;
+    // A Sanity timeout must never turn a real post into a 404, so unknown
+    // /blog/* slugs keep a 200 with the default card.
+    return { meta: meta || DEFAULT_META, known: true };
   }
-  return ROUTE_META[normalized] || DEFAULT_META;
+  if (isKnownRoute(normalized)) return { meta: DEFAULT_META, known: true };
+  return { meta: NOT_FOUND_META, known: false };
 }
 
-function buildMetaBlock(meta: RouteMeta, url: string): string {
+export function buildMetaBlock(
+  meta: RouteMeta,
+  url: string,
+  opts: { jsonLd?: boolean; noindex?: boolean } = {},
+): string {
   const title = escapeHtml(meta.title);
   const desc = escapeHtml(meta.description);
   const img = escapeHtml(absoluteUrl(meta.image));
+  const alt = escapeHtml(meta.imageAlt || DEFAULT_IMAGE_ALT);
   const canonical = escapeHtml(url);
-  return `    <title>${title}</title>
-    <meta name="description" content="${desc}" />
-    <link rel="canonical" href="${canonical}" />
-    <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${desc}" />
-    <meta property="og:image" content="${img}" />
-    <meta property="og:url" content="${canonical}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Chase Continental" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${title}" />
-    <meta name="twitter:description" content="${desc}" />
-    <meta name="twitter:image" content="${img}" />`;
+  const lines = [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${desc}" />`,
+    opts.noindex
+      ? `<meta name="robots" content="noindex" />`
+      : `<link rel="canonical" href="${canonical}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${desc}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="Chase Continental" />`,
+    `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:image" content="${img}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${alt}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:description" content="${desc}" />`,
+    `<meta name="twitter:image" content="${img}" />`,
+    `<meta name="twitter:image:alt" content="${alt}" />`,
+  ];
+  if (opts.jsonLd) {
+    // "<" is escaped so the JSON can never close the script element early.
+    const json = JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c");
+    lines.push(`<script type="application/ld+json">${json}</script>`);
+  }
+  return lines.map((l) => `    ${l}`).join("\n");
 }
 
+// Tags the edge function owns. Whatever the HTML already carries (index.html
+// defaults, Helmet output captured by the prerender) is removed first, so each
+// page ends up with exactly one of each.
 const STRIP_PATTERNS: RegExp[] = [
-  /<title\b[^>]*>[\s\S]*?<\/title>\s*/i,
-  /<meta\s+name=["']description["'][^>]*>\s*/gi,
-  /<link\s+rel=["']canonical["'][^>]*>\s*/gi,
-  /<meta\s+property=["']og:[^"']+["'][^>]*>\s*/gi,
-  /<meta\s+name=["']twitter:[^"']+["'][^>]*>\s*/gi,
+  /<title\b[^>]*>[\s\S]*?<\/title>\s*/gi,
+  /<meta\s+[^>]*name=["']description["'][^>]*>\s*/gi,
+  /<link\s+[^>]*rel=["']canonical["'][^>]*>\s*/gi,
+  /<meta\s+[^>]*property=["']og:[^"']+["'][^>]*>\s*/gi,
+  /<meta\s+[^>]*name=["']twitter:[^"']+["'][^>]*>\s*/gi,
+  /<meta\s+[^>]*name=["']robots["'][^>]*>\s*/gi,
+  /<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi,
 ];
 
-function rewriteHtml(html: string, metaBlock: string): string {
-  let out = html;
-  for (const re of STRIP_PATTERNS) out = out.replace(re, "");
-  return out.replace(/<\/head>/i, `${metaBlock}\n  </head>`);
+export function rewriteHtml(html: string, metaBlock: string): string {
+  const end = html.search(/<\/head>/i);
+  if (end === -1) return html;
+  // Only the <head> is rewritten; page content stays exactly as rendered.
+  let head = html.slice(0, end);
+  for (const re of STRIP_PATTERNS) head = head.replace(re, "");
+  return `${head}${metaBlock}\n  ${html.slice(end)}`;
 }
 
 export default async function handler(
@@ -112,20 +152,27 @@ export default async function handler(
 ): Promise<Response | void> {
   const url = new URL(request.url);
 
-  // Only touch HTML document requests. Asset requests with extensions bypass.
+  // Only touch HTML document requests. Asset requests with extensions bypass
+  // (favicons, /og-image.png, /email/*, /brand/*, /site.webmanifest).
   if (/\.[a-zA-Z0-9]+$/.test(url.pathname)) return;
 
   const response = await context.next();
+  // Redirects (e.g. the retired case-study URLs) and errors pass through.
+  if (response.status !== 200) return response;
   const contentType = response.headers.get("content-type") || "";
   if (!contentType.includes("text/html")) return response;
 
-  const [meta, html] = await Promise.all([
+  const [{ meta, known }, html] = await Promise.all([
     resolveMeta(url.pathname),
     response.text(),
   ]);
 
-  const canonical = `${SITE_ORIGIN}${url.pathname}`;
-  const metaBlock = buildMetaBlock(meta, canonical);
+  const normalized = url.pathname.replace(/\/+$/, "") || "/";
+  const canonicalPath = meta.canonicalPath || url.pathname;
+  const metaBlock = buildMetaBlock(meta, `${SITE_ORIGIN}${canonicalPath}`, {
+    jsonLd: normalized === "/",
+    noindex: !known,
+  });
   const rewritten = rewriteHtml(html, metaBlock);
 
   const headers = new Headers(response.headers);
@@ -133,9 +180,12 @@ export default async function handler(
   headers.set("cache-control", "public, max-age=0, must-revalidate");
   headers.delete("content-length");
 
+  // A path that matches no route gets a real 404 (the SPA still renders the
+  // branded NotFound page from the same HTML), so crawlers drop it instead of
+  // indexing a copy of the homepage.
   return new Response(rewritten, {
-    status: response.status,
-    statusText: response.statusText,
+    status: known ? response.status : 404,
+    statusText: known ? response.statusText : "Not Found",
     headers,
   });
 }

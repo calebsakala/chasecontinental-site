@@ -1,0 +1,36 @@
+# Cache policy for static files (Netlify _headers). HTML is not listed here:
+# the inject-meta edge function sets max-age=0, must-revalidate on pages.
+
+# Email-signature logos. Signatures in people's mail clients hot-link these
+# exact URLs, so they are cached for a year. Never change a file in place:
+# publish a new file name (e.g. cc-mark-112-v2.png) and update the signatures.
+/email/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+# Vite output: file names carry a content hash, so they never change in place.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Brand files and icons keep fixed names, so a shorter cache lets an update
+# reach browsers and link-preview crawlers within days.
+/brand/*
+  Cache-Control: public, max-age=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=86400
+/favicon-16.png
+  Cache-Control: public, max-age=86400
+/favicon-32.png
+  Cache-Control: public, max-age=86400
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400
+/icon-192.png
+  Cache-Control: public, max-age=86400
+/icon-512.png
+  Cache-Control: public, max-age=86400
+/og-image.png
+  Cache-Control: public, max-age=86400
+/site.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=86400

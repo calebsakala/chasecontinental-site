@@ -278,7 +278,7 @@ const faqs = [
   {
     question: "Is this assessment accurate?",
     answer:
-      "This assessment provides a directional score based on common reliability factors we've observed across 100+ automation implementations. It's designed to surface key risk areas, not provide a definitive diagnosis.",
+      "This assessment provides a directional score based on common reliability factors in production automation. It's designed to surface key risk areas, not provide a definitive diagnosis.",
   },
   {
     question: "Do I need exact numbers?",
@@ -753,7 +753,7 @@ const ReliabilityAssessment = () => {
                     Why This Assessment Exists
                   </h2>
                   <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                    We've seen 100+ automation projects fail in production.
+                    Automation projects often fail in production.
                     Here's what happens when reliability isn't built in.
                   </p>
                 </motion.div>
