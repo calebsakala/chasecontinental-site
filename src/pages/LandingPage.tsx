@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  Award,
   CheckCircle2,
   Zap,
   Building2,
@@ -272,25 +273,39 @@ const HeroGlow = () => (
   </div>
 );
 
-const TRUSTED_LOGOS = [
+type TrustLogo = { name: string; industry: string; logo: string; className?: string };
+
+const TRUSTED_LOGOS: TrustLogo[] = [
   { name: "CCID", industry: "Government", logo: "/static/images/ccid-logo.svg" },
   { name: "Heineken", industry: "Manufacturing", logo: "/static/images/heineken-logo.svg" },
+  { name: "Gallo Music Group", industry: "Music", logo: "/static/images/gallo-music-logo.png" },
+  { name: "National Debt Counsellors", industry: "Financial services", logo: "/static/images/ndc-logo.webp" },
   { name: "Moya App", industry: "Technology", logo: "/static/images/moya-logo.png" },
+  { name: "Cosmo ICT", industry: "ICT", logo: "/static/images/cosmoict-logo.svg" },
   { name: "Datafree", industry: "Connectivity", logo: "/static/images/datafree-logo.png" },
+  { name: "Telepride", industry: "BPO", logo: "/static/images/telepride-logo.png", className: "h-10" },
   { name: "HealthyMe Living", industry: "E-commerce", logo: "/static/images/healthymeliving-logo.png" },
 ];
 
-/* Compact trust + backed band that fits at the bottom of the hero, in full
-   colour, with each logo captioned by industry and the two groups separated. */
+const TRUST_LABEL = "shrink-0 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500";
+
+/* Compact trust band that fits at the bottom of the hero, in full colour:
+   client logos captioned by industry on the first row, then partners,
+   backers and recognition on a second row. */
 const HeroTrust = () => (
-  <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-    <div className="flex flex-col items-center gap-x-8 gap-y-4 sm:flex-row lg:items-center">
-      <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Trusted by</span>
-      <div className="flex flex-wrap items-start justify-center gap-x-8 gap-y-4">
+  <div className="flex flex-col gap-6">
+    <div className="flex flex-col items-center gap-x-8 gap-y-4 xl:flex-row xl:items-center">
+      <span className={TRUST_LABEL}>Trusted by</span>
+      <div className="flex flex-1 flex-wrap items-start justify-center gap-x-5 gap-y-5 sm:gap-x-8 xl:flex-nowrap xl:justify-between xl:gap-x-5">
         {TRUSTED_LOGOS.map((p) => (
           <div key={p.name} className="flex flex-col items-center text-center">
             <div className="flex h-8 items-center transition-transform duration-300 hover:scale-105">
-              <img src={p.logo} alt={p.name} className="h-full w-auto max-w-[120px] object-contain" />
+              <img
+                src={p.logo}
+                alt={p.name}
+                title={p.name}
+                className={`w-auto max-w-[120px] object-contain ${p.className ?? "h-full"}`}
+              />
             </div>
             <p className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">{p.industry}</p>
           </div>
@@ -298,13 +313,35 @@ const HeroTrust = () => (
       </div>
     </div>
 
-    <div className="hidden h-12 w-px shrink-0 bg-black/10 lg:block" aria-hidden />
+    <div className="flex flex-col items-center gap-x-6 gap-y-6 border-t border-black/10 pt-6 md:flex-row md:flex-wrap md:justify-center md:gap-x-12 xl:flex-nowrap xl:justify-between xl:gap-x-6">
+      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
+        <span className={TRUST_LABEL}>In partnership with</span>
+        <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-slate-800">
+          Newbie Africa
+        </span>
+      </div>
 
-    <div className="flex flex-col items-center gap-x-8 gap-y-4 sm:flex-row lg:items-center">
-      <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Backed by</span>
-      <div className="flex items-center gap-x-8">
-        <img src="/static/images/google-cloud-startups.webp" alt="Google Cloud for Startups" className="h-9 w-auto" />
-        <img src="/static/images/ms-startups-badge.png" alt="Microsoft for Startups Founders Hub" className="h-9 w-auto rounded-md" />
+      <div className="hidden h-10 w-px shrink-0 bg-black/10 xl:block" aria-hidden />
+
+      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
+        <span className={TRUST_LABEL}>Backed by</span>
+        <div className="flex items-center gap-x-6">
+          <img src="/static/images/google-cloud-startups.webp" alt="Google Cloud for Startups" className="h-9 w-auto" />
+          <img src="/static/images/ms-startups-badge.png" alt="Microsoft for Startups Founders Hub" className="h-9 w-auto rounded-md" />
+        </div>
+      </div>
+
+      <div className="hidden h-10 w-px shrink-0 bg-black/10 xl:block" aria-hidden />
+
+      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
+        <span className={TRUST_LABEL}>Recognition</span>
+        <Link
+          to="/resources/charles"
+          className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-slate-800 transition-colors hover:text-teal"
+        >
+          <Award className="h-4 w-4 text-teal" />
+          2024 Nedbank Business Ignite finalist
+        </Link>
       </div>
     </div>
   </div>
