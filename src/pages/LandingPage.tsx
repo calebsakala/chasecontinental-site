@@ -286,25 +286,47 @@ const TrustLogoItem = ({ p }: { p: TrustLogo }) => (
 
 /* Compact trust band at the bottom of the hero: client logos scroll past in a
    seamless loop (two copies of the list, slid by half their width), pausing
-   on hover and standing still for people who prefer reduced motion. */
+   on hover and standing still for people who prefer reduced motion. Below
+   it, platform status and backers. */
 const HeroTrust = () => (
-  <div className="flex flex-col items-center gap-x-8 gap-y-4 lg:flex-row">
-    <span className={TRUST_LABEL}>Trusted by</span>
-    <div
-      className="group relative w-full min-w-0 flex-1 overflow-hidden"
-      style={{
-        maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-        WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-      }}
-    >
-      <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
-        {TRUSTED_LOGOS.map((p) => (
-          <TrustLogoItem key={p.name} p={p} />
-        ))}
-        <div className="flex" aria-hidden>
+  <div className="flex flex-col gap-6">
+    <div className="flex flex-col items-center gap-x-8 gap-y-4 lg:flex-row">
+      <span className={TRUST_LABEL}>Trusted by</span>
+      <div
+        className="group relative w-full min-w-0 flex-1 overflow-hidden"
+        style={{
+          maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        }}
+      >
+        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
           {TRUSTED_LOGOS.map((p) => (
-            <TrustLogoItem key={`dup-${p.name}`} p={{ ...p, name: "" }} />
+            <TrustLogoItem key={p.name} p={p} />
           ))}
+          <div className="flex" aria-hidden>
+            {TRUSTED_LOGOS.map((p) => (
+              <TrustLogoItem key={`dup-${p.name}`} p={{ ...p, name: "" }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div className="flex flex-col items-center gap-x-10 gap-y-6 border-t border-black/10 pt-6 md:flex-row md:flex-wrap md:justify-center xl:flex-nowrap">
+      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
+        <span className={TRUST_LABEL}>WhatsApp Business Platform</span>
+        <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-slate-800">
+          Meta Tech Provider
+        </span>
+      </div>
+
+      <div className="hidden h-10 w-px shrink-0 bg-black/10 xl:block" aria-hidden />
+
+      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
+        <span className={TRUST_LABEL}>Backed by</span>
+        <div className="flex items-center gap-x-6">
+          <img src="/static/images/google-cloud-startups.webp" alt="Google Cloud for Startups" className="h-9 w-auto" />
+          <img src="/static/images/ms-startups-badge.png" alt="Microsoft for Startups Founders Hub" className="h-9 w-auto rounded-md" />
         </div>
       </div>
     </div>
@@ -436,7 +458,7 @@ const LandingPage = () => {
             </div>
           </div>
 
-          {/* client logos, folded into the bottom of the hero */}
+          {/* trusted + backed, folded into the bottom of the hero */}
           <div className="relative z-10 border-t border-black/10 bg-[#e2e2e2]/80 px-6 py-6 backdrop-blur-sm">
             <div className="mx-auto max-w-[90rem]">
               <HeroTrust />

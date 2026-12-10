@@ -133,17 +133,12 @@ describe("brand assets", () => {
 
 describe("copy rules", () => {
   // Client names, logos, "Trusted by" and the client case studies were
-  // restored at the owner's request (Dec 2026). Still forbidden: partner and
-  // programme credentials other than the footer's Microsoft line, the
-  // "100+" volume claim, and our own unsourced headline figures.
-  const BANNED = [
-    /nubi africa/i, /meta tech provider/i, /google cloud for startups/i, /founders hub/i,
-    /100\+/, /ms-startups-badge/, /google-cloud-startups/,
-  ];
-  // The Heineken case study was restored verbatim from main and mentions a
-  // partner's Nedbank Business Ignite nomination; everywhere else the award
-  // stays off the site.
-  const NEDBANK_ALLOWED = new Set(["src/pages/resources/HeinekenCaseStudy.tsx"]);
+  // restored at the owner's request (Dec 2026), and later the Meta Tech
+  // Provider line, the Google Cloud and Microsoft for Startups badges and the
+  // Nedbank Business Ignite award on Charles's page. Still forbidden: the
+  // Nubi Africa partnership line, the "100+" volume claim, and our own
+  // unsourced headline figures on the homepage.
+  const BANNED = [/nubi africa/i, /100\+/];
   const files = [
     ...walk("src").filter((f) => /\.(tsx?|css)$/.test(f) && !f.endsWith("brand.test.ts")),
     "index.html",
@@ -151,12 +146,11 @@ describe("copy rules", () => {
     "public/sitemap.xml",
   ];
 
-  it("claims no partner programmes, badges or volume figures", () => {
+  it("drops the Nubi Africa line and the volume figures", () => {
     const hits: string[] = [];
     for (const f of files) {
       const text = read(f);
       for (const re of BANNED) if (re.test(text)) hits.push(`${f}: ${re}`);
-      if (!NEDBANK_ALLOWED.has(f) && /nedbank/i.test(text)) hits.push(`${f}: nedbank`);
     }
     expect(hits).toEqual([]);
   });
@@ -181,8 +175,19 @@ describe("copy rules", () => {
     expect(read("netlify.toml")).not.toMatch(/case-study/);
   });
 
-  it("shows the Microsoft for Startups line in the footer only, as text", () => {
-    const withLine = files.filter((f) => /Microsoft for Startups/.test(read(f)));
-    expect(withLine).toEqual(["src/components/Footer.tsx"]);
+  it("keeps the footer's plain-text Microsoft for Startups line", () => {
+    expect(read("src/components/Footer.tsx")).toMatch(/Microsoft for Startups member/);
+  });
+
+  it("shows the restored credentials (owner's request)", () => {
+    const home = read("src/pages/LandingPage.tsx");
+    expect(home).toContain("Meta Tech Provider");
+    expect(home).not.toMatch(/nubi/i);
+    for (const img of ["google-cloud-startups.webp", "ms-startups-badge.png"]) {
+      expect(home, img).toContain(`/static/images/${img}`);
+      expect(existsSync(path.join(ROOT, "public/static/images", img)), img).toBe(true);
+    }
+    expect(read("src/pages/CharlesPage.tsx")).toMatch(/2024 Nedbank Business Ignite finalist/);
+    expect(existsSync(path.join(ROOT, "public/static/images/charles-capetalk.jpg"))).toBe(true);
   });
 });
