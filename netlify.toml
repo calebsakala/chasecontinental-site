@@ -15,6 +15,10 @@
   path = "/*"
   function = "inject-meta"
 
+# SPA catch-all. It is NOT forced, so any file that exists in dist (for example
+# /email/cc-mark-112.png, /og-image.png, /favicon.ico, /site.webmanifest) is
+# served as itself and never rewritten to index.html. Keep it un-forced and
+# keep it last.
 [[redirects]]
   from = "/*"
   to = "/index.html"

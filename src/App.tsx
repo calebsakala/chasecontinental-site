@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import LandingPage from "./pages/LandingPage";
 
 const BlogPage = lazy(() => import("./pages/BlogPage"));
@@ -63,6 +64,7 @@ const App = () => (
     <Sonner />
     <BrowserRouter>
       <ScrollToTop />
+      <ErrorBoundary>
       <Suspense fallback={routeFallback}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
@@ -132,6 +134,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      </ErrorBoundary>
     </BrowserRouter>
   </TooltipProvider>
 );

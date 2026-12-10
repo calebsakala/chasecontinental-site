@@ -12,7 +12,8 @@ export interface CaseStudy {
   accentColor: string;
   problem: string;
   fix: string;
-  results: { label: string; value: string }[];
+  /** What the system measures. No figures: we publish no unsourced results. */
+  results: { label: string }[];
   walkthrough: WalkthroughPage[];
   aiNativeCallout: string;
 }
@@ -22,16 +23,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "logistics",
     industry: "Logistics & Supply Chain",
     platformName: "Route Exception Control Tower",
-    outcome: "41% fewer failed deliveries in 90 days",
+    outcome: "Fewer failed deliveries and faster exception resolution",
     accentColor: "hsl(210, 100%, 56%)",
     problem:
-      "Route and order changes break downstream automations daily. Carrier updates arrive via EDI, email, and portal, each in different formats. Operations teams firefight exceptions manually, burning 6+ hours per shift on calls and spreadsheets. Downstream warehouse prep, customer notifications, and billing all lag behind.",
+      "Route and order changes break downstream automations daily. Carrier updates arrive via EDI, email, and portal, each in different formats. Operations teams firefight exceptions manually, burning hours every shift on calls and spreadsheets. Downstream warehouse prep, customer notifications, and billing all lag behind.",
     fix: "A control tower that ingests live changes from carriers, WMS, and OMS. It detects exceptions automatically, classifies severity, and triggers deterministic resolution workflows. AI suggests next-best actions and drafts carrier/customer comms, but approvals and execution follow rule-based paths with full audit trails.",
     results: [
-      { label: "Failed deliveries", value: "↓ 41%" },
-      { label: "Exception resolution", value: "↓ 63%" },
-      { label: "Manual handoffs", value: "↓ 78%" },
-      { label: "SLA compliance", value: "98.4%" },
+      { label: "Failed deliveries" },
+      { label: "Exception resolution" },
+      { label: "Manual handoffs" },
+      { label: "SLA compliance" },
     ],
     walkthrough: [
       {
@@ -75,16 +76,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "bpo",
     industry: "BPO / Shared Operations",
     platformName: "Casework Orchestrator",
-    outcome: "52% faster cycle time, 94% first-pass QA",
+    outcome: "Shorter cycle times and more work right first time",
     accentColor: "hsl(270, 80%, 56%)",
     problem:
       "High-volume requests arrive via email, portal, and phone, then get stuck across spreadsheets, ticketing systems, and shared inboxes. Quality drifts as teams apply inconsistent standards. SLA breaches increase during volume spikes, and clients lose visibility into case status.",
     fix: "Structured intake → AI-assisted triage → deterministic task routing → QA workflow. Incoming requests are classified and routed based on complexity, skill match, and SLA tier. AI drafts responses for review; deterministic checklists enforce quality standards. Full audit trail from intake to close.",
     results: [
-      { label: "Cycle time", value: "↓ 52%" },
-      { label: "First-pass QA", value: "94%" },
-      { label: "SLA compliance", value: "97%" },
-      { label: "Onboarding time", value: "↓ 60%" },
+      { label: "Cycle time" },
+      { label: "First-pass QA" },
+      { label: "SLA compliance" },
+      { label: "Onboarding time" },
     ],
     walkthrough: [
       {
@@ -128,16 +129,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "ecommerce",
     industry: "E-commerce Operations",
     platformName: "Order Integrity Suite",
-    outcome: "67% fewer refunds, 45% lower support volume",
+    outcome: "Fewer preventable refunds and lower support volume",
     accentColor: "hsl(24, 95%, 53%)",
     problem:
       "Inventory mismatches between storefront, WMS, and carriers cause oversells and shipment gaps. Customers discover problems before support does. Refunds and chargebacks spike, and support teams waste hours on preventable issues.",
     fix: "Cross-system reconciliation engine that continuously compares storefront, WMS, carrier, and payment data. AI flags anomaly clusters and predicts at-risk orders. Deterministic workflows trigger holds, customer updates, or re-ship actions based on configurable rules.",
     results: [
-      { label: "Preventable refunds", value: "↓ 67%" },
-      { label: "Chargebacks", value: "↓ 58%" },
-      { label: "Support tickets", value: "↓ 45%" },
-      { label: "Detection time", value: "26 min" },
+      { label: "Preventable refunds" },
+      { label: "Chargebacks" },
+      { label: "Support tickets" },
+      { label: "Detection time" },
     ],
     walkthrough: [
       {
@@ -181,16 +182,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "fieldservice",
     industry: "Field Operations",
     platformName: "Dispatch & Parts Optimizer",
-    outcome: "89% first-time fix rate, 34% fewer missed visits",
+    outcome: "More first-time fixes and fewer missed visits",
     accentColor: "hsl(145, 63%, 42%)",
     problem:
       "Missed appointments and repeat visits due to poor dispatching and parts readiness. Schedulers juggle technician skills, travel windows, SLA tiers, and parts availability across disconnected systems.",
     fix: "AI recommends optimal schedules and predicts parts needs based on job type, equipment history, and failure patterns. Deterministic rules enforce constraints, skills, certifications, travel windows, SLA tiers. Job packets auto-generate with steps, parts, and safety checklists.",
     results: [
-      { label: "First-time fix", value: "89%" },
-      { label: "Missed appts", value: "↓ 34%" },
-      { label: "Utilization", value: "81%" },
-      { label: "Parts waste", value: "↓ 28%" },
+      { label: "First-time fix" },
+      { label: "Missed appts" },
+      { label: "Utilization" },
+      { label: "Parts waste" },
     ],
     walkthrough: [
       {
@@ -234,16 +235,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "manufacturing",
     industry: "Manufacturing / Quality Ops",
     platformName: "NCR & CAPA Automation System",
-    outcome: "71% faster CAPA closure, 53% fewer repeat defects",
+    outcome: "Faster CAPA closure and fewer repeat defects",
     accentColor: "hsl(35, 95%, 50%)",
     problem:
       "Nonconformance handling is slow and paper-heavy. CAPAs get lost in email chains. Recurring defects persist because root cause analysis is inconsistent and corrective actions aren't tracked to verification.",
     fix: "Structured workflows for NCR → containment → root cause analysis → CAPA with AI-assisted root cause suggestions and document drafting. Deterministic gates and approvals enforce process discipline. Evidence attachments and verification steps create audit-ready records.",
     results: [
-      { label: "CAPA closure", value: "↓ 71%" },
-      { label: "Repeat defects", value: "↓ 53%" },
-      { label: "Audit prep", value: "↓ 80%" },
-      { label: "NCR backlog", value: "↓ 64%" },
+      { label: "CAPA closure" },
+      { label: "Repeat defects" },
+      { label: "Audit prep" },
+      { label: "NCR backlog" },
     ],
     walkthrough: [
       {
@@ -287,16 +288,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "healthcare",
     industry: "Healthcare Provider Ops",
     platformName: "Referral & Auth Workflow Hub",
-    outcome: "58% faster turnaround, 91% approval rate",
+    outcome: "Faster turnaround and less documentation rework",
     accentColor: "hsl(205, 78%, 50%)",
     problem:
       "Referrals and prior authorization processes are fragmented across fax, portal, and EHR. Delays cause patient leakage and frustration. Missing documents trigger denials.",
     fix: "Central hub that tracks each referral and prior auth request end-to-end. AI extracts data from incoming documents and drafts payer submissions. Deterministic checklists ensure completeness. Compliance logging enforces correctness.",
     results: [
-      { label: "Turnaround", value: "↓ 58%" },
-      { label: "Approval rate", value: "91%" },
-      { label: "Doc rework", value: "↓ 73%" },
-      { label: "Staff time saved", value: "62%" },
+      { label: "Turnaround" },
+      { label: "Approval rate" },
+      { label: "Doc rework" },
+      { label: "Staff time saved" },
     ],
     walkthrough: [
       {

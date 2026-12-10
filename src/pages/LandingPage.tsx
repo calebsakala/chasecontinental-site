@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
-  Zap,
   Building2,
   Leaf,
+  Zap,
   Star,
   ShieldCheck,
   Linkedin,
@@ -68,11 +68,14 @@ const PROBLEMS = [
   },
 ];
 
+// Third-party figures only, each shown with its source. Checked against the
+// publishers' own releases (Dec 2026); remove a figure rather than leave it
+// unsourced.
 const INDUSTRY_STATS = [
-  { number: "42%", label: "of companies abandoned most AI initiatives in 2025", source: "S&P Global" },
-  { number: "46%", label: "of AI proof-of-concepts scrapped before production", source: "S&P Global" },
-  { number: "95%", label: "of enterprise AI projects fail to deliver ROI", source: "MIT 2025" },
-  { number: "$40B", label: "spent on AI in 2024 with near-zero measurable impact", source: "MIT" },
+  { number: "42%", label: "of companies abandoned most of their AI initiatives in 2025, up from 17% a year earlier", source: "S&P Global Market Intelligence, 2025" },
+  { number: "46%", label: "of AI proofs of concept were scrapped before production, on average", source: "S&P Global Market Intelligence, 2025" },
+  { number: "95%", label: "of organisations report zero return from their generative AI investment", source: "MIT NANDA, The GenAI Divide, 2025" },
+  { number: "$30–40B", label: "invested by enterprises in generative AI in the period studied", source: "MIT NANDA, The GenAI Divide, 2025" },
 ];
 
 const WHAT_WE_DO = [
@@ -143,13 +146,8 @@ const AGENT_FEATURES = [
   "Autonomous, human-in-the-loop, or co-pilot execution modes.",
 ];
 
-const IMPACT_STATS = [
-  { number: "100+", label: "Businesses automated" },
-  { number: "30+", label: "Countries with active presence" },
-  { number: "10.4×", label: "Productivity gain" },
-  { number: "89%", label: "Fewer errors with automated checks" },
-];
-
+// Client case studies (restored at the owner's request). Own-results figures
+// stay off the homepage; the case-study pages carry the detail.
 const CASE_STUDIES = [
   {
     href: "/blog/case-study-building-practical-ai-capacity-with-the-ccid",
@@ -160,12 +158,6 @@ const CASE_STUDIES = [
     name: "CCID Digital Transformation",
     description:
       "Migrated manual workflows into a modern operational system with automation and visibility across the entire organisation.",
-    metrics: [
-      { m: "100%", l: "Paperless transition" },
-      { m: "90%", l: "Faster processing" },
-      { m: "4×", l: "Operational visibility" },
-      { m: "60%", l: "Cost reduction" },
-    ],
   },
   {
     href: "/case-study/",
@@ -175,13 +167,7 @@ const CASE_STUDIES = [
     tag: "Technology",
     name: "Moya App: AI Enablement",
     description:
-      "Compressed a three-week market-research delivery cycle to under an hour and lifted revenue, running the full stack for under $5 a month.",
-    metrics: [
-      { m: "10.4×", l: "Efficiency gain" },
-      { m: "+18%", l: "Revenue increase" },
-      { m: "3wk→1hr", l: "Cycle time" },
-      { m: "<$5", l: "Monthly cost" },
-    ],
+      "Moved a weeks-long market-research delivery cycle onto AI automation, so the research team spends its time on analysis instead of assembly.",
   },
   {
     href: "/resources/heineken-case-study",
@@ -192,12 +178,6 @@ const CASE_STUDIES = [
     name: "Heineken Glass Bottle Recovery",
     description:
       "Digital delivery and reporting for Heineken's circular economy programme with Greenway Africa: field data cleaned, structured, and tracked to a monthly executive dashboard.",
-    metrics: [
-      { m: "252k t", l: "Glass recovered" },
-      { m: "4", l: "Regions tracked" },
-      { m: "14", l: "KPIs reported monthly" },
-      { m: "1", l: "Trusted data source" },
-    ],
   },
 ];
 
@@ -306,56 +286,25 @@ const TrustLogoItem = ({ p }: { p: TrustLogo }) => (
 
 /* Compact trust band at the bottom of the hero: client logos scroll past in a
    seamless loop (two copies of the list, slid by half their width), pausing
-   on hover and standing still for people who prefer reduced motion. Below
-   it, partners and backers. */
+   on hover and standing still for people who prefer reduced motion. */
 const HeroTrust = () => (
-  <div className="flex flex-col gap-6">
-    <div className="flex flex-col items-center gap-x-8 gap-y-4 lg:flex-row">
-      <span className={TRUST_LABEL}>Trusted by</span>
-      <div
-        className="group relative w-full min-w-0 flex-1 overflow-hidden"
-        style={{
-          maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-          WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-        }}
-      >
-        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+  <div className="flex flex-col items-center gap-x-8 gap-y-4 lg:flex-row">
+    <span className={TRUST_LABEL}>Trusted by</span>
+    <div
+      className="group relative w-full min-w-0 flex-1 overflow-hidden"
+      style={{
+        maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+      }}
+    >
+      <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+        {TRUSTED_LOGOS.map((p) => (
+          <TrustLogoItem key={p.name} p={p} />
+        ))}
+        <div className="flex" aria-hidden>
           {TRUSTED_LOGOS.map((p) => (
-            <TrustLogoItem key={p.name} p={p} />
+            <TrustLogoItem key={`dup-${p.name}`} p={{ ...p, name: "" }} />
           ))}
-          <div className="flex" aria-hidden>
-            {TRUSTED_LOGOS.map((p) => (
-              <TrustLogoItem key={`dup-${p.name}`} p={{ ...p, name: "" }} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div className="flex flex-col items-center gap-x-10 gap-y-6 border-t border-black/10 pt-6 md:flex-row md:flex-wrap md:justify-center xl:flex-nowrap">
-      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
-        <span className={TRUST_LABEL}>In partnership with</span>
-        <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-slate-800">
-          Nubi Africa
-        </span>
-      </div>
-
-      <div className="hidden h-10 w-px shrink-0 bg-black/10 xl:block" aria-hidden />
-
-      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
-        <span className={TRUST_LABEL}>WhatsApp Business Platform</span>
-        <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-slate-800">
-          Meta Tech Provider
-        </span>
-      </div>
-
-      <div className="hidden h-10 w-px shrink-0 bg-black/10 xl:block" aria-hidden />
-
-      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
-        <span className={TRUST_LABEL}>Backed by</span>
-        <div className="flex items-center gap-x-6">
-          <img src="/static/images/google-cloud-startups.webp" alt="Google Cloud for Startups" className="h-9 w-auto" />
-          <img src="/static/images/ms-startups-badge.png" alt="Microsoft for Startups Founders Hub" className="h-9 w-auto rounded-md" />
         </div>
       </div>
     </div>
@@ -402,7 +351,7 @@ const LandingPage = () => {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-75" />
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-teal" />
                   </span>
-                  AI Studio
+                  Where AI becomes operational.
                 </span>
               </motion.div>
 
@@ -487,7 +436,7 @@ const LandingPage = () => {
             </div>
           </div>
 
-          {/* trusted + backed, folded into the bottom of the hero */}
+          {/* client logos, folded into the bottom of the hero */}
           <div className="relative z-10 border-t border-black/10 bg-[#e2e2e2]/80 px-6 py-6 backdrop-blur-sm">
             <div className="mx-auto max-w-[90rem]">
               <HeroTrust />
@@ -541,7 +490,7 @@ const LandingPage = () => {
                   <div className="h-full rounded-2xl border border-border bg-card p-5 text-center">
                     <span className="font-heading text-2xl font-extrabold text-teal md:text-3xl">{stat.number}</span>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{stat.label}</p>
-                    <p className="mt-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/50">{stat.source}</p>
+                    <p className="mt-2 text-[11px] font-semibold text-muted-foreground">Source: {stat.source}</p>
                   </div>
                 </Reveal>
               ))}
@@ -555,7 +504,7 @@ const LandingPage = () => {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="mx-auto max-w-3xl text-center">
-                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
+                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-ink">
                   How We Work
                 </span>
                 <h2 className="mt-6 text-foreground">
@@ -604,12 +553,12 @@ const LandingPage = () => {
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
               <Reveal direction="left">
                 <div>
-                  <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
+                  <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-ink">
                     What We Actually Do
                   </span>
                   <h2 className="mt-6 text-foreground">
                     We don't replace your tools.{" "}
-                    <span className="text-teal">We make them 10× more powerful.</span>
+                    <span className="text-teal">We make them work together.</span>
                   </h2>
                   <p className="mt-5 max-w-lg leading-relaxed text-muted-foreground">
                     From strategy to tooling to the automations themselves, we handle the whole
@@ -734,13 +683,13 @@ const LandingPage = () => {
           </div>
         </section>
 
-        {/* ── 6. PROOF: IMPACT + CASE STUDIES ── */}
+        {/* ── 6. CASE STUDIES ── */}
         <section id="results" className="relative scroll-mt-16 bg-background px-6 py-12 md:py-20">
           <SectionRule />
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
-                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
+                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-ink">
                   Case Studies
                 </span>
                 <h2 className="mt-6 text-foreground">
@@ -752,17 +701,6 @@ const LandingPage = () => {
                 </p>
               </div>
             </Reveal>
-
-            <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-              {IMPACT_STATS.map((stat, i) => (
-                <Reveal key={stat.label} delay={i * 0.06}>
-                  <div className="h-full rounded-2xl border border-border bg-card p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                    <span className="font-heading text-3xl font-extrabold leading-none text-teal md:text-[2.5rem]">{stat.number}</span>
-                    <p className="mt-3 text-[11px] font-semibold uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">{stat.label}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
 
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {CASE_STUDIES.map((cs, i) => {
@@ -776,14 +714,6 @@ const LandingPage = () => {
                     </div>
                     <h4 className="font-heading text-lg font-bold text-foreground transition-colors group-hover:text-teal">{cs.name}</h4>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{cs.description}</p>
-                    <div className={`mt-5 grid grid-cols-2 gap-3 border-t pt-5 ${cs.featured ? "border-teal/20" : "border-border"}`}>
-                      {cs.metrics.map((s) => (
-                        <div key={s.l} className="text-center">
-                          <span className="font-heading text-xl font-extrabold text-teal">{s.m}</span>
-                          <p className="mt-0.5 text-[10px] uppercase tracking-wider text-muted-foreground/70">{s.l}</p>
-                        </div>
-                      ))}
-                    </div>
                     {cs.href && (
                       <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-teal opacity-0 transition-opacity group-hover:opacity-100">
                         Read Full Case Study <ArrowRight className="h-4 w-4" />
@@ -820,10 +750,10 @@ const LandingPage = () => {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
-                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
+                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-ink">
                   Industries We Serve
                 </span>
-                <h2 className="mt-6 text-foreground">Proven across sectors where operations matter most.</h2>
+                <h2 className="mt-6 text-foreground">Built for sectors where operations matter most.</h2>
                 <p className="mt-5 leading-relaxed text-muted-foreground">
                   We work with operations-heavy businesses that need reliability, not
                   experiments. We automate the workflows that slow teams down.
@@ -852,7 +782,7 @@ const LandingPage = () => {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
-                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
+                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-ink">
                   Product Company. Enterprise Focus.
                 </span>
                 <h2 className="mt-6 text-foreground">How we build work that lasts.</h2>
@@ -886,7 +816,7 @@ const LandingPage = () => {
                         <img src={member.image} alt={member.name} className="h-full w-full object-cover" />
                       </div>
                       <h3 className="font-heading text-xl font-bold text-foreground">{member.name}</h3>
-                      <p className="mt-1 text-sm font-semibold text-teal">{member.role}</p>
+                      <p className="mt-1 text-sm font-semibold text-teal-ink">{member.role}</p>
                       <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
                       <div className="mt-5 flex gap-2">
                         <a href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex items-center justify-center rounded-full border border-border p-2.5 text-muted-foreground transition-colors hover:border-teal/30 hover:text-teal">

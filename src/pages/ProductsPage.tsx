@@ -104,7 +104,10 @@ const ProductsPage = () => {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20">
           <div className="text-center mb-6 sm:mb-8">
             <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Case Study Library
+              Example Systems
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Illustrative interfaces with sample data, showing the kind of system we build.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">

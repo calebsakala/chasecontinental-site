@@ -56,6 +56,7 @@ export default {
         teal: {
           DEFAULT: "hsl(var(--teal))",
           foreground: "hsl(var(--teal-foreground))",
+          ink: "hsl(var(--teal-ink))",
         },
         cyan: {
           DEFAULT: "hsl(var(--cyan))",

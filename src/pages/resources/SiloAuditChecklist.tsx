@@ -720,14 +720,8 @@ const SiloAuditChecklist = () => {
                   {
                     stat: "95%",
                     label:
-                      "of enterprise AI projects deliver no measurable ROI, often because they stay siloed",
-                    source: "MIT, 2025",
-                  },
-                  {
-                    stat: "$4T",
-                    label:
-                      "global digital transformation spend projected by 2027, much of it at risk from siloed deployments",
-                    source: "IDC",
+                      "of organisations report zero return from their generative AI investment",
+                    source: "MIT NANDA, 2025",
                   },
                 ].map((item, i) => (
                   <motion.div

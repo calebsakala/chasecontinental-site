@@ -26,12 +26,15 @@ const Footer = () => {
                 <span className="text-xl font-bold font-heading text-foreground">
                   Chase Continental
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/50">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   AI Studio
                 </span>
               </div>
             </Link>
-            <p className="mt-4 text-sm text-muted-foreground max-w-sm leading-relaxed">
+            <p className="mt-4 text-sm font-semibold text-foreground max-w-sm leading-relaxed">
+              Where AI becomes operational.
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground max-w-sm leading-relaxed">
               We build software that changes the way people work.
             </p>
           </div>
@@ -44,7 +47,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/blogs"
-                  className="text-sm text-muted-foreground hover:text-teal transition-colors"
+                  className="text-sm text-muted-foreground hover:text-teal-ink transition-colors"
                 >
                   Blog
                 </Link>
@@ -52,7 +55,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/privacy"
-                  className="text-sm text-muted-foreground hover:text-teal transition-colors"
+                  className="text-sm text-muted-foreground hover:text-teal-ink transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -60,7 +63,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/terms"
-                  className="text-sm text-muted-foreground hover:text-teal transition-colors"
+                  className="text-sm text-muted-foreground hover:text-teal-ink transition-colors"
                 >
                   Terms of Service
                 </Link>
@@ -68,7 +71,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/resources"
-                  className="text-sm text-muted-foreground hover:text-teal transition-colors"
+                  className="text-sm text-muted-foreground hover:text-teal-ink transition-colors"
                 >
                   Resources
                 </Link>
@@ -76,7 +79,7 @@ const Footer = () => {
               <li>
                 <a
                   href="/#products"
-                  className="text-sm text-muted-foreground hover:text-teal transition-colors"
+                  className="text-sm text-muted-foreground hover:text-teal-ink transition-colors"
                 >
                   Products
                 </a>
@@ -94,7 +97,7 @@ const Footer = () => {
                   href="https://www.linkedin.com/company/chase-continental"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-sm text-muted-foreground hover:text-teal transition-colors"
+                  className="inline-flex items-center gap-2.5 text-sm text-muted-foreground hover:text-teal-ink transition-colors"
                 >
                   <Linkedin className="h-4 w-4" /> LinkedIn
                 </a>
@@ -102,7 +105,7 @@ const Footer = () => {
               <li>
                 <a
                   href="mailto:charles@chasecontinental.com"
-                  className="inline-flex items-center gap-2.5 text-sm text-muted-foreground hover:text-teal transition-colors"
+                  className="inline-flex items-center gap-2.5 text-sm text-muted-foreground hover:text-teal-ink transition-colors"
                 >
                   <Mail className="h-4 w-4" /> charles@chasecontinental.com
                 </a>
@@ -112,15 +115,19 @@ const Footer = () => {
         </div>
 
         <div className="mt-12 border-t border-border/50 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground/70">
-            © {new Date().getFullYear()} Chase Continental. All rights reserved.
-          </p>
+          <div className="flex flex-col items-center gap-1 sm:items-start">
+            <p className="text-sm text-muted-foreground">
+              © {new Date().getFullYear()} Chase Continental (Pty) Ltd. All rights reserved.
+            </p>
+            {/* The only credential the brand allows anywhere: plain text, no logo. */}
+            <p className="text-sm text-muted-foreground">Microsoft for Startups member</p>
+          </div>
           <div className="flex items-center gap-4">
             <a
               href="https://www.linkedin.com/company/chase-continental"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground/60 hover:text-teal transition-colors"
+              className="text-muted-foreground hover:text-teal-ink transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-5 w-5" />

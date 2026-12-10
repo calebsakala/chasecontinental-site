@@ -57,7 +57,7 @@ const USE_CASES = [
       "Sync order edits, cancellations, and holds to WMS/3PL in real-time",
       "Auto-tag chargeback-prone patterns and generate dispute-ready documentation",
     ],
-    stats: { metric: "96%", label: "Fraud detection accuracy" },
+    stats: { label: "Fraud detection accuracy" },
     dashboardView: "orders" as const,
   },
   {
@@ -74,7 +74,7 @@ const USE_CASES = [
       "Detect SKU mapping errors and generate fix tasks for ops",
       "Low-stock alerts with automated reorder triggers",
     ],
-    stats: { metric: "99.2%", label: "Inventory accuracy" },
+    stats: { label: "Inventory accuracy" },
     dashboardView: "inventory" as const,
   },
   {
@@ -91,7 +91,7 @@ const USE_CASES = [
       "Proactive customer notifications for delayed shipments",
       "SLA monitoring and 'what is late right now' reporting",
     ],
-    stats: { metric: "4x", label: "Faster issue resolution" },
+    stats: { label: "Faster issue resolution" },
     dashboardView: "fulfillment" as const,
   },
   {
@@ -108,7 +108,7 @@ const USE_CASES = [
       "High-risk escalation with customer history and order context",
       "Refund and discount leakage tracking and alerting",
     ],
-    stats: { metric: "74%", label: "Returns auto-approved" },
+    stats: { label: "Returns auto-approved" },
     dashboardView: "returns" as const,
   },
   {
@@ -125,7 +125,7 @@ const USE_CASES = [
       "AI-drafted responses with policy-safe templates and approval gates",
       "WISMO deflection with proactive tracking automation",
     ],
-    stats: { metric: "68%", label: "Tickets auto-deflected" },
+    stats: { label: "Tickets auto-deflected" },
     dashboardView: "support" as const,
   },
   {
@@ -142,7 +142,7 @@ const USE_CASES = [
       "Refund and discount leakage reports",
       "Daily 'ops close' summary, fulfillment, exceptions, revenue",
     ],
-    stats: { metric: "< 2 hrs", label: "Daily ops close (from 6+ hrs)" },
+    stats: { label: "Daily ops close time" },
     dashboardView: "finance" as const,
   },
 ];
@@ -395,16 +395,11 @@ const ShopifyOpsAutomation = () => {
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <div className="inline-flex flex-col rounded-xl backdrop-blur-xl bg-white/10 border border-white/20 px-5 py-3">
                       <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60">
-                        Illustrative
+                        What it tracks
                       </span>
-                      <div className="flex items-center gap-3">
-                        <span className="text-3xl font-bold font-heading text-white">
-                          {currentUseCase.stats.metric}
-                        </span>
-                        <span className="text-xs text-white/80">
-                          {currentUseCase.stats.label}
-                        </span>
-                      </div>
+                      <span className="text-sm font-semibold text-white">
+                        {currentUseCase.stats.label}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -538,8 +533,11 @@ const ShopifyOpsAutomation = () => {
                 The Shopify Ops Control Tower
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                A unified view of every order, shipment, return, and exception , 
+                A unified view of every order, shipment, return, and exception,
                 across every tool in your stack. Powered by Chase Agents.
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Illustrative interface with sample data.
               </p>
             </div>
           </Reveal>
@@ -639,38 +637,6 @@ const ShopifyOpsAutomation = () => {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* ─── STATS BAND ─── */}
-      <section className="py-10 md:py-16 px-6 bg-card/50 border-y border-border/40">
-        <div className="mx-auto max-w-5xl">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-emerald-500 mb-2">
-            Illustrative outcomes
-          </p>
-          <p className="text-center text-sm text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Illustrative targets for a well-instrumented Shopify ops setup, not
-            guaranteed results. Actual outcomes vary by store, catalog, and volume.
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {[
-            { value: "90%", label: "Reduction in manual exception handling" },
-            { value: "4x", label: "Faster fulfillment issue resolution" },
-            { value: "68%", label: "Support tickets auto-deflected" },
-            { value: "< 2 hrs", label: "Daily ops close (from 6+ hrs)" },
-          ].map((stat, i) => (
-            <Reveal key={i}>
-              <div className="text-center">
-                <p className="text-3xl md:text-4xl font-bold font-heading text-emerald-500">
-                  {stat.value}
-                </p>
-                <p className="text-xs text-muted-foreground mt-2">
-                  {stat.label}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-          </div>
-        </div>
-      </section>
 
       {/* ─── WHY CHASE AGENTS ─── */}
       <section className="py-14 md:py-24 px-6">

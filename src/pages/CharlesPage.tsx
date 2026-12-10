@@ -190,7 +190,7 @@ const CharlesPage = () => {
             <div className="grid items-center gap-10 md:grid-cols-[1.3fr_0.7fr]">
               <div>
                 <motion.span
-                  className="text-xs font-bold uppercase tracking-[0.25em] text-teal"
+                  className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink"
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
@@ -261,32 +261,6 @@ const CharlesPage = () => {
           </div>
         </section>
 
-        {/* ── Recognition ── */}
-        <section className="relative bg-background px-6 pb-8">
-          <div className="mx-auto max-w-5xl">
-            <Reveal>
-              <div className="grid items-center gap-6 rounded-2xl border border-border bg-secondary/40 p-6 sm:grid-cols-[auto_1fr] md:p-7">
-                <img
-                  src="/static/images/charles-capetalk.jpg"
-                  alt="Charles K. Chirongoma on CapeTalk for Nedbank Business Ignite"
-                  className="h-24 w-24 shrink-0 rounded-2xl object-cover ring-1 ring-border sm:h-28 sm:w-28"
-                />
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-teal">Recognition</span>
-                  <p className="mt-2 font-heading text-lg font-bold text-foreground">
-                    2024 Nedbank Business Ignite finalist
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    A finalist in the 2024 Nedbank Business Ignite (Nedbank &amp; CapeTalk),
-                    South Africa's premier SME growth campaign, featured on <em>Good Morning
-                    Cape Town with Lester Kiewit</em>. I was honoured to take this work to air.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
         {/* ── The Thesis ── */}
         <section className="relative bg-foreground px-6 py-10 md:py-20">
           <div className="mx-auto max-w-3xl">
@@ -323,7 +297,7 @@ const CharlesPage = () => {
           <SectionRule />
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">Why I Care</span>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Why I Care</span>
               <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
                 <p>
                   I began my career in management consulting, working on industrial development,
@@ -350,7 +324,7 @@ const CharlesPage = () => {
           <SectionRule />
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-teal">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">
                 <Brain className="h-4 w-4" /> How I Think
               </span>
               <h2 className="mt-5 text-foreground">Fractal Fit.</h2>
@@ -383,7 +357,7 @@ const CharlesPage = () => {
           <div className="mx-auto max-w-5xl">
             <Reveal>
               <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">How I Build</span>
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">How I Build</span>
                 <h2 className="mt-5 text-foreground">Every engagement follows the same philosophy.</h2>
               </div>
             </Reveal>
@@ -460,7 +434,7 @@ const CharlesPage = () => {
           <div className="mx-auto max-w-5xl">
             <Reveal>
               <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">Selected Work</span>
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Selected Work</span>
                 <h2 className="mt-5 text-foreground">Theory only matters when it survives contact with reality.</h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">
                   How these ideas have been applied across public infrastructure, enterprise
@@ -502,7 +476,7 @@ const CharlesPage = () => {
           <SectionRule />
           <div className="mx-auto max-w-4xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">Principles</span>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Principles</span>
             </Reveal>
             <div className="mt-8 space-y-5">
               {PRINCIPLES.map((p, i) => (
@@ -525,14 +499,14 @@ const CharlesPage = () => {
           <SectionRule />
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">Writing</span>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Writing</span>
               <h2 className="mt-5 text-foreground">On organizational design, AI, and the future of execution.</h2>
             </Reveal>
             <div className="mt-8 divide-y divide-border/70 border-y border-border/70">
               {WRITING.map((item, i) => (
                 <Reveal key={item.slug} delay={i * 0.04}>
                   <Link to={`/blog/${item.slug}`} className="group flex items-center justify-between gap-4 py-4">
-                    <span className="font-medium text-foreground transition-colors group-hover:text-teal">{item.title}</span>
+                    <span className="font-medium text-foreground transition-colors group-hover:text-teal-ink">{item.title}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-teal" />
                   </Link>
                 </Reveal>
@@ -573,7 +547,7 @@ const CharlesPage = () => {
           <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-2">
             <Reveal>
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">Contact</span>
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Contact</span>
                 <h2 className="mt-5 text-foreground">Building something difficult?</h2>
                 <p className="mt-5 leading-relaxed text-muted-foreground">
                   I work with a small number of organizations willing to rethink how they operate , 
@@ -582,12 +556,12 @@ const CharlesPage = () => {
                   scale, I'd like to hear about it.
                 </p>
                 <div className="mt-8 space-y-3">
-                  <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-teal">
+                  <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-teal-ink">
                     <span className="inline-flex rounded-lg border border-border p-2.5"><Mail className="h-4 w-4" /></span>
                     {EMAIL}
                   </a>
                   <br />
-                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-teal">
+                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-teal-ink">
                     <span className="inline-flex rounded-lg border border-border p-2.5"><Linkedin className="h-4 w-4" /></span>
                     LinkedIn
                   </a>
