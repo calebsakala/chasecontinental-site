@@ -25,6 +25,7 @@ const ROUTES = [
   "/resources/ccid-case-study",
   "/blogs",
   "/privacy",
+  "/terms",
   "/blog/why-most-ai-projects-fail-inside-organizations",
   "/blog/the-shift-from-tools-to-agent-systems",
   "/blog/why-reliable-ai-matters-more-than-powerful-ai",

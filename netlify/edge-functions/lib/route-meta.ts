@@ -128,4 +128,10 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: "How Chase Continental collects, uses, and protects your data.",
     image: DEFAULT_IMAGE,
   },
+  "/terms": {
+    title: "Terms of Service | Chase Continental",
+    description:
+      "The terms that apply to the websites, apps and services of Chase Continental, including the Chase Agents platform.",
+    image: DEFAULT_IMAGE,
+  },
 };

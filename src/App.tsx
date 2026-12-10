@@ -9,6 +9,7 @@ import LandingPage from "./pages/LandingPage";
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const SiloAuditChecklist = lazy(
   () => import("./pages/resources/SiloAuditChecklist"),
@@ -69,6 +70,7 @@ const App = () => (
           <Route path="/blogs" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsOfService />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route
             path="/resources/silo-audit-checklist"
