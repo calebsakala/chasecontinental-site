@@ -34,6 +34,11 @@ const ROUTES = [
   "/blog/designing-organizations-that-think",
 ];
 
+// Routes written as dist/<route>.html instead of dist/<route>/index.html, so
+// the host answers the exact URL with a 200 rather than a 301 to a trailing
+// slash.
+const FLAT_ROUTES = new Set(["/terms"]);
+
 const MIME = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -119,9 +124,13 @@ async function run() {
       await new Promise((r) => setTimeout(r, 600));
 
       const html = await page.content();
-      const outDir = route === "/" ? DIST : path.join(DIST, route);
-      await mkdir(outDir, { recursive: true });
-      await writeFile(path.join(outDir, "index.html"), html, "utf8");
+      if (FLAT_ROUTES.has(route)) {
+        await writeFile(path.join(DIST, `${route}.html`), html, "utf8");
+      } else {
+        const outDir = route === "/" ? DIST : path.join(DIST, route);
+        await mkdir(outDir, { recursive: true });
+        await writeFile(path.join(outDir, "index.html"), html, "utf8");
+      }
       ok += 1;
       console.log(`prerendered ${route}`);
     } catch (e) {
