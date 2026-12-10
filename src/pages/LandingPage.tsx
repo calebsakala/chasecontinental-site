@@ -332,7 +332,7 @@ const HeroTrust = () => (
       </div>
     </div>
 
-    <div className="flex flex-col items-center gap-x-12 gap-y-6 border-t border-black/10 pt-6 md:flex-row md:justify-center">
+    <div className="flex flex-col items-center gap-x-10 gap-y-6 border-t border-black/10 pt-6 md:flex-row md:flex-wrap md:justify-center xl:flex-nowrap">
       <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
         <span className={TRUST_LABEL}>In partnership with</span>
         <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-slate-800">
@@ -340,7 +340,16 @@ const HeroTrust = () => (
         </span>
       </div>
 
-      <div className="hidden h-10 w-px shrink-0 bg-black/10 md:block" aria-hidden />
+      <div className="hidden h-10 w-px shrink-0 bg-black/10 xl:block" aria-hidden />
+
+      <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
+        <span className={TRUST_LABEL}>WhatsApp Business Platform</span>
+        <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-slate-800">
+          Meta Tech Provider
+        </span>
+      </div>
+
+      <div className="hidden h-10 w-px shrink-0 bg-black/10 xl:block" aria-hidden />
 
       <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
         <span className={TRUST_LABEL}>Backed by</span>
