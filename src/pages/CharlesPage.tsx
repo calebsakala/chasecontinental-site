@@ -13,6 +13,8 @@ import {
   Mail,
   Linkedin,
   Building2,
+  Leaf,
+  Zap,
   Brain,
   Cpu,
   Layers,
@@ -69,6 +71,33 @@ const SYSTEMS = [
     desc: "Technology for organizations responsible for managing physical environments, combining operational data with spatial intelligence to improve decision-making.",
     href: null,
     image: null,
+  },
+];
+
+const SELECTED_WORK = [
+  {
+    icon: Building2,
+    tag: "Public Infrastructure",
+    name: "CCID",
+    desc: "Institutional knowledge as infrastructure.",
+    href: "/blog/case-study-building-practical-ai-capacity-with-the-ccid",
+    external: false,
+  },
+  {
+    icon: Leaf,
+    tag: "Enterprise Operations",
+    name: "Heineken",
+    desc: "Sustainability reporting and operational intelligence.",
+    href: "/resources/heineken-case-study",
+    external: false,
+  },
+  {
+    icon: Zap,
+    tag: "Research & AI",
+    name: "Moya Research Operations",
+    desc: "Scaling research through intelligent systems.",
+    href: "/case-study/",
+    external: true,
   },
 ];
 
@@ -391,6 +420,49 @@ const CharlesPage = () => {
                       <a href={s.href} target="_blank" rel="noopener noreferrer">{inner}</a>
                     ) : (
                       inner
+                    )}
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Selected Work ── */}
+        <section className="relative bg-background px-6 py-10 md:py-20">
+          <SectionRule />
+          <div className="mx-auto max-w-5xl">
+            <Reveal>
+              <div className="max-w-2xl">
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Selected Work</span>
+                <h2 className="mt-5 text-foreground">Theory only matters when it survives contact with reality.</h2>
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  How these ideas have been applied across public infrastructure, enterprise
+                  operations, and research.
+                </p>
+              </div>
+            </Reveal>
+            <div className="mt-12 grid gap-5 md:grid-cols-3">
+              {SELECTED_WORK.map((w, i) => {
+                const inner = (
+                  <div className="group flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-teal/30 hover:shadow-md">
+                    <div className="mb-5 flex items-center gap-3">
+                      <div className="rounded-xl bg-teal/10 p-2.5"><w.icon className="h-4 w-4 text-teal" /></div>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">{w.tag}</span>
+                    </div>
+                    <h4 className="font-heading text-lg font-bold text-foreground transition-colors group-hover:text-teal">{w.name}</h4>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{w.desc}</p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-teal opacity-0 transition-opacity group-hover:opacity-100">
+                      Read case study <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                );
+                return (
+                  <Reveal key={w.name} delay={i * 0.08}>
+                    {w.external ? (
+                      <a href={w.href}>{inner}</a>
+                    ) : (
+                      <Link to={w.href}>{inner}</Link>
                     )}
                   </Reveal>
                 );

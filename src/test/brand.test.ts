@@ -86,6 +86,14 @@ describe("link previews (edge function route table)", () => {
 });
 
 describe("brand assets", () => {
+  it("keeps the site's own logo (owner's call) everywhere on the site", () => {
+    for (const f of ["src/components/Header.tsx", "src/components/Footer.tsx", "src/components/BrandStatusPage.tsx"]) {
+      expect(read(f), f).toContain("/static/images/cc-logo-mark.png");
+    }
+    const siteFiles = [...walk("src"), "index.html"].filter((f) => !f.endsWith("brand.test.ts"));
+    for (const f of siteFiles) expect(read(f), f).not.toMatch(/cc_(mark|lockup)_/);
+  });
+
   it("ships the icons, preview card and email logo at the right sizes", () => {
     expect(pngSize("public/favicon-16.png")).toEqual([16, 16]);
     expect(pngSize("public/favicon-32.png")).toEqual([32, 32]);
@@ -101,7 +109,8 @@ describe("brand assets", () => {
   it("has a manifest whose icons exist", () => {
     const m = JSON.parse(read("public/site.webmanifest"));
     expect(m.theme_color).toBe("#0A111F");
-    expect(m.background_color).toBe("#0A111F");
+    // White splash to match the white app icons (the logo is a dark mark).
+    expect(m.background_color).toBe("#FFFFFF");
     for (const icon of m.icons) expect(existsSync(path.join(ROOT, "public", icon.src))).toBe(true);
   });
 
@@ -123,12 +132,18 @@ describe("brand assets", () => {
 });
 
 describe("copy rules", () => {
-  // Client/partner names, award and volume claims the brand rules forbid.
+  // Client names, logos, "Trusted by" and the client case studies were
+  // restored at the owner's request (Dec 2026). Still forbidden: partner and
+  // programme credentials other than the footer's Microsoft line, the
+  // "100+" volume claim, and our own unsourced headline figures.
   const BANNED = [
-    /heineken/i, /\bccid\b/i, /greenway/i, /moya/i, /gallo music/i, /national debt counsellors/i,
-    /cosmo ?ict/i, /datafree/i, /telepride/i, /healthyme/i, /nubi africa/i, /meta tech provider/i,
-    /google cloud for startups/i, /founders hub/i, /nedbank/i, /trusted by/i, /100\+/,
+    /nubi africa/i, /meta tech provider/i, /google cloud for startups/i, /founders hub/i,
+    /100\+/, /ms-startups-badge/, /google-cloud-startups/,
   ];
+  // The Heineken case study was restored verbatim from main and mentions a
+  // partner's Nedbank Business Ignite nomination; everywhere else the award
+  // stays off the site.
+  const NEDBANK_ALLOWED = new Set(["src/pages/resources/HeinekenCaseStudy.tsx"]);
   const files = [
     ...walk("src").filter((f) => /\.(tsx?|css)$/.test(f) && !f.endsWith("brand.test.ts")),
     "index.html",
@@ -136,13 +151,34 @@ describe("copy rules", () => {
     "public/sitemap.xml",
   ];
 
-  it("names no clients, partners or awards", () => {
+  it("claims no partner programmes, badges or volume figures", () => {
     const hits: string[] = [];
     for (const f of files) {
       const text = read(f);
       for (const re of BANNED) if (re.test(text)) hits.push(`${f}: ${re}`);
+      if (!NEDBANK_ALLOWED.has(f) && /nedbank/i.test(text)) hits.push(`${f}: nedbank`);
     }
     expect(hits).toEqual([]);
+  });
+
+  it("keeps own-results figures off the homepage and the preview descriptions", () => {
+    const home = read("src/pages/LandingPage.tsx");
+    for (const claim of ["10.4×", "252k", "<$5", "Businesses automated", "IMPACT_STATS", "metrics:"]) {
+      expect(home, claim).not.toContain(claim);
+    }
+    for (const [route, meta] of Object.entries(ROUTE_META)) {
+      if (route.startsWith("/resources/") && route.endsWith("case-study") || route === "/case-study") {
+        expect(meta.description, route).not.toMatch(/\d+(%|×|x\b)|\d{2,}/);
+      }
+    }
+  });
+
+  it("serves the restored case studies at their original URLs", () => {
+    for (const r of ["/resources/heineken-case-study", "/resources/ccid-case-study", "/case-study"]) {
+      expect(ROUTE_META[r], r).toBeDefined();
+    }
+    expect(existsSync(path.join(ROOT, "public/case-study/index.html"))).toBe(true);
+    expect(read("netlify.toml")).not.toMatch(/case-study/);
   });
 
   it("shows the Microsoft for Startups line in the footer only, as text", () => {

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ArrowRight, CheckSquare, Calculator, BookOpen, Activity, Layers, Shield, FileText, Zap, Scale, ShoppingCart, User } from "lucide-react";
+import { ArrowRight, CheckSquare, Calculator, BookOpen, Activity, Layers, Shield, FileText, Zap, FileBarChart, Scale, ShoppingCart, User, Leaf } from "lucide-react";
 
 type Resource = {
   slug: string;
@@ -16,6 +16,16 @@ type Resource = {
 };
 
 const resources: Resource[] = [
+  {
+    slug: "research-automation-case-study",
+    href: "/case-study/",
+    title: "AI Enablement Case Study: Scaling a Research Practice",
+    badge: "Case Study",
+    description: "How a research team moved its market-research delivery cycle onto AI automation. See the full breakdown.",
+    icon: FileBarChart,
+    accent: "from-teal-500 to-emerald-400",
+    status: "available",
+  },
   {
     slug: "silo-audit-checklist",
     title: "2026 AI Agent Silo Audit Checklist",
@@ -87,6 +97,24 @@ const resources: Resource[] = [
     icon: Zap,
     accent: "from-sky-400 to-sky-300",
     status: "coming-soon" as const,
+  },
+  {
+    slug: "ccid-case-study",
+    title: "CCID Case Study Deep Dive + ROI",
+    badge: "Case Study",
+    description: "A real team cut errors and sped up reporting. Get the deep dive.",
+    icon: FileBarChart,
+    accent: "from-teal-500 to-cyan-400",
+    status: "coming-soon",
+  },
+  {
+    slug: "heineken-case-study",
+    title: "Heineken Circular Economy Programme",
+    badge: "Case Study",
+    description: "How we cleaned and structured messy field data into a governed reporting system across four regions.",
+    icon: Leaf,
+    accent: "from-green-500 to-emerald-400",
+    status: "coming-soon",
   },
   {
     slug: "neutral-vs-proprietary-scorecard",

@@ -1,7 +1,10 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
+  Building2,
+  Leaf,
   Zap,
   Star,
   ShieldCheck,
@@ -143,6 +146,41 @@ const AGENT_FEATURES = [
   "Autonomous, human-in-the-loop, or co-pilot execution modes.",
 ];
 
+// Client case studies (restored at the owner's request). Own-results figures
+// stay off the homepage; the case-study pages carry the detail.
+const CASE_STUDIES = [
+  {
+    href: "/blog/case-study-building-practical-ai-capacity-with-the-ccid",
+    external: false,
+    featured: false,
+    icon: Building2,
+    tag: "Government",
+    name: "CCID Digital Transformation",
+    description:
+      "Migrated manual workflows into a modern operational system with automation and visibility across the entire organisation.",
+  },
+  {
+    href: "/case-study/",
+    external: true,
+    featured: true,
+    icon: Zap,
+    tag: "Technology",
+    name: "Moya App: AI Enablement",
+    description:
+      "Moved a weeks-long market-research delivery cycle onto AI automation, so the research team spends its time on analysis instead of assembly.",
+  },
+  {
+    href: "/resources/heineken-case-study",
+    external: false,
+    featured: false,
+    icon: Leaf,
+    tag: "Manufacturing",
+    name: "Heineken Glass Bottle Recovery",
+    description:
+      "Digital delivery and reporting for Heineken's circular economy programme with Greenway Africa: field data cleaned, structured, and tracked to a monthly executive dashboard.",
+  },
+];
+
 const INDUSTRIES = [
   { icon: Truck, title: "Logistics & Supply Chain", description: "Exception handling, document validation, SLA monitoring, and shipment tracking." },
   { icon: Headphones, title: "BPO & Customer Operations", description: "AI-assisted agent workflows, automated QA sampling, and real-time SLA risk detection." },
@@ -211,6 +249,65 @@ const HeroGlow = () => (
       animate={{ opacity: [0.2, 0.5, 0.2] }}
       transition={{ duration: 7, delay: 1.4, repeat: Infinity, ease: "easeInOut" }}
     />
+  </div>
+);
+
+type TrustLogo = { name: string; industry: string; logo: string; className?: string };
+
+const TRUSTED_LOGOS: TrustLogo[] = [
+  { name: "CCID", industry: "Government", logo: "/static/images/ccid-logo.svg" },
+  { name: "Heineken", industry: "Manufacturing", logo: "/static/images/heineken-logo.svg" },
+  { name: "Gallo Music Group", industry: "Music", logo: "/static/images/gallo-music-logo.png" },
+  { name: "National Debt Counsellors", industry: "Financial services", logo: "/static/images/ndc-logo.webp" },
+  { name: "Moya App", industry: "Technology", logo: "/static/images/moya-logo.png" },
+  { name: "Cosmo ICT", industry: "ICT", logo: "/static/images/cosmoict-logo.svg" },
+  { name: "Datafree", industry: "Connectivity", logo: "/static/images/datafree-logo.png" },
+  { name: "Telepride", industry: "BPO", logo: "/static/images/telepride-logo.png", className: "h-10" },
+  { name: "HealthyMe Living", industry: "E-commerce", logo: "/static/images/healthymeliving-logo.png" },
+];
+
+const TRUST_LABEL = "shrink-0 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500";
+
+const TrustLogoItem = ({ p }: { p: TrustLogo }) => (
+  <div className="flex shrink-0 flex-col items-center px-6 text-center sm:px-8">
+    <div className="flex h-8 items-center">
+      <img
+        src={p.logo}
+        alt={p.name}
+        title={p.name}
+        className={`w-auto max-w-[130px] object-contain ${p.className ?? "h-full"}`}
+      />
+    </div>
+    <p className="mt-1.5 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+      {p.industry}
+    </p>
+  </div>
+);
+
+/* Compact trust band at the bottom of the hero: client logos scroll past in a
+   seamless loop (two copies of the list, slid by half their width), pausing
+   on hover and standing still for people who prefer reduced motion. */
+const HeroTrust = () => (
+  <div className="flex flex-col items-center gap-x-8 gap-y-4 lg:flex-row">
+    <span className={TRUST_LABEL}>Trusted by</span>
+    <div
+      className="group relative w-full min-w-0 flex-1 overflow-hidden"
+      style={{
+        maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+      }}
+    >
+      <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+        {TRUSTED_LOGOS.map((p) => (
+          <TrustLogoItem key={p.name} p={p} />
+        ))}
+        <div className="flex" aria-hidden>
+          {TRUSTED_LOGOS.map((p) => (
+            <TrustLogoItem key={`dup-${p.name}`} p={{ ...p, name: "" }} />
+          ))}
+        </div>
+      </div>
+    </div>
   </div>
 );
 
@@ -339,6 +436,12 @@ const LandingPage = () => {
             </div>
           </div>
 
+          {/* client logos, folded into the bottom of the hero */}
+          <div className="relative z-10 border-t border-black/10 bg-[#e2e2e2]/80 px-6 py-6 backdrop-blur-sm">
+            <div className="mx-auto max-w-[90rem]">
+              <HeroTrust />
+            </div>
+          </div>
         </section>
 
         {/* ── 3. THE PROBLEM ── */}
@@ -580,6 +683,67 @@ const LandingPage = () => {
           </div>
         </section>
 
+        {/* ── 6. CASE STUDIES ── */}
+        <section id="results" className="relative scroll-mt-16 bg-background px-6 py-12 md:py-20">
+          <SectionRule />
+          <div className="mx-auto max-w-6xl">
+            <Reveal>
+              <div className="mx-auto max-w-2xl text-center">
+                <span className="inline-flex items-center rounded-full border border-teal/15 bg-teal/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-ink">
+                  Case Studies
+                </span>
+                <h2 className="mt-6 text-foreground">
+                  Built for impact. <span className="text-teal">Measured by results.</span>
+                </h2>
+                <p className="mt-5 leading-relaxed text-muted-foreground">
+                  We build AI automation and custom software that delivers real,
+                  measurable business outcomes.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {CASE_STUDIES.map((cs, i) => {
+                const CardBody = (
+                  <>
+                    <div className="mb-5 flex items-center gap-3">
+                      <div className={`rounded-xl p-2.5 ${cs.featured ? "bg-teal/15" : "bg-teal/10"}`}>
+                        <cs.icon className="h-4 w-4 text-teal" />
+                      </div>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">{cs.tag}</span>
+                    </div>
+                    <h4 className="font-heading text-lg font-bold text-foreground transition-colors group-hover:text-teal">{cs.name}</h4>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{cs.description}</p>
+                    {cs.href && (
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-teal opacity-0 transition-opacity group-hover:opacity-100">
+                        Read Full Case Study <ArrowRight className="h-4 w-4" />
+                      </span>
+                    )}
+                  </>
+                );
+                const cardClass = `group flex h-full flex-col rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 ${
+                  cs.featured
+                    ? "border border-teal/40 bg-teal/[0.06] hover:border-teal/60 hover:shadow-md"
+                    : "border border-border bg-card hover:border-teal/30 hover:shadow-md"
+                }`;
+                return (
+                  <Reveal key={cs.name} delay={i * 0.1}>
+                    {cs.href ? (
+                      cs.external ? (
+                        <a href={cs.href} className={cardClass}>{CardBody}</a>
+                      ) : (
+                        <Link to={cs.href} className={cardClass}>{CardBody}</Link>
+                      )
+                    ) : (
+                      <div className={cardClass}>{CardBody}</div>
+                    )}
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* ── 7. INDUSTRIES ── */}
         <section className="relative bg-secondary/40 px-6 py-12 md:py-20">
           <SectionRule />
@@ -698,9 +862,9 @@ const LandingPage = () => {
                   variant="outline"
                   size="lg"
                   className="h-12 rounded-full border-background/20 bg-transparent px-8 font-semibold text-background transition-all duration-300 hover:bg-background/10"
-                  onClick={() => window.location.assign("/products")}
+                  onClick={() => window.location.assign("/#results")}
                 >
-                  See What We Build
+                  See Case Studies
                 </Button>
               </div>
               <p className="mt-5 text-sm text-background/40">30-minute strategy call · No obligation</p>

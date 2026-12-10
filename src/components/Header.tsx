@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
+  { label: "Results", href: "/#results" },
   { label: "Resources", href: "/resources" },
   { label: "Blog", href: "/blogs" },
 ];
@@ -48,11 +49,9 @@ const Header = ({ variant = "default" }: HeaderProps) => {
       <div className="mx-auto max-w-7xl flex h-16 items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-2.5 group">
           <img
-            src="/brand/cc_mark_ink.svg"
-            alt=""
-            width={39}
-            height={28}
-            className="h-7 w-auto transition-all duration-300 group-hover:scale-105"
+            src="/static/images/cc-logo-mark.png"
+            alt="Chase Continental"
+            className="h-10 w-auto transition-all duration-300 group-hover:scale-105"
           />
           <span className="text-[15px] font-bold font-heading tracking-tight text-foreground">
             Chase Continental

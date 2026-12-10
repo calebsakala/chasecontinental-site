@@ -18,11 +18,9 @@ const Footer = () => {
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-3 group">
               <img
-                src="/brand/cc_mark_ink.svg"
-                alt=""
-                width={50}
-                height={36}
-                className="h-9 w-auto"
+                src="/static/images/cc-logo-mark.png"
+                alt="Chase Continental"
+                className="h-12 w-auto"
               />
               <div className="flex flex-col">
                 <span className="text-xl font-bold font-heading text-foreground">

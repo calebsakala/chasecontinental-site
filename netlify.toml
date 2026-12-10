@@ -15,39 +15,6 @@
   path = "/*"
   function = "inject-meta"
 
-# Retired client case studies (brand rule: no client names). 301 to the
-# resources hub so old links and search results still land somewhere useful.
-[[redirects]]
-  from = "/resources/heineken-case-study"
-  to = "/resources"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/resources/ccid-case-study"
-  to = "/resources"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/case-study"
-  to = "/resources"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/case-study/*"
-  to = "/resources"
-  status = 301
-  force = true
-
-# CCID write-up lives in Sanity; unpublish it there too.
-[[redirects]]
-  from = "/blog/case-study-building-practical-ai-capacity-with-the-ccid"
-  to = "/blogs"
-  status = 301
-  force = true
-
 # SPA catch-all. It is NOT forced, so any file that exists in dist (for example
 # /email/cc-mark-112.png, /og-image.png, /favicon.ico, /site.webmanifest) is
 # served as itself and never rewritten to index.html. Keep it un-forced and

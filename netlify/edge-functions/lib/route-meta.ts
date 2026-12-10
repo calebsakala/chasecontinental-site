@@ -50,6 +50,26 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       "Charles K. Chirongoma designs how organisations make decisions, then builds the systems that execute them. The thesis behind Chase Agents, OptiWeb and Precinct.",
     image: DEFAULT_IMAGE,
   },
+  "/resources/heineken-case-study": {
+    title: "Heineken Circular Economy Programme: Case Study | Chase Continental",
+    description:
+      "With Greenway Africa, we cleaned and structured messy field data from HEINEKEN Beverages' glass-recovery programme into a governed monthly reporting system.",
+    image: DEFAULT_IMAGE,
+  },
+  "/resources/ccid-case-study": {
+    title: "CCID Digital Transformation: Case Study | Chase Continental",
+    description:
+      "How CCID moved manual workflows into a modern operational system, with automation and visibility across the whole organisation.",
+    image: DEFAULT_IMAGE,
+  },
+  // Static page in public/case-study/. The key has no trailing slash because
+  // the edge function normalises the path before looking it up.
+  "/case-study": {
+    title: "Moya App: AI Enablement Case Study | Chase Continental",
+    description:
+      "How Moya App moved a weeks-long market-research delivery cycle onto AI automation, and what it took to make it run reliably.",
+    image: DEFAULT_IMAGE,
+  },
   "/blogs": {
     title: "Blog | Chase Continental",
     description:

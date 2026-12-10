@@ -9,8 +9,8 @@ type BrandStatusPageProps = {
 };
 
 /*
-  Full-screen branded page for 404s and runtime errors: ink background, white
-  CC mark, emerald accent only. Deliberately has no router, Helmet or data
+  Full-screen branded page for 404s and runtime errors: ink background, the site's
+  logo, emerald accent only. Deliberately has no router, Helmet or data
   dependencies so the error boundary can render it even when those failed.
 */
 const BrandStatusPage = ({ code, title, message, actions }: BrandStatusPageProps) => (
@@ -23,16 +23,10 @@ const BrandStatusPage = ({ code, title, message, actions }: BrandStatusPageProps
       }}
       aria-hidden
     />
-    <img
-      src="/brand/cc_mark_white.svg"
-      alt=""
-      aria-hidden
-      className="pointer-events-none absolute -right-40 top-1/2 hidden w-[760px] -translate-y-1/2 opacity-[0.05] md:block"
-    />
 
     <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center px-6 py-6">
       <a href="/" className="flex items-center gap-3">
-        <img src="/brand/cc_mark_white.svg" alt="" width={39} height={28} className="h-7 w-auto" />
+        <img src="/static/images/cc-logo-mark.png" alt="" className="h-10 w-auto" />
         <span className="font-heading text-[15px] font-bold tracking-tight text-white">
           Chase Continental
         </span>
