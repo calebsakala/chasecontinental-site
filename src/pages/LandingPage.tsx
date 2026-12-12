@@ -314,7 +314,6 @@ const HeroTrust = () => (
 
     <div className="flex flex-col items-center gap-x-10 gap-y-6 border-t border-black/10 pt-6 md:flex-row md:flex-wrap md:justify-center xl:flex-nowrap">
       <div className="flex flex-col items-center gap-x-5 gap-y-3 sm:flex-row">
-        <span className={TRUST_LABEL}>WhatsApp Business Platform</span>
         <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-slate-800">
           Meta Tech Provider
         </span>
