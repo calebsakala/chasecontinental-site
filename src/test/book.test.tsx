@@ -45,9 +45,10 @@ describe("the book a meeting page", () => {
     expect(own).toEqual(["lib/bookings.ts"]);
   });
 
-  it("is named in the privacy policy, with Microsoft's own statement", () => {
+  it("is named in the privacy policy with Microsoft's own statement, and Google Calendar is gone", () => {
     const policy = read("src/pages/PrivacyPolicy.tsx");
     expect(policy).toContain("Our booking system uses Microsoft Bookings");
+    expect(policy).not.toMatch(/google/i);
     expect(policy).toContain("https://privacy.microsoft.com/privacystatement");
   });
 });
