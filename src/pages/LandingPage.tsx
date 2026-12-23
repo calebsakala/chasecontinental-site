@@ -252,7 +252,8 @@ const HeroGlow = () => (
   </div>
 );
 
-type TrustLogo = { name: string; industry: string; logo: string; className?: string };
+/** `logo` is left out until the client's own logo file is here: the name is then written in plain type. */
+type TrustLogo = { name: string; industry: string; logo?: string; className?: string };
 
 const TRUSTED_LOGOS: TrustLogo[] = [
   { name: "CCID", industry: "Government", logo: "/static/images/ccid-logo.svg" },
@@ -261,6 +262,7 @@ const TRUSTED_LOGOS: TrustLogo[] = [
   { name: "National Debt Counsellors", industry: "Financial services", logo: "/static/images/ndc-logo.webp" },
   { name: "Moya App", industry: "Technology", logo: "/static/images/moya-logo.png" },
   { name: "Cosmo ICT", industry: "ICT", logo: "/static/images/cosmoict-logo.svg" },
+  { name: "Liquid Chain", industry: "Financial services" },
   { name: "Datafree", industry: "Connectivity", logo: "/static/images/datafree-logo.png" },
   { name: "Telepride", industry: "BPO", logo: "/static/images/telepride-logo.png", className: "h-10" },
   { name: "HealthyMe Living", industry: "E-commerce", logo: "/static/images/healthymeliving-logo.png" },
@@ -268,15 +270,20 @@ const TRUSTED_LOGOS: TrustLogo[] = [
 
 const TRUST_LABEL = "shrink-0 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500";
 
-const TrustLogoItem = ({ p }: { p: TrustLogo }) => (
+/** `repeat`: the loop's second copy, which screen readers skip. */
+const TrustLogoItem = ({ p, repeat = false }: { p: TrustLogo; repeat?: boolean }) => (
   <div className="flex shrink-0 flex-col items-center px-6 text-center sm:px-8">
     <div className="flex h-8 items-center">
-      <img
-        src={p.logo}
-        alt={p.name}
-        title={p.name}
-        className={`w-auto max-w-[130px] object-contain ${p.className ?? "h-full"}`}
-      />
+      {p.logo ? (
+        <img
+          src={p.logo}
+          alt={repeat ? "" : p.name}
+          title={repeat ? undefined : p.name}
+          className={`w-auto max-w-[130px] object-contain ${p.className ?? "h-full"}`}
+        />
+      ) : (
+        <span className="whitespace-nowrap font-heading text-lg font-extrabold tracking-tight text-slate-800">{p.name}</span>
+      )}
     </div>
     <p className="mt-1.5 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
       {p.industry}
@@ -305,7 +312,7 @@ const HeroTrust = () => (
           ))}
           <div className="flex" aria-hidden>
             {TRUSTED_LOGOS.map((p) => (
-              <TrustLogoItem key={`dup-${p.name}`} p={{ ...p, name: "" }} />
+              <TrustLogoItem key={`dup-${p.name}`} p={p} repeat />
             ))}
           </div>
         </div>
