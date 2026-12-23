@@ -10,7 +10,7 @@ const PrivacyPolicy = () => {
         <div className="mx-auto max-w-3xl px-6 py-16">
           <h1 className="mb-2 text-foreground">Privacy Policy</h1>
           <p className="text-sm text-muted-foreground mb-10">
-            Last updated: March 1, 2026
+            Last updated: December 24, 2026
           </p>
 
           <div className="space-y-8">
@@ -46,8 +46,8 @@ const PrivacyPolicy = () => {
                   </h4>
                   <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
                     <li>
-                      Name and email address (collected via Google Calendar
-                      booking link)
+                      Name and email address (collected via Microsoft Bookings,
+                      or via an earlier Google Calendar booking link)
                     </li>
                     <li>
                       Company name and job title (if provided during booking)
@@ -101,14 +101,35 @@ const PrivacyPolicy = () => {
                 We use the following third-party providers to operate our
                 business:
               </p>
+              <div className="mb-4 rounded-xl border bg-secondary/30 p-5">
+                <h4 className="text-sm font-semibold text-foreground mb-2">
+                  Microsoft Bookings
+                </h4>
+                <p className="text-sm text-muted-foreground">
+                  Our booking system uses Microsoft Bookings, and its calendar is
+                  shown inside our "Book a meeting" page. When you open that page
+                  or book a meeting, your information is processed by Microsoft
+                  according to their privacy statement. We recommend reviewing{" "}
+                  <a
+                    href="https://privacy.microsoft.com/privacystatement"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold hover:underline"
+                  >
+                    Microsoft's Privacy Statement
+                  </a>
+                  .
+                </p>
+              </div>
               <div className="rounded-xl border bg-secondary/30 p-5">
                 <h4 className="text-sm font-semibold text-foreground mb-2">
                   Google Calendar
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  Our booking system uses Google Calendar. When you book a demo,
-                  your information is processed by Google according to their
-                  privacy policy. We recommend reviewing{" "}
+                  Some earlier links to book a call with us, such as those in
+                  emails and PDFs, use Google Calendar. When you book through one
+                  of them, your information is processed by Google according to
+                  their privacy policy. We recommend reviewing{" "}
                   <a
                     href="https://policies.google.com/privacy"
                     target="_blank"
@@ -122,8 +143,8 @@ const PrivacyPolicy = () => {
               </div>
               <p className="mt-4 text-sm text-muted-foreground">
                 We do not have control over and assume no responsibility for the
-                content, privacy policies, or practices of Google or any other
-                third-party providers.
+                content, privacy policies, or practices of Microsoft, Google or any
+                other third-party providers.
               </p>
             </section>
 

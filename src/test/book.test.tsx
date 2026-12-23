@@ -44,4 +44,10 @@ describe("the book a meeting page", () => {
     const own = files.filter((f) => /calendar\.app\.google|bookings\.cloud\.microsoft/.test(read(`src/${f}`)));
     expect(own).toEqual(["lib/bookings.ts"]);
   });
+
+  it("is named in the privacy policy, with Microsoft's own statement", () => {
+    const policy = read("src/pages/PrivacyPolicy.tsx");
+    expect(policy).toContain("Our booking system uses Microsoft Bookings");
+    expect(policy).toContain("https://privacy.microsoft.com/privacystatement");
+  });
 });
