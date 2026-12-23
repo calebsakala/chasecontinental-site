@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { BOOK_LABEL, BOOK_PATH } from "@/lib/bookings";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -72,9 +73,13 @@ const Header = ({ variant = "default" }: HeaderProps) => {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <Button asChild variant="outline" size="sm" className="rounded-full font-semibold px-5 h-9 text-[13px]">
+            <Link to={BOOK_PATH}>{BOOK_LABEL}</Link>
+          </Button>
+          {/* On a tablet there is room for one button, and "Products" beside it goes to the same page. */}
           <Button
             size="sm"
-            className="rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold px-5 h-9 text-[13px] transition-all duration-300"
+            className="hidden lg:inline-flex rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold px-5 h-9 text-[13px] transition-all duration-300"
             onClick={() => window.location.assign("/products")}
           >
             See Our Work
@@ -115,7 +120,10 @@ const Header = ({ variant = "default" }: HeaderProps) => {
                 </Link>
               ))}
             </nav>
-            <div className="mt-4 px-6">
+            <div className="mt-4 flex flex-col gap-3 px-6">
+              <Button asChild variant="outline" className="w-full rounded-full font-semibold h-11">
+                <Link to={BOOK_PATH} onClick={() => setMobileOpen(false)}>{BOOK_LABEL}</Link>
+              </Button>
               <Button
                 className="w-full rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-11"
                 onClick={() => {

@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { BOOK_LABEL, BOOK_PATH } from "@/lib/bookings";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import heroVision from "@/assets/hero-vision.webp";
@@ -417,6 +418,14 @@ const LandingPage = () => {
                 >
                   See Our Work
                   <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="h-12 rounded-full border-slate-400/60 bg-white/40 px-7 text-sm font-semibold text-slate-800 transition-all duration-300 hover:bg-white/70"
+                >
+                  <Link to={BOOK_PATH}>{BOOK_LABEL}</Link>
                 </Button>
                 <Button
                   variant="outline"
@@ -885,6 +894,14 @@ const LandingPage = () => {
                 >
                   Start a Pilot
                   <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="h-12 rounded-full border-background/20 bg-transparent px-8 font-semibold text-background transition-all duration-300 hover:bg-background/10"
+                >
+                  <Link to={BOOK_PATH}>{BOOK_LABEL}</Link>
                 </Button>
                 <Button
                   variant="outline"
