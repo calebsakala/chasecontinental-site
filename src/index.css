@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* The same typeface as Chase Agents: Inter 4, cut to Latin letters, served from here (licence: assets/fonts/OFL-Inter.txt). */
+@font-face { font-family: "Chase Sans"; src: url("./assets/fonts/chase-sans-regular.woff2") format("woff2"); font-weight: 100 400; font-display: swap; }
+@font-face { font-family: "Chase Sans"; src: url("./assets/fonts/chase-sans-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Chase Sans"; src: url("./assets/fonts/chase-sans-semibold.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
 
 @tailwind base;
 @tailwind components;
@@ -6,60 +9,57 @@
 
 @layer base {
   :root {
-    /* Chase Continental brand: ink #0A111F, paper #F6F7F9, emerald #10B77F
-       (accent only), emerald-ink #0A7F59 (small emerald text on light
-       backgrounds), body grey #566173. */
-    --background: 220 20% 97.1%;
-    --foreground: 220 51.2% 8%;
+    /* One company, one look: the values of Chase Agents (chaseagents, src/styles/platform.css).
+       Stone behind, paper for the page, white only for what is written on, ink for words and the main action.
+       Green is for the brand's own words and for what is live. No blue, no yellow. */
+    --stone: 45 19% 91.8%;            /* #eeece6 */
+    --background: 45 28.6% 97.3%;     /* #faf9f6 */
+    --foreground: 200 15.8% 7.5%;     /* #101416 */
 
     --card: 0 0% 100%;
-    --card-foreground: 220 51.2% 8%;
-
+    --card-foreground: 200 15.8% 7.5%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 51.2% 8%;
+    --popover-foreground: 200 15.8% 7.5%;
 
-    --primary: 220 51.2% 8%;
-    --primary-foreground: 220 20% 97.1%;
+    --primary: 200 15.8% 7.5%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 25% 93%;
-    --secondary-foreground: 220 51.2% 8%;
+    --secondary: 45 22% 93%;
+    --secondary-foreground: 200 15.8% 7.5%;
+    --muted: 45 22% 93%;
+    --muted-foreground: 50 4.6% 34%;  /* #5b5a53: 6.5 to 1 on paper, 5.8 on stone */
+    --accent: 45 22% 93%;
+    --accent-foreground: 200 15.8% 7.5%;
 
-    --muted: 215 25% 93%;
-    --muted-foreground: 217.2 14.4% 39.4%;
-
-    --accent: 215 25% 88%;
-    --accent-foreground: 220 51.2% 8%;
-
-    --destructive: 0 84% 60%;
+    --destructive: 6 71.9% 37.6%;
     --destructive-foreground: 0 0% 100%;
 
-    --teal: 159.9 83.9% 39%;
+    /* The brand's green, #0A7F59. The older names point at it, so no page keeps a colour of its own. */
+    --teal: 160.5 85.4% 26.9%;
     --teal-foreground: 0 0% 100%;
     --teal-ink: 160.5 85.4% 26.9%;
+    --cyan: 160.5 85.4% 26.9%;
+    --cyan-foreground: 0 0% 100%;
+    --gold: 160.5 85.4% 26.9%;
+    --gold-foreground: 0 0% 100%;
 
-    --cyan: 190 95% 50%;
-    --cyan-foreground: 220 51.2% 8%;
+    --border: 44 17.5% 87.6%;         /* #e5e2da */
+    --input: 50 4.8% 50.6%;           /* #87857b: a field's edge is seen */
+    --ring: 200 15.8% 7.5%;
 
-    --gold: 51 100% 50%;
-    --gold-foreground: 220 51.2% 8%;
+    --radius: 0.625rem;
 
-    --border: 220 20% 90%;
-    --input: 220 20% 90%;
-    --ring: 220 51.2% 8%;
+    --font-sans: "Chase Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-heading: "Chase Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-    --radius: 0.5rem;
-
-    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 220 51.2% 8%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 215 25% 93%;
-    --sidebar-accent-foreground: 220 51.2% 8%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 220 51.2% 8%;
+    --sidebar-background: 45 28.6% 97.3%;
+    --sidebar-foreground: 200 15.8% 7.5%;
+    --sidebar-primary: 200 15.8% 7.5%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 22% 93%;
+    --sidebar-accent-foreground: 200 15.8% 7.5%;
+    --sidebar-border: 44 17.5% 87.6%;
+    --sidebar-ring: 200 15.8% 7.5%;
   }
 
   .dark {
@@ -120,13 +120,13 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "cv11", "ss03";
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    @apply font-bold;
-    letter-spacing: -0.025em;
+    @apply font-medium;
+    letter-spacing: -0.02em;
   }
 
   h1 {

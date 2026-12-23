@@ -1,11 +1,9 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
 import { BOOK_LABEL, BOOK_PATH } from "@/lib/bookings";
 
-const navLinks = [
+const NAV = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
   { label: "Results", href: "/#results" },
@@ -13,130 +11,96 @@ const navLinks = [
   { label: "Blog", href: "/blogs" },
 ];
 
-interface HeaderProps {
-  variant?: "default" | "transparent";
-}
-
-const Header = ({ variant = "default" }: HeaderProps) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+/** One solid bar on every page: the mark, the five places, and one main action. */
+const Header = () => {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    if (href.startsWith("/#") && location.pathname === "/") {
-      const el = document.querySelector(href.replace("/", ""));
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
+  const go = (href: string) => {
+    setOpen(false);
+    if (href.startsWith("/#") && pathname === "/") {
+      document.querySelector(href.slice(1))?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled || mobileOpen
-          ? "bg-background/90 backdrop-blur-2xl border-b border-border/40 shadow-sm"
-          : "bg-background/60 backdrop-blur-xl"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl flex h-16 items-center justify-between px-6">
-        <Link to="/" className="flex items-center gap-2.5 group">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-control">
           <img
             src="/static/images/cc-logo-mark.png"
-            alt="Chase Continental"
-            className="h-10 w-auto transition-all duration-300 group-hover:scale-105"
+            srcSet="/email/cc-mark-112.png 112w, /static/images/cc-logo-mark.png 1024w"
+            sizes="40px"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10"
           />
-          <span className="text-[15px] font-bold font-heading tracking-tight text-foreground">
-            Chase Continental
-          </span>
+          <span className="text-[15px] font-semibold tracking-[-0.01em] text-foreground">Chase Continental</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
+        <nav aria-label="Main" className="hidden items-center lg:flex">
+          {NAV.map((l) => (
             <Link
-              key={link.href}
-              to={link.href}
-              onClick={() => handleNavClick(link.href)}
-              className="px-4 py-2 text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+              key={l.href}
+              to={l.href}
+              onClick={() => go(l.href)}
+              aria-current={l.href === pathname ? "page" : undefined}
+              className="rounded-control px-3 py-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
             >
-              {link.label}
+              {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <Button asChild variant="outline" size="sm" className="rounded-full font-semibold px-5 h-9 text-[13px]">
-            <Link to={BOOK_PATH}>{BOOK_LABEL}</Link>
-          </Button>
-          {/* On a tablet there is room for one button, and "Products" beside it goes to the same page. */}
-          <Button
-            size="sm"
-            className="hidden lg:inline-flex rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold px-5 h-9 text-[13px] transition-all duration-300"
-            onClick={() => window.location.assign("/products")}
-          >
-            See Our Work
-          </Button>
-        </div>
+        <Link
+          to={BOOK_PATH}
+          className="hidden h-10 shrink-0 items-center rounded-control bg-foreground px-4 text-[15px] font-medium text-white transition-colors hover:bg-foreground/85 lg:inline-flex"
+        >
+          {BOOK_LABEL}
+        </Link>
 
         <button
-          className="inline-flex items-center justify-center rounded-lg p-2 md:hidden text-muted-foreground hover:bg-accent transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          type="button"
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-control text-foreground lg:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="phone-menu"
         >
-          {mobileOpen ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="border-t border-border/40 bg-background/95 backdrop-blur-2xl pb-5 md:hidden"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      {open && (
+        <nav id="phone-menu" aria-label="Main" className="border-t border-border bg-background px-5 pb-5 pt-2 lg:hidden">
+          {NAV.map((l) => (
+            <Link
+              key={l.href}
+              to={l.href}
+              onClick={() => go(l.href)}
+              aria-current={l.href === pathname ? "page" : undefined}
+              className="flex h-12 items-center border-b border-border text-base text-foreground"
+            >
+              {l.label}
+            </Link>
+          ))}
+          <Link
+            to={BOOK_PATH}
+            onClick={() => setOpen(false)}
+            className="mt-5 flex h-12 items-center justify-center rounded-control bg-foreground text-base font-medium text-white"
           >
-            <nav className="flex flex-col gap-0.5 px-6 pt-3">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  to={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="mt-4 flex flex-col gap-3 px-6">
-              <Button asChild variant="outline" className="w-full rounded-full font-semibold h-11">
-                <Link to={BOOK_PATH} onClick={() => setMobileOpen(false)}>{BOOK_LABEL}</Link>
-              </Button>
-              <Button
-                className="w-full rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-11"
-                onClick={() => {
-                  window.location.assign("/products");
-                  setMobileOpen(false);
-                }}
-              >
-                See Our Work
-              </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {BOOK_LABEL}
+          </Link>
+        </nav>
+      )}
     </header>
   );
 };
