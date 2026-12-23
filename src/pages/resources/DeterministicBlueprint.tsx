@@ -55,10 +55,10 @@ import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
 
 import heroImage from "@/assets/blueprint-hero.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const ASSET_KEY = "deterministic-blueprint";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 
 type Lm07EventInsert = Database["public"]["Tables"]["lm07_events"]["Insert"];
 type Lm07LeadInsert = Database["public"]["Tables"]["lm07_leads"]["Insert"];
@@ -956,7 +956,7 @@ const DeterministicBlueprint = () => {
             </Button>
             <Button
               variant="outline"
-              onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+              onClick={() => window.open(BOOK_PATH, "_blank")}
             >
               Book a scoping call
             </Button>

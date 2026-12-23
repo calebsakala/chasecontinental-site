@@ -73,10 +73,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 import heroImage from "@/assets/roi-hero-financial.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const ASSET_KEY = "ai-roi-calculator";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 
 const ROLE_OPTIONS = [
   "C-Suite (CEO, COO, CTO, CIO)",
@@ -1427,7 +1427,7 @@ const AiRoiCalculator = () => {
                   type="button"
                   variant="outline"
                   className="w-full"
-                  onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+                  onClick={() => window.open(BOOK_PATH, "_blank")}
                 >
                   Book a scoping call
                 </Button>

@@ -5,8 +5,7 @@ import Footer from "@/components/Footer";
 import CaseStudyCard from "@/components/products/CaseStudyCard";
 import CaseStudyModal from "@/components/products/CaseStudyModal";
 import { CASE_STUDIES } from "@/components/products/caseStudyData";
-
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const FEATURED_PRODUCTS = [
   {
@@ -134,7 +133,7 @@ const ProductsPage = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
-                onClick={() => window.open(BOOK_CALL_URL, "_blank")}
+                onClick={() => window.open(BOOK_PATH, "_blank")}
                 className="w-full sm:w-auto rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold px-8 h-11 text-sm transition-colors"
               >
                 Request Product Demo

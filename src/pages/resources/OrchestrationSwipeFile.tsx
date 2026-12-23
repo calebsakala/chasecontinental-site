@@ -50,10 +50,10 @@ import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
 
 import heroImage from "@/assets/swipefile-hero.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const ASSET_KEY = "orchestration-swipe-file";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 
 // Session tracking
 const getSessionId = () => {
@@ -778,7 +778,7 @@ const OrchestrationSwipeFile = () => {
               </Button>
               <Button
                 variant="outline"
-                onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+                onClick={() => window.open(BOOK_PATH, "_blank")}
               >
                 Book a scoping call
               </Button>

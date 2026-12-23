@@ -32,12 +32,12 @@ import type { Database, Json } from "@/integrations/supabase/types";
 import { useToast } from "@/hooks/use-toast";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 import siloHero from "@/assets/silo-audit-hero.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 /* ─── Constants ─── */
 const META_TITLE = "AI Agent Silo Checklist: Free Assessment | Chase Agents";
 const META_DESC =
   "Uncover whether your AI initiatives are creating new silos. 20-point assessment with an operating-layer action plan.";
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
 const ASSET_KEY = "silo-audit-checklist";
 
@@ -1359,7 +1359,7 @@ const SiloAuditChecklist = () => {
                 </a>
 
                 <a
-                  href={BOOK_CALL_URL}
+                  href={BOOK_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>
@@ -1472,7 +1472,7 @@ const SiloAuditChecklist = () => {
             </Button>
           </a>
           <a
-            href={BOOK_CALL_URL}
+            href={BOOK_PATH}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() =>

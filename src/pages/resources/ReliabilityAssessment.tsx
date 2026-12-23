@@ -52,10 +52,10 @@ import { toast } from "sonner";
 
 // Hero background image
 import heroImage from "@/assets/ai-network.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const ASSET_KEY = "reliability-assessment";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 
 // Session ID for tracking
 const getSessionId = () => {
@@ -477,7 +477,7 @@ const ReliabilityAssessment = () => {
   // Book call click
   const handleBookCall = () => {
     trackEvent("book_call_click", { score: totalScore, band });
-    window.open(BOOK_SCOPING_CALL_URL, "_blank");
+    window.open(BOOK_PATH, "_blank");
   };
 
   const handleExploreChaseAgents = () => {

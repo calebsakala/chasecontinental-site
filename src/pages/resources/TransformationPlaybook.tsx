@@ -36,13 +36,13 @@ import { queueResourceEmail } from "@/lib/resourceEmail";
 import playbookCover from "@/assets/playbook/playbook-cover.jpg";
 import playbookPages from "@/assets/playbook/playbook-pages.jpg";
 import workflowLines from "@/assets/playbook/workflow-lines.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 /* ─── Constants ─── */
 const META_TITLE = "AI Transformation Playbook (Free) | Chase Agents";
 const META_DESC =
   "A practical guide to ship reliable AI automation, without failed pilots, wasted budget, or chaos.";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 const ASSET_KEY = "transformation-playbook";
 const PLAYBOOK_FILE_PATH =
   "transformation-playbook/AI-Transformation-Playbook.pdf";
@@ -329,7 +329,7 @@ const TransformationPlaybook = () => {
 
   const handleBookCall = () => {
     trackEvent("book_call_click", {}, leadId || undefined);
-    window.open(BOOK_SCOPING_CALL_URL, "_blank");
+    window.open(BOOK_PATH, "_blank");
   };
 
   const handleExploreChaseAgents = () => {

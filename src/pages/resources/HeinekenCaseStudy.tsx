@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const META = [
   { label: "Partners", value: "Greenway Africa · HEINEKEN Beverages SA" },
@@ -340,7 +339,7 @@ const HeinekenCaseStudy = () => {
             <Button
               size="lg"
               className="rounded-full bg-teal text-teal-foreground hover:bg-teal/90 gap-2"
-              onClick={() => window.open(BOOK_CALL_URL, "_blank")}
+              onClick={() => window.open(BOOK_PATH, "_blank")}
             >
               <Phone className="h-4 w-4" /> Book a call
             </Button>

@@ -36,8 +36,6 @@ import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import heroVision from "@/assets/hero-vision.webp";
 import heroRobot from "@/assets/hero-robot.png";
-
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
 
 const HERO_CHIPS = ["Shortened time to value", "Measurable outcomes", "Built to survive exceptions"];
@@ -890,7 +888,7 @@ const LandingPage = () => {
                 <Button
                   size="lg"
                   className="h-12 rounded-full bg-teal px-8 font-semibold text-teal-foreground transition-all duration-300 hover:bg-teal/90"
-                  onClick={() => window.open(BOOK_CALL_URL, "_blank")}
+                  onClick={() => window.open(BOOK_PATH, "_blank")}
                 >
                   Start a Pilot
                   <ArrowRight className="ml-2 h-4 w-4" />
