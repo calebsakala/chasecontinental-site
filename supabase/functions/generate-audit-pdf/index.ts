@@ -1432,7 +1432,7 @@ Deno.serve(async (req) => {
     doc.setFontSize(9);
     doc.setFont("helvetica", "normal");
     doc.text("https://chaseagents.com", m + 8, nsY + 22);
-    doc.text("https://calendar.app.google/8oZYnnuHcaiH64Ky8", m + 8, nsY + 27);
+    doc.text("https://chasecontinental.com/book", m + 8, nsY + 27);
     doc.setTextColor(100, 115, 140);
     doc.setFontSize(8);
     doc.text(

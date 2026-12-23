@@ -12,7 +12,7 @@ const SUPABASE_SERVICE_ROLE_KEY =
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const DEFAULT_SITE_URL = "https://chasecontinental.com";
-const DEFAULT_BOOKING_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
+const DEFAULT_BOOKING_URL = "https://chasecontinental.com/book";
 const DEFAULT_WEBSITE_CTA_URL = "https://chaseagents.com/";
 const DEFAULT_FROM_EMAIL = "Charles@keywordautopilot.com";
 const DEFAULT_FROM_NAME = "CHASE CONTINENTAL";
