@@ -119,8 +119,9 @@ const Footer = () => {
             <p className="text-sm text-muted-foreground">
               © {new Date().getFullYear()} Chase Continental (Pty) Ltd. All rights reserved.
             </p>
-            {/* The only credential the brand allows anywhere: plain text, no logo. */}
+            {/* The credentials the brand allows in the footer: plain text, no logo. */}
             <p className="text-sm text-muted-foreground">Microsoft for Startups member</p>
+            <p className="text-sm text-muted-foreground">Member of the Microsoft AI Cloud Partner Program</p>
           </div>
           <div className="flex items-center gap-4">
             <a
