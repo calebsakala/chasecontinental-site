@@ -11,8 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import type { CaseStudy } from "./caseStudyData";
 import { getDashboard } from "./MockDashboards";
-
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
+import { BOOK_PATH } from "@/lib/bookings";
 
 interface CaseStudyModalProps {
   study: CaseStudy;
@@ -289,7 +288,7 @@ const CaseStudyModal = ({
             <Button
               size="lg"
               className="w-full sm:w-auto rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold px-8"
-              onClick={() => window.open(BOOK_CALL_URL, "_blank")}
+              onClick={() => window.open(BOOK_PATH, "_blank")}
             >
               Request Product Demo
             </Button>
@@ -297,7 +296,7 @@ const CaseStudyModal = ({
               variant="outline"
               size="lg"
               className="w-full sm:w-auto rounded-full font-semibold px-8"
-              onClick={() => window.open(BOOK_CALL_URL, "_blank")}
+              onClick={() => window.open(BOOK_PATH, "_blank")}
             >
               Plan Implementation
             </Button>

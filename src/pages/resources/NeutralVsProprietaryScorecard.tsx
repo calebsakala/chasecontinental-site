@@ -55,9 +55,9 @@ import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
 
 import heroImage from "@/assets/scorecard-hero.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 const ASSET_KEY = "neutral-vs-proprietary-scorecard";
 
 type CcEventInsert = Database["public"]["Tables"]["cc_events"]["Insert"];
@@ -1028,7 +1028,7 @@ const NeutralVsProprietaryScorecard = () => {
               <Button
                 size="lg"
                 variant="outline"
-                onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+                onClick={() => window.open(BOOK_PATH, "_blank")}
                 className="px-8 py-6 rounded-xl font-bold"
                 style={{ borderColor: config.color, color: config.color }}
               >
@@ -1057,7 +1057,7 @@ const NeutralVsProprietaryScorecard = () => {
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+                  onClick={() => window.open(BOOK_PATH, "_blank")}
                 >
                   Book a scoping call
                 </Button>

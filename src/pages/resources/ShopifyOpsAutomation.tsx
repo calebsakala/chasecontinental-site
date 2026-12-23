@@ -37,9 +37,9 @@ import supportAutomation from "@/assets/shopify/support-automation.jpg";
 import financeReconciliation from "@/assets/shopify/finance-reconciliation.jpg";
 import shippingLogistics from "@/assets/shopify/shipping-logistics.jpg";
 import returnsProcessing from "@/assets/shopify/returns-processing.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 
 /* ─── Use Cases ─── */
 const USE_CASES = [
@@ -306,7 +306,7 @@ const ShopifyOpsAutomation = () => {
                   <ExternalLink className="ml-2 h-5 w-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Button>
               </a>
-              <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">
+              <a href={BOOK_PATH} target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
                   variant="outline"
@@ -792,7 +792,7 @@ const ShopifyOpsAutomation = () => {
                 Explore Chase Agents <ExternalLink className="ml-2 h-5 w-5" />
               </Button>
             </a>
-            <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">
+            <a href={BOOK_PATH} target="_blank" rel="noopener noreferrer">
               <Button
                 size="lg"
                 variant="outline"

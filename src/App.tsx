@@ -47,6 +47,7 @@ const ResourceDownloadRedirect = lazy(
 );
 const ProductsPage = lazy(() => import("./pages/ProductsPage"));
 const CharlesPage = lazy(() => import("./pages/CharlesPage"));
+const BookPage = lazy(() => import("./pages/BookPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const routeFallback = (
@@ -69,6 +70,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/book" element={<BookPage />} />
           <Route path="/blogs" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />

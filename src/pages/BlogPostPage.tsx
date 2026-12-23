@@ -13,8 +13,7 @@ import { Button } from "@/components/ui/button";
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/imageUrl";
 import { getLocalArticle } from "@/content/localArticles";
-
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const POST_QUERY = `*[_type == "post" && slug.current == $slug][0] {
   title,
@@ -252,7 +251,7 @@ const BlogPostPage = () => {
             <Button
               size="lg"
               className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 hover-border-swipe"
-              onClick={() => window.open(BOOK_CALL_URL, "_blank")}
+              onClick={() => window.open(BOOK_PATH, "_blank")}
             >
               Start a Pilot
               <ArrowRight className="ml-2 h-4 w-4" />

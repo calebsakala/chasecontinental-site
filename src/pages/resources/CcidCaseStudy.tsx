@@ -28,9 +28,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 import heroImg from "@/assets/cape-town-hero.jpg";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 const CASE_STUDY_FILE_PATH = "ccid-case-study/ccid-case-study.pdf";
 const CASE_STUDY_ASSET_KEY = "ccid-case-study";
 
@@ -692,7 +692,7 @@ const CcidCaseStudy = () => {
               size="lg"
               variant="outline"
               className="gap-2 text-base px-8"
-              onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+              onClick={() => window.open(BOOK_PATH, "_blank")}
             >
               <Phone className="w-5 h-5" /> Book a scoping call
             </Button>
