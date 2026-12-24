@@ -233,7 +233,7 @@ const bandConfig = {
           "Explore Kubernetes for redundancy across providers to reduce single-vendor risk.",
       },
     ],
-    cta: "Book a scoping call",
+    cta: "Book a meeting",
   },
   medium: {
     label: "Medium Risk",
@@ -265,7 +265,7 @@ const bandConfig = {
           "Negotiate exit clauses and audit your contracts so leaving is not prohibitively expensive.",
       },
     ],
-    cta: "Book a scoping call",
+    cta: "Book a meeting",
   },
   high: {
     label: "High Risk",
@@ -297,7 +297,7 @@ const bandConfig = {
           "Adopt open data standards now (JSON, Parquet) so you can move later without a costly re-platform.",
       },
     ],
-    cta: "Book a scoping call",
+    cta: "Book a meeting",
   },
 };
 
@@ -594,7 +594,7 @@ const NeutralVsProprietaryScorecard = () => {
           
           
 
-          <div className="relative z-10 mx-auto max-w-4xl text-center px-6 pt-24">
+          <div className="relative z-10 mx-auto max-w-4xl text-center px-6">
             <span
               className="inline-block mb-6 rounded-chip border border-border bg-secondary px-5 py-2 text-xs font-semibold text-muted-foreground"
             >
@@ -998,7 +998,7 @@ const NeutralVsProprietaryScorecard = () => {
                 Need implementation support after the scorecard?
               </h2>
               <p className="text-muted-foreground mb-6">
-                Explore Chase Agents first, then book a scoping call for your
+                Explore Chase Agents first, then book a meeting for your
                 migration and rollout plan.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -1009,7 +1009,7 @@ const NeutralVsProprietaryScorecard = () => {
                   variant="outline"
                   onClick={() => window.open(BOOK_PATH, "_blank")}
                 >
-                  Book a scoping call
+                  Book a meeting
                 </Button>
               </div>
             </div>

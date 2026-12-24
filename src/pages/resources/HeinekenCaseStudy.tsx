@@ -341,7 +341,7 @@ const HeinekenCaseStudy = () => {
               className="rounded-control gap-2"
               onClick={() => window.open(BOOK_PATH, "_blank")}
             >
-              <Phone className="h-4 w-4" /> Book a call
+              <Phone className="h-4 w-4" /> Book a meeting
             </Button>
             <Button variant="outline" size="lg" asChild className="rounded-control gap-2">
               <Link to="/#results">

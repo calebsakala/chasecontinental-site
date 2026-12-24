@@ -279,7 +279,7 @@ const faqs = [
   {
     question: "What happens after I complete this?",
     answer:
-      "You'll see your score, risk band, and three prioritized recommendations. You can download a detailed PDF report, explore Chase Agents, and book a scoping call if you want workflow-level guidance.",
+      "You'll see your score, risk band, and three prioritized recommendations. You can download a detailed PDF report, explore Chase Agents, and book a meeting if you want workflow-level guidance.",
   },
 ];
 
@@ -1011,7 +1011,7 @@ const ReliabilityAssessment = () => {
                         Ready to harden this workflow in production?
                       </h3>
                       <p className="text-muted-foreground mb-6">
-                        Explore Chase Agents first, then book a scoping call if
+                        Explore Chase Agents first, then book a meeting if
                         you want workflow-specific implementation support.
                       </p>
                       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -1029,7 +1029,7 @@ const ReliabilityAssessment = () => {
                           onClick={handleBookCall}
                          
                         >
-                          Book a scoping call
+                          Book a meeting
                           <ArrowRight className="ml-2 h-5 w-5" />
                         </Button>
                       </div>

@@ -170,7 +170,7 @@ const ResourcesPage = () => {
 
       {/* Grid */}
       <section className="relative pb-24 px-6">
-        <div className="mx-auto max-w-6xl grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+        <div className="mx-auto max-w-6xl grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {resources.map((r) => {
             const Icon = r.icon;
             const cardClass =
@@ -189,7 +189,7 @@ const ResourcesPage = () => {
                 <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                   {r.description}
                 </p>
-                <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-teal opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-teal opacity-100 ">
                   Explore <ArrowRight className="h-4 w-4" />
                 </div>
               </>

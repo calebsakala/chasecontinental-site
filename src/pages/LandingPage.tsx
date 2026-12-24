@@ -4,10 +4,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { BOOK_LABEL, BOOK_PATH } from "@/lib/bookings";
-import dayWide from "@/assets/home/screen-day-wide.webp";
-import dayPhone from "@/assets/home/screen-day-phone.webp";
-import runsWide from "@/assets/home/screen-runs-wide.webp";
-import runsPhone from "@/assets/home/screen-runs-phone.webp";
+import heroVision from "@/assets/hero-vision.webp";
+import robot from "@/assets/home/robot.webp";
+import chaseAgents from "@/assets/home/chase-agents.webp";
 
 const CHASE_AGENTS_URL = "https://chaseagents.com";
 
@@ -93,51 +92,35 @@ const TEAM = [
 const title = "text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-foreground md:text-[38px]";
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
 
-type Shot = { src: string; w: number; h: number };
-const DAY: Record<"wide" | "phone", Shot> = { wide: { src: dayWide, w: 2000, h: 1250 }, phone: { src: dayPhone, w: 780, h: 1280 } };
-const RUNS: Record<"wide" | "phone", Shot> = { wide: { src: runsWide, w: 2000, h: 920 }, phone: { src: runsPhone, w: 708, h: 772 } };
-
-/** A real screen of the product: one picture for a computer, another taken on a phone, so its words can be read. */
-const Screen = ({ of, alt, first = false }: { of: typeof DAY; alt: string; first?: boolean }) => (
-  <picture>
-    <source media="(min-width: 768px)" srcSet={of.wide.src} width={of.wide.w} height={of.wide.h} />
-    <img
-      src={of.phone.src}
-      width={of.phone.w}
-      height={of.phone.h}
-      alt={alt}
-      loading={first ? "eager" : "lazy"}
-      {...(first ? { fetchpriority: "high" } : {})}
-      className="block h-auto w-full rounded-card border border-foreground/15 bg-background "
-    />
-  </picture>
-);
-
 const LandingPage = () => (
   <div className="min-h-screen bg-background">
     <Header />
 
     <main className="pt-16">
-      {/* What we do, for whom, what to press; then the work itself. */}
+      {/* What we do, for whom, what to press; beside it the picture people know us by. */}
       <section>
-        <div className={`${wrap} pb-12 pt-12 md:pb-16 md:pt-20`}>
-          <h1 className="text-[40px] font-medium leading-[1.06] tracking-[-0.03em] text-foreground md:text-[clamp(44px,5.2vw,70px)]">
-            We build software that changes <span className="text-teal-ink md:block">the way people work.</span>
-          </h1>
-          <div className="mt-6 flex flex-col gap-7 md:mt-8 md:flex-row md:items-end md:justify-between md:gap-12">
-            <p className="max-w-xl text-[17px] leading-relaxed text-foreground/80 md:text-xl md:leading-relaxed">
+        <div className={`${wrap} grid items-center gap-10 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-[1fr_1.08fr] lg:gap-14`}>
+          <div>
+            <h1 className="text-[40px] font-medium leading-[1.06] tracking-[-0.03em] text-foreground md:text-[56px]">
+              We build software that changes <span className="text-teal-ink">the way people work.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-foreground/80 md:text-xl md:leading-relaxed">
               For organisations where too much is still done by hand: we redesign how the work is done, then build the AI
               automation and custom software that does it.
             </p>
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button size="lg" asChild><Link to={BOOK_PATH}>{BOOK_LABEL}</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/products">See our work</Link></Button>
             </div>
           </div>
-          <div className="mt-10 rounded-window bg-stone p-3 md:mt-14 md:p-8">
-            <Screen first of={DAY} alt="The first page of Chase Agents: a box to describe a job, and under it what is waiting for a person, such as 42 payment reminders to approve." />
-            <p className="mt-3 px-1 text-sm text-muted-foreground md:mt-5">Chase Agents, our own platform. The data on screen is invented.</p>
-          </div>
+          <img
+            src={heroVision}
+            width={1360}
+            height={752}
+            alt="A person seeing all the systems of a business in one view"
+            fetchPriority="high"
+            className="aspect-[4/3] w-full rounded-window object-cover object-right lg:aspect-[1/1]"
+          />
         </div>
       </section>
 
@@ -158,7 +141,7 @@ const LandingPage = () => (
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 border-t border-border pt-7">
             <span className="text-base font-semibold text-foreground">Meta Tech Provider</span>
             <span className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <span className="w-full text-[15px] text-muted-foreground sm:w-auto">Backed by</span>
+              <span className="w-full text-[15px] text-muted-foreground sm:w-auto">Startup programmes</span>
               <img src="/static/images/google-cloud-startups.webp" alt="Google Cloud for Startups" loading="lazy" className="h-[30px] w-auto" />
               <img src="/static/images/ms-startups-badge.png" alt="Microsoft for Startups" loading="lazy" className="h-[30px] w-auto rounded-chip" />
             </span>
@@ -181,9 +164,14 @@ const LandingPage = () => (
             </a>
           </Button>
         </div>
-        <div className="mt-9 md:mt-12">
-          <Screen of={RUNS} alt="Four automations in Chase Agents, each with its steps and its last runs. Two broke off, and each says in words what to do." />
-        </div>
+        <img
+          src={chaseAgents}
+          width={1024}
+          height={503}
+          loading="lazy"
+          alt="The Chase Agents website: reliable AI automation, built for scale, connected to the tools a business already uses"
+          className="mt-9 block h-auto w-full rounded-window md:mt-12"
+        />
       </section>
 
       <section id="results" className="scroll-mt-16 border-t border-border">
@@ -215,8 +203,10 @@ const LandingPage = () => (
 
       <section className="border-t border-border">
         <div className={`${wrap} py-14 md:py-24`}>
+        <div className="grid items-center gap-8 md:grid-cols-[1fr_360px] md:gap-14">
+        <div>
         <h2 className={`${title} max-w-2xl`}>We start with your business, not with technology.</h2>
-        <ol className="mt-8 grid gap-6 md:mt-12 md:grid-cols-4 md:gap-8">
+        <ol className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 md:gap-8">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-4 md:block md:border-t md:border-foreground md:pt-5">
               <span className="w-5 shrink-0 text-[17px] font-medium text-muted-foreground" aria-hidden>{i + 1}</span>
@@ -227,6 +217,9 @@ const LandingPage = () => (
             </li>
           ))}
         </ol>
+        </div>
+        <img src={robot} width={850} height={900} loading="lazy" alt="A digital employee at work on a tablet" className="mx-auto h-auto w-full max-w-[280px] md:max-w-none" />
+        </div>
         <div className="mt-12 border-t border-border pt-7 md:mt-16 md:flex md:gap-14">
           <h2 className="shrink-0 text-[17px] font-medium leading-relaxed tracking-normal text-foreground">Where we work</h2>
           <p className="mt-2 text-[17px] leading-relaxed text-muted-foreground md:mt-0">{SECTORS_TEXT}</p>

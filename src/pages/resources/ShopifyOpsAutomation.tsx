@@ -195,7 +195,7 @@ const ShopifyOpsAutomation = () => {
 
         
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-32 w-full">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
           <div className="max-w-3xl">
             <span
               className="inline-flex items-center gap-2 mb-6 rounded-chip border border-border bg-secondary px-4 py-2 text-xs font-semibold text-muted-foreground"
@@ -221,28 +221,24 @@ const ShopifyOpsAutomation = () => {
             <div
               className="flex flex-col sm:flex-row gap-4"
             >
-              <a
+              <Button asChild
+                  size="lg"
+                  className="rounded-control"
+                ><a
                 href={CHASE_AGENTS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Button
-                  size="lg"
-                  className="rounded-control"
-                >
                   Explore Chase Agents
                   <ExternalLink className="ml-2 h-5 w-5 transition-transform" />
-                </Button>
-              </a>
-              <a href={BOOK_PATH} target="_blank" rel="noopener noreferrer">
-                <Button
+                </a></Button>
+              <Button asChild
                   size="lg"
                   variant="outline"
                   className="rounded-control"
-                >
-                  Book a scoping call
-                </Button>
-              </a>
+                ><a href={BOOK_PATH} target="_blank" rel="noopener noreferrer">
+                  Book a meeting
+                </a></Button>
             </div>
           </div>
         </div>
@@ -349,16 +345,14 @@ const ShopifyOpsAutomation = () => {
                   </ul>
                 </div>
 
-                <a
+                <Button asChild className="mt-4 rounded-control"><a
                   href={CHASE_AGENTS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button className="mt-4 rounded-control">
                     See this in Chase Agents{" "}
                     <ExternalLink className="ml-2 h-4 w-4" />
-                  </Button>
-                </a>
+                  </a></Button>
               </div>
             </div>
           </>
@@ -563,19 +557,17 @@ const ShopifyOpsAutomation = () => {
                     </li>
                   ))}
                 </ul>
-                <a
+                <Button asChild
+                    size="lg"
+                    className="rounded-control"
+                  ><a
                   href={CHASE_AGENTS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button
-                    size="lg"
-                    className="rounded-control"
-                  >
                     Explore Chase Agents{" "}
                     <ExternalLink className="ml-2 h-5 w-5" />
-                  </Button>
-                </a>
+                  </a></Button>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 {[
@@ -669,27 +661,23 @@ const ShopifyOpsAutomation = () => {
             Master AI agents. Eliminate tool silos. Deliver reliability.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
+            <Button asChild
+                size="lg"
+                className="rounded-control"
+              ><a
               href={CHASE_AGENTS_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button
-                size="lg"
-                className="rounded-control"
-              >
                 Explore Chase Agents <ExternalLink className="ml-2 h-5 w-5" />
-              </Button>
-            </a>
-            <a href={BOOK_PATH} target="_blank" rel="noopener noreferrer">
-              <Button
+              </a></Button>
+            <Button asChild
                 size="lg"
                 variant="outline"
                 className="rounded-control"
-              >
-                Book a scoping call
-              </Button>
-            </a>
+              ><a href={BOOK_PATH} target="_blank" rel="noopener noreferrer">
+                Book a meeting
+              </a></Button>
           </div>
         </div>
       </section>

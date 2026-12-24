@@ -609,7 +609,7 @@ const CcidCaseStudy = () => {
               className="gap-2"
               onClick={() => window.open(BOOK_PATH, "_blank")}
             >
-              <Phone className="w-5 h-5" /> Book a scoping call
+              <Phone className="w-5 h-5" /> Book a meeting
             </Button>
           </div>
         </div>

@@ -77,7 +77,7 @@ const BlogPage = () => {
 
       <main className="pt-16">
         {/* Hero */}
-        <section className="relative overflow-hidden py-28 px-6">
+        <section className="relative overflow-hidden pt-28 pb-4 md:pt-36 px-6">
           
           <div className="relative z-10 mx-auto max-w-4xl text-center">
             <div

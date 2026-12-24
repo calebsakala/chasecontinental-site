@@ -475,7 +475,7 @@ const FiveDayPilotChallenge = () => {
         
         
 
-        <div className="relative z-10 mx-auto max-w-4xl text-center px-6 pt-24">
+        <div className="relative z-10 mx-auto max-w-4xl text-center px-6">
           <span
             className="inline-block mb-6 rounded-chip border border-border bg-secondary px-5 py-2 text-xs font-semibold text-muted-foreground"
           >

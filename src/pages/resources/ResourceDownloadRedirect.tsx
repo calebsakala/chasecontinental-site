@@ -107,7 +107,7 @@ const ResourceDownloadRedirect = () => {
                      
                     >
                       <Link to={assetRoute.resourcePath}>
-                        Return to the resource page
+                        Back to the resource
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                     </Button>

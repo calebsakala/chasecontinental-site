@@ -482,7 +482,7 @@ const DeterministicBlueprint = () => {
         
         
 
-        <div className="relative z-10 mx-auto max-w-4xl text-center px-6 pt-24">
+        <div className="relative z-10 mx-auto max-w-4xl text-center px-6">
           <span
             className="inline-block mb-6 rounded-chip border border-border bg-secondary px-5 py-2 text-xs font-semibold text-muted-foreground"
           >
@@ -880,7 +880,7 @@ const DeterministicBlueprint = () => {
             Ready to run this as an operating layer?
           </h2>
           <p className="text-muted-foreground mb-6">
-            Explore Chase Agents first, then book a scoping call if you want
+            Explore Chase Agents first, then book a meeting if you want
             workflow-level implementation support.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -891,7 +891,7 @@ const DeterministicBlueprint = () => {
               variant="outline"
               onClick={() => window.open(BOOK_PATH, "_blank")}
             >
-              Book a scoping call
+              Book a meeting
             </Button>
           </div>
         </div>

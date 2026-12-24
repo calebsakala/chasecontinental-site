@@ -704,8 +704,8 @@ const AiRoiCalculator = () => {
           
 
           {/* Content */}
-          <div className="container mx-auto px-4 relative z-10 py-32">
-            <div className="max-w-3xl rounded-card bg-background p-8">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="max-w-3xl">
               {/* Trust Badge */}
               <div
                 className="mb-6"
@@ -722,18 +722,17 @@ const AiRoiCalculator = () => {
               <h1
                 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 leading-tight"
               >
-                Calculate Your
+                Work out your
                 <span className="block text-teal">
-                  AI Automation ROI
+                  AI automation ROI
                 </span>
               </h1>
 
               <p
                 className="text-xl text-muted-foreground mb-8 max-w-2xl"
               >
-                Get enterprise-grade projections based on your sector, revenue,
-                and team size. Powered by research from the world's leading
-                research firms.
+                Pick your sector, revenue and team size, and see what automation
+                could save you. These are estimates, not a guarantee.
               </p>
 
               {/* Quick Stats */}
@@ -759,7 +758,7 @@ const AiRoiCalculator = () => {
         </section>
 
         {/* Calculator Section */}
-        <section className="py-16 -mt-20 relative z-20">
+        <section className="pb-16">
           <div className="container mx-auto px-4">
             <div
               className="max-w-6xl mx-auto"
@@ -1345,7 +1344,7 @@ const AiRoiCalculator = () => {
                   className="w-full"
                   onClick={() => window.open(BOOK_PATH, "_blank")}
                 >
-                  Book a scoping call
+                  Book a meeting
                 </Button>
               </div>
               <Button type="submit" disabled={isSubmitting} className="w-full">

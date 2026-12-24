@@ -127,6 +127,11 @@
     font-family: var(--font-heading);
     @apply font-medium;
     letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   h1 {
@@ -254,5 +259,29 @@
 
   .font-heading {
     font-family: var(--font-heading);
+  }
+}
+
+/* Our green is 4.24 to 1 on stone, under the 4.5 that small words need. On stone the words are ink;
+   on paper and white they stay green. */
+@layer utilities {
+  .bg-stone .text-teal,
+  .bg-secondary .text-teal,
+  .bg-secondary.text-teal,
+  .bg-stone .bg-secondary .text-teal,
+  .bg-card .bg-secondary .text-teal,
+  .bg-background .bg-secondary .text-teal {
+    color: hsl(var(--foreground));
+  }
+  .bg-stone .bg-card .text-teal,
+  .bg-stone .bg-background .text-teal,
+  .bg-secondary .bg-card .text-teal,
+  .bg-secondary .bg-background .text-teal,
+  .bg-stone .bg-background.text-teal {
+    color: hsl(var(--teal));
+  }
+  .bg-stone .bg-card .bg-secondary .text-teal,
+  .bg-stone .bg-card .bg-secondary.text-teal {
+    color: hsl(var(--foreground));
   }
 }

@@ -245,15 +245,15 @@ const BlogPostPage = () => {
               Want this in your business?
             </h2>
             <p className="mb-8 text-muted-foreground">
-              If you want AI automation that actually works day-to-day, let's
-              talk.
+              Tell us where the work slows down, and we will show you what we
+              would automate first.
             </p>
             <Button
               size="lg"
               className="rounded-control hover-border-swipe"
               onClick={() => window.open(BOOK_PATH, "_blank")}
             >
-              Start a Pilot
+              Book a meeting
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </div>

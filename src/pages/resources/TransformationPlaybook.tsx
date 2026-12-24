@@ -18,6 +18,7 @@ import { queueResourceEmail } from "@/lib/resourceEmail";
 
 import PagePicture from "@/components/PagePicture";
 import playbookPages from "@/assets/playbook/playbook-pages.jpg";
+import workflowLines from "@/assets/playbook/workflow-lines.jpg";
 import playbookCover from "@/assets/playbook/playbook-cover.jpg";
 import { BOOK_PATH } from "@/lib/bookings";
 
@@ -120,11 +121,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "Do you implement this?",
-    a: "Yes. Chase Agents is built around the exact approach described in this playbook. Explore it first, then book a scoping call if you want implementation help.",
+    a: "Yes. Chase Agents is built around the exact approach described in this playbook. Explore it first, then book a meeting if you want implementation help.",
   },
   {
     q: "What happens after download?",
-    a: "You'll get immediate access to the PDF. Then you can explore Chase Agents or book a scoping call to discuss how this applies to your workflows.",
+    a: "You'll get immediate access to the PDF. Then you can explore Chase Agents or book a meeting to discuss how this applies to your workflows.",
   },
 ];
 
@@ -335,11 +336,11 @@ const TransformationPlaybook = () => {
         <Header />
 
         {/* ─── Hero Section ─── */}
-        <section className="relative pt-20 pb-12 md:pt-36 md:pb-28 overflow-hidden">
+        <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
           {/* Background */}
           
 
-          <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               {/* Left: Copy */}
               <div
@@ -385,11 +386,12 @@ const TransformationPlaybook = () => {
               >
                 <div className="relative">
                   {/* Main playbook cover */}
-                  <div className="relative rounded-card overflow-hidden border border-border">
+                  <div className="relative overflow-hidden rounded-window">
+                    <img src={workflowLines} alt="" className="absolute inset-0 h-full w-full object-cover" />
                     <img
                       src={playbookCover}
                       alt="AI Transformation Playbook Cover"
-                      className="w-full h-auto"
+                      className="relative mx-auto my-10 h-auto w-3/4 rounded-card"
                     />
                   </div>
                 </div>
@@ -731,7 +733,7 @@ const TransformationPlaybook = () => {
                             3
                           </div>
                           <div>
-                            <p className="font-medium">Book a scoping call</p>
+                            <p className="font-medium">Book a meeting</p>
                             <p className="text-sm text-muted-foreground">
                               We'll help you apply it to your context
                             </p>
@@ -758,7 +760,7 @@ const TransformationPlaybook = () => {
                          
                         >
                           <Calendar className="mr-2 h-5 w-5" />
-                          Book a scoping call
+                          Book a meeting
                         </Button>
                       </div>
                     </div>
@@ -845,7 +847,7 @@ const TransformationPlaybook = () => {
                 </Button>
                 <Button size="lg" variant="outline" onClick={handleBookCall}>
                   <Calendar className="mr-2 h-5 w-5" />
-                  Book a scoping call
+                  Book a meeting
                 </Button>
               </div>
             </div>

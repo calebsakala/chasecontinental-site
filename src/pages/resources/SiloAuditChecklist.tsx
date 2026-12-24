@@ -251,7 +251,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What happens after I download the report?",
-    a: "You'll get a personalised PDF with your overall score, category breakdowns, and prioritised recommendations. Then you can explore Chase Agents or book a scoping call for your workflow.",
+    a: "You'll get a personalised PDF with your overall score, category breakdowns, and prioritised recommendations. Then you can explore Chase Agents or book a meeting for your workflow.",
   },
 ];
 
@@ -581,7 +581,7 @@ const SiloAuditChecklist = () => {
         
         
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-32 grid lg:grid-cols-5 gap-12 items-center w-full">
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-5 gap-12 items-center w-full">
           <div className="lg:col-span-3">
             <span
               className="inline-flex items-center gap-2 mb-6 rounded-chip border border-border bg-secondary px-4 py-2 text-xs font-semibold text-muted-foreground"
@@ -1212,7 +1212,7 @@ const SiloAuditChecklist = () => {
                   </strong>
                 </p>
 
-                <a
+                <Button asChild className="rounded-control mb-6"><a
                   href={pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1222,11 +1222,9 @@ const SiloAuditChecklist = () => {
                     })
                   }
                 >
-                  <Button className="rounded-control mb-6">
                     <Download className="mr-2 h-5 w-5" />
                     Download PDF
-                  </Button>
-                </a>
+                  </a></Button>
 
                 <div className="mt-8 text-left space-y-3">
                   <h4 className="text-sm font-semibold text-teal">
@@ -1246,7 +1244,7 @@ const SiloAuditChecklist = () => {
                   ))}
                 </div>
 
-                <a
+                <Button asChild className="mt-8 rounded-control"><a
                   href={CHASE_AGENTS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1256,13 +1254,14 @@ const SiloAuditChecklist = () => {
                     })
                   }
                 >
-                  <Button className="mt-8 rounded-control">
                     Explore Chase Agents
                     <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </a>
+                  </a></Button>
 
-                <a
+                <Button asChild
+                    variant="outline"
+                    className="mt-3 rounded-control"
+                  ><a
                   href={BOOK_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1272,13 +1271,8 @@ const SiloAuditChecklist = () => {
                     })
                   }
                 >
-                  <Button
-                    variant="outline"
-                    className="mt-3 rounded-control"
-                  >
-                    Book a scoping call
-                  </Button>
-                </a>
+                    Book a meeting
+                  </a></Button>
               </div>
             </div>
           </section>
@@ -1360,18 +1354,20 @@ const SiloAuditChecklist = () => {
           </h2>
           <p className="text-sm text-muted-foreground mb-8">
             Start with Chase Agents to see deterministic automation patterns,
-            then book a scoping call when you want workflow-level guidance.
+            then book a meeting when you want workflow-level guidance.
           </p>
-          <a href={CHASE_AGENTS_URL} target="_blank" rel="noopener noreferrer">
-            <Button
+          <Button asChild
               size="lg"
               className="rounded-control"
-            >
+            ><a href={CHASE_AGENTS_URL} target="_blank" rel="noopener noreferrer">
               Explore Chase Agents
               <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </a>
-          <a
+            </a></Button>
+          <Button asChild
+              size="lg"
+              variant="outline"
+              className="mt-3 rounded-control"
+            ><a
             href={BOOK_PATH}
             target="_blank"
             rel="noopener noreferrer"
@@ -1381,15 +1377,9 @@ const SiloAuditChecklist = () => {
               })
             }
           >
-            <Button
-              size="lg"
-              variant="outline"
-              className="mt-3 rounded-control"
-            >
-              Book a scoping call
+              Book a meeting
               <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </a>
+            </a></Button>
         </div>
       </section>
 

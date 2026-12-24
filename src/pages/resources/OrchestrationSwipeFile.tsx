@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { ArrowRight, Lock, Download, Loader2, Zap, AlertTriangle, Lightbulb } from "lucide-react";
+import { ArrowRight, Download, Loader2, Zap, AlertTriangle, Lightbulb } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -507,26 +507,21 @@ const OrchestrationSwipeFile = () => {
               Preview the Patterns
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Here's a taste of the 15 battle-tested workflow patterns inside.
+              Three of the 15 workflow patterns inside.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {workflows.map((wf, i) => {
-              const isLocked = i >= 3 && !unlocked;
+            {(unlocked ? workflows : workflows.slice(0, 3)).map((wf) => {
               return (
                 <div
                   key={wf.id}
                   className="relative"
                 >
                   <Card
-                    className={`h-full bg-card border-border hover:border-border transition-all ${
-                      isLocked ? "select-none" : ""
-                    }`}
+                    className="h-full bg-card border-border"
                   >
-                    <CardContent
-                      className={`p-6 ${isLocked ? "filter" : ""}`}
-                    >
+                    <CardContent className="p-6">
                       <div className="flex items-center justify-between mb-4">
                         <span className="text-xs font-semibold text-muted-foreground">
                           #{wf.id}
@@ -563,16 +558,6 @@ const OrchestrationSwipeFile = () => {
                       </div>
                     </CardContent>
                   </Card>
-
-                  {/* Lock overlay */}
-                  {isLocked && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-card rounded-control border border-border">
-                      <Lock className="h-8 w-8 text-foreground mb-2" />
-                      <span className="text-sm font-semibold text-foreground">
-                        Unlock All 15
-                      </span>
-                    </div>
-                  )}
                 </div>
               );
             })}
@@ -580,14 +565,17 @@ const OrchestrationSwipeFile = () => {
 
           {!unlocked && (
             <div
-              className="mt-12 text-center"
+              className="mt-10 text-center"
             >
+              <p className="mb-5 text-muted-foreground">
+                {workflows.length - 3} more patterns are in the file.
+              </p>
               <Button
                 size="lg"
                 onClick={handleGetSwipeFile}
                 className="rounded-control"
               >
-                Unlock All 15 Patterns
+                Get all 15 patterns
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>
@@ -648,7 +636,7 @@ const OrchestrationSwipeFile = () => {
             </p>
             <Card className="bg-secondary border-border">
               <CardContent className="p-8">
-                <div className="grid grid-cols-3 gap-6 text-center">
+                <div className="grid gap-6 text-center sm:grid-cols-3">
                   {[
                     { stat: "Integration", label: "Where most failures happen" },
                     { stat: "Resilience", label: "Handle exceptions gracefully" },
@@ -716,7 +704,7 @@ const OrchestrationSwipeFile = () => {
                 variant="outline"
                 onClick={() => window.open(BOOK_PATH, "_blank")}
               >
-                Book a scoping call
+                Book a meeting
               </Button>
             </div>
           </div>

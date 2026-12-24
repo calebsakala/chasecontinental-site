@@ -63,13 +63,13 @@ const StatusBadge = ({
 }) => {
   const colors: Record<string, string> = {
     active:
-      "bg-secondary text-teal dark:bg-secondary dark:text-teal",
+      "bg-background text-teal border border-border",
     warning:
       "bg-secondary text-foreground dark:bg-secondary dark:text-foreground",
     critical: "bg-destructive/10 text-destructive dark:bg-destructive/10 dark:text-destructive",
-    pending: "bg-secondary text-teal dark:bg-secondary dark:text-teal",
+    pending: "bg-background text-teal border border-border",
     resolved:
-      "bg-secondary text-teal dark:bg-secondary dark:text-teal",
+      "bg-background text-teal border border-border",
     draft: "bg-secondary text-muted-foreground dark:bg-secondary dark:text-muted-foreground",
   };
   return (
@@ -146,7 +146,7 @@ const DashShell = ({
     </div>
     {/* Tab bar */}
     {tabs && (
-      <div className="flex gap-0 border-b border-border px-3 bg-secondary">
+      <div className="flex gap-0 border-b border-border px-3 bg-background">
         {tabs.map((tab, i) => (
           <button
             key={tab}
