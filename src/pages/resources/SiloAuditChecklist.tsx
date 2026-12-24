@@ -1,27 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  CheckCircle2,
-  AlertTriangle,
-  Shield,
-  ArrowRight,
-  Download,
-  Lock,
-  ChevronDown,
-  ChevronUp,
-  Eye,
-  Network,
-  Workflow,
-  ClipboardCheck,
-  BarChart3,
-  Users,
-  Clock,
-  Zap,
-  Bot,
-  DollarSign,
-  ShieldCheck,
-  Scaling,
-} from "lucide-react";
+import { CheckCircle2, AlertTriangle, ArrowRight, Download, Lock, ChevronDown, ChevronUp, Eye, Network, ClipboardCheck, BarChart3, Bot, DollarSign, ShieldCheck, Scaling } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -31,8 +9,9 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { useToast } from "@/hooks/use-toast";
 import { queueResourceEmail } from "@/lib/resourceEmail";
-import siloHero from "@/assets/silo-audit-hero.jpg";
 import { BOOK_PATH } from "@/lib/bookings";
+import PagePicture from "@/components/PagePicture";
+import siloHero from "@/assets/silo-audit-hero.jpg";
 
 /* ─── Constants ─── */
 const META_TITLE = "AI Agent Silo Checklist: Free Assessment | Chase Agents";
@@ -594,113 +573,61 @@ const SiloAuditChecklist = () => {
       <Header />
 
       {/* ─── HERO, Dark immersive with visible image ─── */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+      <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
         {/* Full-bleed background image with strong overlays for text legibility */}
-        <div className="absolute inset-0 z-0">
-          <img src={siloHero} alt="" className="w-full h-full object-cover" />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to right, rgba(7,12,25,0.92) 0%, rgba(7,12,25,0.75) 50%, rgba(7,12,25,0.3) 100%)",
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(7,12,25,0.95) 0%, transparent 40%, rgba(7,12,25,0.4) 100%)",
-            }}
-          />
-        </div>
+        
 
         {/* Animated floating orbs */}
-        <motion.div
-          className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full opacity-20"
-          style={{
-            background:
-              "radial-gradient(circle, hsl(190 95% 50% / 0.4), transparent)",
-          }}
-          animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.1, 1] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-1/3 right-1/3 w-48 h-48 rounded-full opacity-15"
-          style={{
-            background:
-              "radial-gradient(circle, hsl(160 84% 39% / 0.4), transparent)",
-          }}
-          animate={{ x: [0, -20, 0], y: [0, 15, 0], scale: [1, 1.15, 1] }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        />
+        
+        
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-32 grid lg:grid-cols-5 gap-12 items-center w-full">
           <div className="lg:col-span-3">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 mb-6 rounded-full border border-cyan/30 bg-cyan/10 backdrop-blur-sm px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[hsl(var(--cyan))]"
+            <span
+              className="inline-flex items-center gap-2 mb-6 rounded-chip border border-border bg-secondary px-4 py-2 text-xs font-semibold text-muted-foreground"
             >
               <Bot className="h-3.5 w-3.5" />
               Free AI Readiness Assessment
-            </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-heading text-white mb-6"
-              style={{ lineHeight: 1.05 }}
+            </span>
+            <h1
+              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold font-heading text-foreground mb-6"
             >
               Are your AI agents{" "}
-              <span className="bg-gradient-to-r from-[hsl(var(--cyan))] to-[hsl(var(--teal))] bg-clip-text text-transparent">
+              <span className="text-teal">
                 building new silos?
               </span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-lg md:text-xl text-white/90 mb-10 max-w-2xl leading-relaxed"
+            </h1>
+            <p
+              className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed"
             >
               Most organisations deploying AI automation are unknowingly
               recreating the same interoperability problems they had with
               traditional software. This 10-minute assessment reveals exactly
               where.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+            </p>
+            <div
               className="flex flex-col sm:flex-row gap-4"
             >
               <Button
                 size="lg"
                 onClick={handleStartChecklist}
-                className="group text-base font-semibold px-8 py-6 rounded-xl bg-[hsl(var(--cyan))] text-[hsl(var(--cyan-foreground))] hover:bg-[hsl(var(--cyan))]/90 transition-all duration-300 shadow-[0_0_30px_hsl(var(--cyan)/0.3)]"
+                className="rounded-control"
               >
                 Start the assessment
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform" />
               </Button>
-              <span className="text-sm text-white/70 self-center">
+              <span className="text-sm text-muted-foreground self-center">
                 ~10 minutes · No technical knowledge required
               </span>
-            </motion.div>
+            </div>
           </div>
 
           {/* Stats card - glassmorphism on dark */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
+          <div
             className="lg:col-span-2"
           >
-            <div className="rounded-2xl p-6 backdrop-blur-xl border border-white/10 bg-white/5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--cyan))] mb-5">
+            <div className="rounded-card p-6 border border-border bg-secondary">
+              <div className="text-xs font-semibold text-muted-foreground mb-5">
                 Why this matters
               </div>
               <div className="space-y-4">
@@ -724,34 +651,32 @@ const SiloAuditChecklist = () => {
                     source: "MIT NANDA, 2025",
                   },
                 ].map((item, i) => (
-                  <motion.div
+                  <div
                     key={i}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + i * 0.1 }}
-                    className="p-4 rounded-xl border border-white/10 bg-white/10"
+                    className="p-4 rounded-card border border-border bg-secondary"
                   >
-                    <p className="text-2xl font-bold font-heading text-[hsl(var(--cyan))]">
+                    <p className="text-2xl font-semibold font-heading text-teal">
                       {item.stat}
                     </p>
-                    <p className="text-xs text-white/80 mt-1 leading-relaxed">
+                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                       {item.label}
                     </p>
-                    <p className="text-[10px] text-white/50 mt-1 italic">
-                     , {item.source}
+                    <p className="text-xs text-muted-foreground mt-1 italic">
+                     {item.source}
                     </p>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
+        <PagePicture src={siloHero} alt="" />
       </section>
 
       {/* ─── WHAT YOU'LL GET ─── */}
-      <section className="py-12 md:py-20 px-6 bg-card/50">
+      <section className="py-12 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-bold font-heading text-foreground mb-10 text-center">
+          <h2 className="text-3xl font-semibold font-heading text-foreground mb-10 text-center">
             What you'll uncover
           </h2>
           <div className="grid sm:grid-cols-2 gap-5">
@@ -773,17 +698,13 @@ const SiloAuditChecklist = () => {
                 text: "Visibility into whether your AI investments are creating leverage, or just overhead",
               },
             ].map((item, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex gap-4 p-5 rounded-xl border border-border bg-card"
+                className="flex gap-4 p-5 rounded-card border border-border bg-card"
               >
-                <item.icon className="h-6 w-6 flex-shrink-0 mt-0.5 text-cyan" />
+                <item.icon className="h-6 w-6 flex-shrink-0 mt-0.5 text-teal" />
                 <p className="text-sm text-muted-foreground">{item.text}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -793,7 +714,7 @@ const SiloAuditChecklist = () => {
       {phase === "landing" && (
         <section className="py-12 md:py-20 px-6">
           <div className="mx-auto max-w-4xl">
-            <h2 className="text-3xl font-bold font-heading text-foreground mb-10 text-center">
+            <h2 className="text-3xl font-semibold font-heading text-foreground mb-10 text-center">
               How it works
             </h2>
             <div className="grid md:grid-cols-3 gap-6">
@@ -817,23 +738,19 @@ const SiloAuditChecklist = () => {
                   desc: "Receive a personalised PDF with prioritised recommendations tailored to your specific gaps.",
                 },
               ].map((s, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
-                  className="relative p-6 rounded-xl border border-border bg-card"
+                  className="relative p-6 rounded-card border border-border bg-card"
                 >
-                  <span className="text-5xl font-bold font-heading absolute top-4 right-4 text-cyan/10">
+                  <span className="text-5xl font-semibold font-heading absolute top-4 right-4 text-teal">
                     {s.step}
                   </span>
-                  <s.icon className="h-8 w-8 text-cyan mb-3" />
-                  <h3 className="text-lg font-bold text-foreground mb-2">
+                  <s.icon className="h-8 w-8 text-teal mb-3" />
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
                     {s.title}
                   </h3>
                   <p className="text-sm text-muted-foreground">{s.desc}</p>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -842,18 +759,18 @@ const SiloAuditChecklist = () => {
 
       {/* ─── AUDIT PREVIEW ─── */}
       {phase === "landing" && (
-        <section className="py-12 md:py-20 px-6 bg-card/50">
+        <section className="py-12 md:py-20 px-6 bg-stone">
           <div className="mx-auto max-w-3xl">
-            <h2 className="text-3xl font-bold font-heading text-foreground mb-8 text-center">
+            <h2 className="text-3xl font-semibold font-heading text-foreground mb-8 text-center">
               Preview the 20-point assessment
             </h2>
-            <div className="rounded-xl border border-border overflow-hidden bg-card">
+            <div className="rounded-card border border-border overflow-hidden bg-card">
               {CHECKLIST_ITEMS.slice(0, 6).map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-4 px-6 py-4 border-b border-border/50"
+                  className="flex items-center gap-4 px-6 py-4 border-b border-border"
                 >
-                  <span className="text-xs font-mono w-6 text-cyan">
+                  <span className="text-xs font-mono w-6 text-teal">
                     {String(item.id).padStart(2, "0")}
                   </span>
                   <span className="text-sm text-muted-foreground">
@@ -862,13 +779,13 @@ const SiloAuditChecklist = () => {
                 </div>
               ))}
               <div className="relative">
-                <div className="blur-sm pointer-events-none select-none">
+                <div className="pointer-events-none select-none">
                   {CHECKLIST_ITEMS.slice(6, 10).map((item, i) => (
                     <div
                       key={i}
-                      className="flex items-center gap-4 px-6 py-4 border-b border-border/50"
+                      className="flex items-center gap-4 px-6 py-4 border-b border-border"
                     >
-                      <span className="text-xs font-mono w-6 text-cyan">
+                      <span className="text-xs font-mono w-6 text-teal">
                         {String(item.id).padStart(2, "0")}
                       </span>
                       <span className="text-sm text-muted-foreground">
@@ -877,10 +794,10 @@ const SiloAuditChecklist = () => {
                     </div>
                   ))}
                 </div>
-                <div className="absolute inset-0 flex items-center justify-center backdrop-blur-sm bg-background/60">
+                <div className="absolute inset-0 flex items-center justify-center bg-background">
                   <Button
                     onClick={handleStartChecklist}
-                    className="font-semibold px-6 py-3 rounded-xl bg-cyan text-cyan-foreground hover:bg-cyan/90"
+                    className="rounded-control"
                   >
                     <Lock className="mr-2 h-4 w-4" />
                     Start the full assessment
@@ -893,17 +810,14 @@ const SiloAuditChecklist = () => {
       )}
 
       {/* ─── INTERACTIVE CHECKLIST ─── */}
-      <AnimatePresence>
+      <>
         {(phase === "checklist" || phase === "gated") && (
-          <motion.section
+          <section
             ref={checklistRef}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
             className="py-12 md:py-20 px-6"
           >
             <div className="mx-auto max-w-3xl">
-              <h2 className="text-3xl font-bold font-heading text-foreground mb-3 text-center">
+              <h2 className="text-3xl font-semibold font-heading text-foreground mb-3 text-center">
                 AI Agent Silo Assessment
               </h2>
               <p className="text-center text-sm text-muted-foreground mb-8">
@@ -920,10 +834,8 @@ const SiloAuditChecklist = () => {
                   <span>{Math.round((answeredCount / 20) * 100)}%</span>
                 </div>
                 <div className="h-2 rounded-full overflow-hidden bg-muted">
-                  <motion.div
-                    className="h-full rounded-full bg-cyan"
-                    animate={{ width: `${(answeredCount / 20) * 100}%` }}
-                    transition={{ duration: 0.3 }}
+                  <div
+                    className="h-full rounded-full bg-teal"
                   />
                 </div>
               </div>
@@ -942,15 +854,15 @@ const SiloAuditChecklist = () => {
                     <button
                       key={cat}
                       onClick={() => setCurrentCategory(i)}
-                      className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-control text-xs font-semibold whitespace-nowrap transition-all border ${
                         currentCategory === i
-                          ? "border-cyan/40 bg-cyan/10 text-cyan"
+                          ? "border-border bg-secondary text-teal"
                           : "border-border bg-card text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
                       {cat}
-                      <span className="rounded-full px-1.5 py-0.5 text-[10px] bg-muted text-muted-foreground">
+                      <span className="rounded-chip px-1.5 py-0.5 text-xs bg-muted text-muted-foreground">
                         {catAnswered}/{catTotal}
                       </span>
                     </button>
@@ -961,14 +873,12 @@ const SiloAuditChecklist = () => {
               {/* Questions */}
               <div className="space-y-4">
                 {catItems.map((item) => (
-                  <motion.div
+                  <div
                     key={item.id}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className={`p-5 rounded-xl border bg-card ${answers[item.id] ? "border-cyan/30" : "border-border"}`}
+                    className={`p-5 rounded-card border bg-card ${answers[item.id] ? "border-border" : "border-border"}`}
                   >
                     <p className="text-sm font-medium text-foreground mb-4">
-                      <span className="font-mono mr-2 text-cyan">
+                      <span className="font-mono mr-2 text-teal">
                         {String(item.id).padStart(2, "0")}
                       </span>
                       {item.question}
@@ -983,21 +893,21 @@ const SiloAuditChecklist = () => {
                               [item.id]: opt.value,
                             }))
                           }
-                          className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all border ${
+                          className={`flex-1 py-2.5 rounded-control text-sm font-semibold transition-all border ${
                             answers[item.id] === opt.value
                               ? opt.value === "yes"
-                                ? "border-teal/50 bg-teal/10 text-teal"
+                                ? "border-border bg-secondary text-teal"
                                 : opt.value === "partially"
-                                  ? "border-cyan/50 bg-cyan/10 text-cyan"
+                                  ? "border-border bg-secondary text-teal"
                                   : "border-destructive/50 bg-destructive/10 text-destructive"
-                              : "border-border bg-background text-muted-foreground hover:text-foreground hover:border-border/80"
+                              : "border-border bg-background text-muted-foreground hover:text-foreground hover:border-border"
                           }`}
                         >
                           {opt.label}
                         </button>
                       ))}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
@@ -1015,7 +925,7 @@ const SiloAuditChecklist = () => {
                 {currentCategory < 3 ? (
                   <Button
                     onClick={() => setCurrentCategory(currentCategory + 1)}
-                    className="bg-cyan text-cyan-foreground hover:bg-cyan/90"
+                   
                   >
                     Next: {CATEGORIES[currentCategory + 1]}
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -1026,7 +936,7 @@ const SiloAuditChecklist = () => {
                     disabled={!allAnswered}
                     className={
                       allAnswered
-                        ? "bg-cyan text-cyan-foreground hover:bg-cyan/90"
+                        ? ""
                         : ""
                     }
                   >
@@ -1035,28 +945,25 @@ const SiloAuditChecklist = () => {
                 )}
               </div>
             </div>
-          </motion.section>
+          </section>
         )}
-      </AnimatePresence>
+      </>
 
       {/* ─── RESULTS + GATE ─── */}
-      <AnimatePresence>
+      <>
         {phase === "gated" && (
-          <motion.section
+          <section
             ref={formRef}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
             className="py-12 md:py-20 px-6"
           >
             <div className="mx-auto max-w-2xl">
               {/* Score preview */}
-              <div className="rounded-2xl p-8 mb-10 text-center border border-border bg-card">
-                <p className="text-sm font-semibold uppercase tracking-wider text-cyan mb-2">
+              <div className="rounded-card p-8 mb-10 text-center border border-border bg-card">
+                <p className="text-sm font-semibold text-muted-foreground mb-2">
                   Your AI Agent Silo Score
                 </p>
                 <p
-                  className="text-6xl font-bold font-heading mb-2"
+                  className="text-6xl font-semibold font-heading mb-2"
                   style={{
                     color:
                       score < 4
@@ -1070,12 +977,12 @@ const SiloAuditChecklist = () => {
                   <span className="text-2xl text-muted-foreground">/10</span>
                 </p>
                 <span
-                  className={`inline-block px-4 py-1.5 rounded-full text-sm font-semibold ${
+                  className={`inline-block px-4 py-1.5 rounded-chip text-sm font-semibold ${
                     score < 4
                       ? "bg-destructive/10 text-destructive"
                       : score < 8
-                        ? "bg-cyan/10 text-cyan"
-                        : "bg-teal/10 text-teal"
+                        ? "bg-secondary text-teal"
+                        : "bg-secondary text-teal"
                   }`}
                 >
                   {band}
@@ -1083,8 +990,8 @@ const SiloAuditChecklist = () => {
               </div>
 
               {/* Lead form */}
-              <div className="rounded-2xl p-8 border border-cyan/20 bg-card">
-                <h3 className="text-xl font-bold font-heading text-foreground mb-2 text-center">
+              <div className="rounded-card p-8 border border-border bg-card">
+                <h3 className="text-xl font-semibold font-heading text-foreground mb-2 text-center">
                   Get your personalised audit report
                 </h3>
                 <p className="text-sm text-center text-muted-foreground mb-6">
@@ -1264,7 +1171,7 @@ const SiloAuditChecklist = () => {
                   <Button
                     onClick={handleSubmitLead}
                     disabled={submitting}
-                    className="w-full mt-2 py-6 text-base font-semibold rounded-xl bg-cyan text-cyan-foreground hover:bg-cyan/90"
+                    className="w-full mt-2 rounded-control"
                   >
                     {submitting
                       ? "Generating your report…"
@@ -1274,23 +1181,20 @@ const SiloAuditChecklist = () => {
                 </div>
               </div>
             </div>
-          </motion.section>
+          </section>
         )}
-      </AnimatePresence>
+      </>
 
       {/* ─── COMPLETE / THANK YOU ─── */}
-      <AnimatePresence>
+      <>
         {phase === "complete" && (
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <section
             className="py-12 md:py-20 px-6"
           >
             <div className="mx-auto max-w-2xl text-center">
-              <div className="rounded-2xl p-10 border border-teal/30 bg-card">
+              <div className="rounded-card p-10 border border-border bg-card">
                 <CheckCircle2 className="h-16 w-16 mx-auto mb-4 text-teal" />
-                <h2 className="text-3xl font-bold font-heading text-foreground mb-3">
+                <h2 className="text-3xl font-semibold font-heading text-foreground mb-3">
                   Your report is ready!
                 </h2>
                 <p className="text-sm text-muted-foreground mb-6">
@@ -1300,7 +1204,7 @@ const SiloAuditChecklist = () => {
                       score < 4
                         ? "text-destructive"
                         : score < 8
-                          ? "text-cyan"
+                          ? "text-teal"
                           : "text-teal"
                     }
                   >
@@ -1318,14 +1222,14 @@ const SiloAuditChecklist = () => {
                     })
                   }
                 >
-                  <Button className="px-8 py-6 text-base font-semibold rounded-xl bg-cyan text-cyan-foreground hover:bg-cyan/90 mb-6">
+                  <Button className="rounded-control mb-6">
                     <Download className="mr-2 h-5 w-5" />
                     Download PDF
                   </Button>
                 </a>
 
                 <div className="mt-8 text-left space-y-3">
-                  <h4 className="text-sm font-semibold text-cyan">
+                  <h4 className="text-sm font-semibold text-teal">
                     What to do next:
                   </h4>
                   {[
@@ -1334,7 +1238,7 @@ const SiloAuditChecklist = () => {
                     "Use your score to prioritise one operating-layer workflow and deploy it with deterministic execution.",
                   ].map((text, i) => (
                     <div key={i} className="flex gap-3 items-start">
-                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-cyan/10 text-cyan">
+                      <span className="flex-shrink-0 w-6 h-6 rounded-control flex items-center justify-center text-xs font-semibold bg-secondary text-teal">
                         {i + 1}
                       </span>
                       <p className="text-sm text-muted-foreground">{text}</p>
@@ -1352,7 +1256,7 @@ const SiloAuditChecklist = () => {
                     })
                   }
                 >
-                  <Button className="mt-8 px-8 py-5 text-base font-semibold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
+                  <Button className="mt-8 rounded-control">
                     Explore Chase Agents
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
@@ -1370,33 +1274,33 @@ const SiloAuditChecklist = () => {
                 >
                   <Button
                     variant="outline"
-                    className="mt-3 px-8 py-5 text-base font-semibold rounded-xl"
+                    className="mt-3 rounded-control"
                   >
                     Book a scoping call
                   </Button>
                 </a>
               </div>
             </div>
-          </motion.section>
+          </section>
         )}
-      </AnimatePresence>
+      </>
 
       {/* ─── PROOF ─── */}
       {phase === "landing" && (
         <section className="py-10 md:py-16 px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground/60 mb-6">
+            <p className="text-xs text-muted-foreground mb-6">
               Trusted by operations teams at
             </p>
             <div className="flex items-center justify-center gap-10 mb-8 opacity-50">
-              <span className="text-lg font-bold font-heading text-foreground">
+              <span className="text-lg font-semibold font-heading text-foreground">
                 CCID
               </span>
-              <span className="text-lg font-bold font-heading text-foreground">
+              <span className="text-lg font-semibold font-heading text-foreground">
                 Heineken
               </span>
             </div>
-            <div className="inline-block px-6 py-3 rounded-xl border border-border bg-card">
+            <div className="inline-block px-6 py-3 rounded-card border border-border bg-card">
               <p className="text-sm font-medium text-muted-foreground italic">
                 "Errors down. Turnaround time down. Visibility up."
               </p>
@@ -1406,16 +1310,16 @@ const SiloAuditChecklist = () => {
       )}
 
       {/* ─── FAQ ─── */}
-      <section className="py-12 md:py-20 px-6 bg-card/50">
+      <section className="py-12 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-2xl">
-          <h2 className="text-3xl font-bold font-heading text-foreground mb-10 text-center">
+          <h2 className="text-3xl font-semibold font-heading text-foreground mb-10 text-center">
             Frequently asked questions
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((faq, i) => (
               <div
                 key={i}
-                className="rounded-xl border border-border overflow-hidden bg-card"
+                className="rounded-card border border-border overflow-hidden bg-card"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -1425,26 +1329,22 @@ const SiloAuditChecklist = () => {
                     {faq.q}
                   </span>
                   {openFaq === i ? (
-                    <ChevronUp className="h-4 w-4 flex-shrink-0 text-cyan" />
+                    <ChevronUp className="h-4 w-4 flex-shrink-0 text-teal" />
                   ) : (
                     <ChevronDown className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                   )}
                 </button>
-                <AnimatePresence>
+                <>
                   {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
+                    <div
                       className="overflow-hidden"
                     >
                       <p className="px-6 pb-4 text-sm text-muted-foreground">
                         {faq.a}
                       </p>
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
+                </>
               </div>
             ))}
           </div>
@@ -1454,9 +1354,9 @@ const SiloAuditChecklist = () => {
       {/* ─── FINAL CTA ─── */}
       <section className="py-12 md:py-20 px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold font-heading text-foreground mb-4">
+          <h2 className="text-3xl font-semibold font-heading text-foreground mb-4">
             Ready to move from siloed pilots to a connected{" "}
-            <span className="text-cyan">operating layer?</span>
+            <span className="text-teal">operating layer?</span>
           </h2>
           <p className="text-sm text-muted-foreground mb-8">
             Start with Chase Agents to see deterministic automation patterns,
@@ -1465,7 +1365,7 @@ const SiloAuditChecklist = () => {
           <a href={CHASE_AGENTS_URL} target="_blank" rel="noopener noreferrer">
             <Button
               size="lg"
-              className="px-8 py-6 text-base font-semibold rounded-xl bg-cyan text-cyan-foreground hover:bg-cyan/90"
+              className="rounded-control"
             >
               Explore Chase Agents
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -1484,7 +1384,7 @@ const SiloAuditChecklist = () => {
             <Button
               size="lg"
               variant="outline"
-              className="mt-3 px-8 py-6 text-base font-semibold rounded-xl"
+              className="mt-3 rounded-control"
             >
               Book a scoping call
               <ArrowRight className="ml-2 h-5 w-5" />

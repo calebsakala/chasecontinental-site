@@ -66,18 +66,18 @@ const HeinekenCaseStudy = () => {
       <Header />
 
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden bg-foreground text-background pt-32 pb-16 md:pt-40 md:pb-20">
+      <section className="relative overflow-hidden bg-stone pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="mx-auto max-w-5xl px-6">
-          <span className="inline-block rounded-full border border-teal/40 bg-teal/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-teal">
+          <span className="inline-block rounded-chip border border-border bg-secondary px-4 py-1.5 text-xs font-semibold text-muted-foreground">
             Case Study · Circular Economy
           </span>
-          <h1 className="mt-6 font-heading text-3xl md:text-5xl font-extrabold tracking-[-0.03em] leading-[1.1]">
+          <h1 className="mt-6 font-heading text-3xl md:text-5xl font-semibold leading-[1.1]">
             HEINEKEN Beverages Circular Economy Programme
           </h1>
           <p className="mt-4 text-lg md:text-xl font-semibold text-teal">
             Digital Programme Delivery &amp; Performance Reporting
           </p>
-          <p className="mt-5 max-w-2xl text-base text-background/70 leading-relaxed">
+          <p className="mt-5 max-w-2xl text-base text-muted-foreground leading-relaxed">
             We engineered the operational data layer behind a national circular economy
             programme, turning fragmented field data into a governed, largely automated
             reporting system that made performance measurable at scale.
@@ -89,19 +89,19 @@ const HeinekenCaseStudy = () => {
               { m: "14", l: "KPIs reported monthly" },
               { m: "1", l: "Trusted source of truth" },
             ].map((s) => (
-              <div key={s.l} className="rounded-xl border border-background/10 bg-background/[0.05] p-4 text-center">
-                <span className="font-heading text-2xl md:text-3xl font-extrabold text-teal">{s.m}</span>
-                <p className="mt-1.5 text-[11px] uppercase tracking-wider text-background/55">{s.l}</p>
+              <div key={s.l} className="rounded-card border border-border bg-background/[0.05] p-4 text-center">
+                <span className="font-heading text-2xl md:text-3xl font-semibold text-teal">{s.m}</span>
+                <p className="mt-1.5 text-xs text-muted-foreground">{s.l}</p>
               </div>
             ))}
           </div>
-          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-xl border border-background/15 bg-background/10">
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-card border border-border bg-background">
             {META.map((m) => (
               <div key={m.label} className="bg-foreground p-4">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-background/45">
+                <div className="text-xs font-semibold text-primary-foreground/80">
                   {m.label}
                 </div>
-                <div className="mt-1.5 text-sm font-medium text-background/90 leading-snug">
+                <div className="mt-1.5 text-sm font-medium text-primary-foreground leading-snug">
                   {m.value}
                 </div>
               </div>
@@ -113,7 +113,7 @@ const HeinekenCaseStudy = () => {
       {/* ── Overview ── */}
       <section className="py-10 md:py-20 px-6">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold">Overview</h2>
+          <h2 className="font-heading text-2xl md:text-3xl font-semibold">Overview</h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
             In partnership with Greenway Africa and HEINEKEN Beverages South Africa, Chase
             Continental supported the digital delivery of a national circular economy
@@ -133,15 +133,15 @@ const HeinekenCaseStudy = () => {
       {/* ── Recognition / In the media ── */}
       <section className="px-6 pb-4">
         <div className="mx-auto max-w-3xl">
-          <div className="grid items-center gap-6 rounded-2xl border border-border bg-secondary/40 p-6 sm:grid-cols-[auto_1fr] md:p-8">
+          <div className="grid items-center gap-6 rounded-card border border-border bg-secondary p-6 sm:grid-cols-[auto_1fr] md:p-8">
             <img
               src="/static/images/charles-capetalk.jpg"
               alt="Charles K. Chirongoma on CapeTalk for Nedbank Business Ignite"
-              className="h-28 w-28 shrink-0 rounded-2xl object-cover ring-1 ring-border sm:h-32 sm:w-32"
+              className="h-28 w-28 shrink-0 rounded-card object-cover ring-1 ring-border sm:h-32 sm:w-32"
             />
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-teal">Recognition</span>
-              <p className="mt-2 font-heading text-lg font-bold text-foreground">
+              <span className="text-xs font-semibold text-muted-foreground">Recognition</span>
+              <p className="mt-2 font-heading text-lg font-semibold text-foreground">
                 2024 Nedbank Business Ignite finalist
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -156,9 +156,9 @@ const HeinekenCaseStudy = () => {
       </section>
 
       {/* ── The Challenge ── */}
-      <section className="py-10 md:py-20 px-6 bg-secondary/40">
+      <section className="py-10 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold">The Challenge</h2>
+          <h2 className="font-heading text-2xl md:text-3xl font-semibold">The Challenge</h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
             The programme operated across multiple provinces, buy-back centres, cooperatives,
             and collection partners, each generating operational and social impact data that
@@ -186,8 +186,8 @@ const HeinekenCaseStudy = () => {
       {/* ── Our Approach ── */}
       <section className="py-10 md:py-20 px-6">
         <div className="mx-auto max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-teal">Our Approach</span>
-          <h2 className="mt-3 font-heading text-2xl md:text-3xl font-bold">
+          <span className="text-xs font-semibold text-muted-foreground">Our Approach</span>
+          <h2 className="mt-3 font-heading text-2xl md:text-3xl font-semibold">
             We started with the data, not the dashboards.
           </h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
@@ -197,7 +197,7 @@ const HeinekenCaseStudy = () => {
           </p>
           <p className="mt-4 text-muted-foreground leading-relaxed">
             The raw field data was messy: inconsistent formats, duplicates, gaps, and the same
-            KPI defined differently from one region to the next. Our first job was to clean it , 
+            KPI defined differently from one region to the next. Our first job was to clean it, 
             de-duplicating records, correcting errors, filling gaps, and then organise it into
             one consistent structure with a single, standard definition for every KPI. That
             clean, structured foundation is what made everything downstream possible.
@@ -210,7 +210,7 @@ const HeinekenCaseStudy = () => {
             teams, held data quality steady as volume grew, and created a consistent foundation
             for automation across the programme.
           </p>
-          <div className="mt-8 rounded-2xl border border-border bg-card p-7">
+          <div className="mt-8 rounded-card border border-border bg-card p-7">
             <p className="text-sm font-semibold text-foreground">Our work included</p>
             <ul className="mt-4 space-y-3">
               {APPROACH_BULLETS.map((b) => (
@@ -229,9 +229,9 @@ const HeinekenCaseStudy = () => {
       </section>
 
       {/* ── Intelligent Reporting & Operational Automation ── */}
-      <section className="py-10 md:py-20 px-6 bg-secondary/40">
+      <section className="py-10 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold">
+          <h2 className="font-heading text-2xl md:text-3xl font-semibold">
             Intelligent reporting &amp; operational automation
           </h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
@@ -254,7 +254,7 @@ const HeinekenCaseStudy = () => {
       {/* ── Reporting Framework (KPIs) ── */}
       <section className="py-10 md:py-20 px-6">
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold">
+          <h2 className="font-heading text-2xl md:text-3xl font-semibold">
             One consolidated performance view
           </h2>
           <p className="mt-5 max-w-3xl text-muted-foreground leading-relaxed">
@@ -265,7 +265,7 @@ const HeinekenCaseStudy = () => {
             {KPIS.map((kpi) => (
               <div
                 key={kpi}
-                className="flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-3.5"
+                className="flex items-center gap-3 rounded-card border border-border bg-card px-5 py-3.5"
               >
                 <span className="h-2 w-2 shrink-0 rounded-full bg-teal" />
                 <span className="text-sm font-medium text-foreground">{kpi}</span>
@@ -284,12 +284,12 @@ const HeinekenCaseStudy = () => {
       </section>
 
       {/* ── Business Impact ── */}
-      <section className="py-10 md:py-20 px-6 bg-foreground text-background">
+      <section className="py-10 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-background">
+          <h2 className="font-heading text-2xl md:text-3xl font-semibold text-foreground">
             Business impact
           </h2>
-          <p className="mt-5 max-w-3xl text-background/70 leading-relaxed">
+          <p className="mt-5 max-w-3xl text-muted-foreground leading-relaxed">
             The system it powered turned scattered field data into one governed monthly
             performance report across four regions, tracking fourteen KPIs from bottle
             collection and glass recovery to jobs, income, and training. By collecting less
@@ -300,10 +300,10 @@ const HeinekenCaseStudy = () => {
             {IMPACT.map((item) => (
               <div
                 key={item}
-                className="flex items-start gap-3 rounded-2xl border border-background/10 bg-background/[0.04] p-6"
+                className="flex items-start gap-3 rounded-card border border-border bg-background/[0.04] p-6"
               >
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal" />
-                <span className="text-sm text-background/80 leading-relaxed">{item}</span>
+                <span className="text-sm text-muted-foreground leading-relaxed">{item}</span>
               </div>
             ))}
           </div>
@@ -313,7 +313,7 @@ const HeinekenCaseStudy = () => {
       {/* ── Why It Matters ── */}
       <section className="py-10 md:py-20 px-6">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold">Why it matters</h2>
+          <h2 className="font-heading text-2xl md:text-3xl font-semibold">Why it matters</h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
             Large transformation programmes succeed when decisions are driven by reliable
             operational data. By strengthening the digital reporting capability behind the
@@ -330,20 +330,20 @@ const HeinekenCaseStudy = () => {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-10 md:py-20 px-6 bg-secondary/40">
+      <section className="py-10 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold">
+          <h2 className="font-heading text-2xl md:text-3xl font-semibold">
             Have a programme that needs a reliable operational data layer?
           </h2>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button
               size="lg"
-              className="rounded-full bg-teal text-teal-foreground hover:bg-teal/90 gap-2"
+              className="rounded-control gap-2"
               onClick={() => window.open(BOOK_PATH, "_blank")}
             >
               <Phone className="h-4 w-4" /> Book a call
             </Button>
-            <Button variant="outline" size="lg" asChild className="rounded-full gap-2">
+            <Button variant="outline" size="lg" asChild className="rounded-control gap-2">
               <Link to="/#results">
                 <ArrowLeft className="h-4 w-4" /> Back to case studies
               </Link>

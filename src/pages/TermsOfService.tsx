@@ -66,7 +66,7 @@ const TermsOfService = () => {
                 described in our Privacy Policy at{" "}
                 <a
                   href="https://chasecontinental.com/privacy"
-                  className="text-gold hover:underline"
+                  className="text-teal hover:underline"
                 >
                   https://chasecontinental.com/privacy
                 </a>
@@ -153,7 +153,7 @@ const TermsOfService = () => {
                 Questions about these terms:{" "}
                 <a
                   href="mailto:charles@chaseagents.com"
-                  className="text-gold hover:underline"
+                  className="text-teal hover:underline"
                 >
                   charles@chaseagents.com
                 </a>

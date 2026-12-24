@@ -1,55 +1,51 @@
 /* Coded mock dashboards for Shopify Ops Control Tower gallery, 8 views */
-import { 
-  ShoppingCart, Package, Truck, RotateCcw, Headphones, DollarSign,
-  AlertTriangle, CheckCircle2, Clock, TrendingUp, ArrowUpRight,
-  ArrowDownRight, Settings, Eye, Filter, Search, Bell,
-} from "lucide-react";
+import { ShoppingCart, Package, Truck, RotateCcw, DollarSign, CheckCircle2, ArrowUpRight, ArrowDownRight, Filter, Search, Bell } from "lucide-react";
 
 type ViewType = "overview" | "orders" | "inventory" | "fulfillment" | "returns" | "support" | "finance" | "settings";
 
 const StatusBadge = ({ status }: { status: string }) => {
   const colors: Record<string, string> = {
-    healthy: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
-    warning: "bg-amber-500/10 text-amber-600 border-amber-500/20",
-    critical: "bg-rose-500/10 text-rose-600 border-rose-500/20",
-    pending: "bg-blue-500/10 text-blue-600 border-blue-500/20",
-    resolved: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
-    open: "bg-amber-500/10 text-amber-600 border-amber-500/20",
-    escalated: "bg-rose-500/10 text-rose-600 border-rose-500/20",
-    approved: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
-    review: "bg-amber-500/10 text-amber-600 border-amber-500/20",
-    active: "bg-blue-500/10 text-blue-600 border-blue-500/20",
+    healthy: "bg-secondary text-teal border-border",
+    warning: "bg-secondary text-foreground border-border",
+    critical: "bg-destructive/10 text-destructive border-destructive/40",
+    pending: "bg-secondary text-teal border-border",
+    resolved: "bg-secondary text-teal border-border",
+    open: "bg-secondary text-foreground border-border",
+    escalated: "bg-destructive/10 text-destructive border-destructive/40",
+    approved: "bg-secondary text-teal border-border",
+    review: "bg-secondary text-foreground border-border",
+    active: "bg-secondary text-teal border-border",
     paused: "bg-muted text-muted-foreground border-border",
   };
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${colors[status] || colors.pending}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-chip text-xs font-semibold border ${colors[status] || colors.pending}`}>
       {status}
     </span>
   );
 };
 
 const KpiCard = ({ label, value, change, positive }: { label: string; value: string; change: string; positive: boolean }) => (
-  <div className="rounded-lg border border-border/60 bg-card p-3">
-    <p className="text-[10px] text-muted-foreground mb-1">{label}</p>
-    <p className="text-lg font-bold font-heading">{value}</p>
-    <p className={`text-[10px] flex items-center gap-0.5 ${positive ? "text-emerald-600" : "text-rose-500"}`}>
+  <div className="rounded-control border border-border bg-card p-3">
+    <p className="text-xs text-muted-foreground mb-1">{label}</p>
+    <p className="text-lg font-semibold font-heading">{value}</p>
+    <p className={`text-xs flex items-center gap-0.5 ${positive ? "text-teal" : "text-destructive"}`}>
       {positive ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
       {change}
     </p>
   </div>
 );
 
-const MiniBar = ({ value, max = 100, color = "bg-emerald-500" }: { value: number; max?: number; color?: string }) => (
+const MiniBar = ({ value, max = 100, color = "bg-teal" }: { value: number; max?: number; color?: string }) => (
   <div className="h-1.5 w-16 rounded-full bg-muted overflow-hidden">
     <div className={`h-full rounded-full ${color}`} style={{ width: `${(value / max) * 100}%` }} />
   </div>
 );
 
 const TopBar = ({ title }: { title: string }) => (
-  <div className="flex items-center justify-between border-b border-border/60 px-4 py-2.5 bg-card/80">
+  <div className="flex items-center justify-between border-b border-border px-4 py-2.5 bg-card">
     <div className="flex items-center gap-2">
-      <div className="h-2 w-2 rounded-full bg-emerald-500" />
-      <span className="text-xs font-bold">{title}</span>
+      <div className="h-2 w-2 rounded-full bg-teal" />
+      <span className="text-xs font-semibold">{title}</span>
     </div>
     <div className="flex items-center gap-2">
       <Search className="h-3.5 w-3.5 text-muted-foreground" />
@@ -62,7 +58,7 @@ const TopBar = ({ title }: { title: string }) => (
 /* ─── VIEWS ─── */
 
 const OverviewView = () => (
-  <div className="bg-background rounded-lg border border-border overflow-hidden text-foreground">
+  <div className="bg-background rounded-control border border-border overflow-hidden text-foreground">
     <TopBar title="Ops Control Tower, Overview" />
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -72,8 +68,8 @@ const OverviewView = () => (
         <KpiCard label="CSAT (7d)" value="4.6" change="-0.1 vs last week" positive={false} />
       </div>
       <div className="grid grid-cols-3 gap-3">
-        <div className="col-span-2 rounded-lg border border-border/60 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Exception feed (live)</p>
+        <div className="col-span-2 rounded-control border border-border p-3">
+          <p className="text-xs font-semibold text-muted-foreground mb-3">Exception feed (live)</p>
           <div className="space-y-2">
             {[
               { icon: Truck, text: "3 shipments delayed > 48h, carrier: FedEx Ground", status: "critical", time: "2m ago" },
@@ -84,18 +80,18 @@ const OverviewView = () => (
             ].map((item, i) => {
               const Icon = item.icon;
               return (
-                <div key={i} className="flex items-center gap-3 p-2.5 rounded-lg bg-card border border-border/40 hover:border-border transition-colors">
+                <div key={i} className="flex items-center gap-3 p-2.5 rounded-control bg-card border border-border hover:border-border transition-colors">
                   <Icon className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
-                  <span className="text-[11px] flex-1 truncate">{item.text}</span>
+                  <span className="text-xs flex-1 truncate">{item.text}</span>
                   <StatusBadge status={item.status} />
-                  <span className="text-[9px] text-muted-foreground whitespace-nowrap">{item.time}</span>
+                  <span className="text-xs text-muted-foreground whitespace-nowrap">{item.time}</span>
                 </div>
               );
             })}
           </div>
         </div>
-        <div className="rounded-lg border border-border/60 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">System health</p>
+        <div className="rounded-control border border-border p-3">
+          <p className="text-xs font-semibold text-muted-foreground mb-3">System health</p>
           <div className="space-y-3">
             {[
               { name: "Shopify Sync", status: "healthy", uptime: 99.9 },
@@ -105,9 +101,9 @@ const OverviewView = () => (
               { name: "QuickBooks Sync", status: "healthy", uptime: 99.5 },
             ].map((sys, i) => (
               <div key={i} className="flex items-center justify-between">
-                <span className="text-[11px]">{sys.name}</span>
+                <span className="text-xs">{sys.name}</span>
                 <div className="flex items-center gap-2">
-                  <MiniBar value={sys.uptime} color={sys.status === "healthy" ? "bg-emerald-500" : "bg-amber-500"} />
+                  <MiniBar value={sys.uptime} color={sys.status === "healthy" ? "bg-teal" : "bg-foreground/60"} />
                   <StatusBadge status={sys.status} />
                 </div>
               </div>
@@ -120,7 +116,7 @@ const OverviewView = () => (
 );
 
 const OrdersView = () => (
-  <div className="bg-background rounded-lg border border-border overflow-hidden text-foreground">
+  <div className="bg-background rounded-control border border-border overflow-hidden text-foreground">
     <TopBar title="Order Queue, Risk & Hold Management" />
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -129,10 +125,10 @@ const OrdersView = () => (
         <KpiCard label="Held for review" value="12" change="Avg hold: 4 min" positive />
         <KpiCard label="Fraud detected" value="3" change="$2,847 saved" positive />
       </div>
-      <div className="rounded-lg border border-border/60 overflow-x-auto">
+      <div className="rounded-control border border-border overflow-x-auto">
         <table className="w-full min-w-[560px]">
-          <thead className="bg-muted/50">
-            <tr className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <thead className="bg-secondary">
+            <tr className="text-xs font-semibold text-muted-foreground">
               <th className="text-left p-2.5">Order</th>
               <th className="text-left p-2.5">Customer</th>
               <th className="text-left p-2.5">Total</th>
@@ -151,7 +147,7 @@ const OrdersView = () => (
               { id: "#10842", customer: "L. Kim", total: "$1,799.00", risk: "warning", flag: "Shipping ≠ billing", status: "review" },
               { id: "#10841", customer: "P. Thompson", total: "$45.00", risk: "healthy", flag: ", ", status: "approved" },
             ].map((order, i) => (
-              <tr key={i} className="border-t border-border/30 text-[11px] hover:bg-muted/30 transition-colors">
+              <tr key={i} className="border-t border-border text-xs hover:bg-secondary transition-colors">
                 <td className="p-2.5 font-mono font-semibold">{order.id}</td>
                 <td className="p-2.5">{order.customer}</td>
                 <td className="p-2.5 font-semibold">{order.total}</td>
@@ -168,7 +164,7 @@ const OrdersView = () => (
 );
 
 const InventoryView = () => (
-  <div className="bg-background rounded-lg border border-border overflow-hidden text-foreground">
+  <div className="bg-background rounded-control border border-border overflow-hidden text-foreground">
     <TopBar title="Inventory Reconciliation" />
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -177,10 +173,10 @@ const InventoryView = () => (
         <KpiCard label="Mismatches" value="18" change="-6 vs yesterday" positive />
         <KpiCard label="Auto-hidden" value="4" change="OOS prevention" positive />
       </div>
-      <div className="rounded-lg border border-border/60 overflow-x-auto">
+      <div className="rounded-control border border-border overflow-x-auto">
         <table className="w-full min-w-[560px]">
-          <thead className="bg-muted/50">
-            <tr className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <thead className="bg-secondary">
+            <tr className="text-xs font-semibold text-muted-foreground">
               <th className="text-left p-2.5">SKU</th>
               <th className="text-left p-2.5">Product</th>
               <th className="text-right p-2.5">Shopify</th>
@@ -199,14 +195,14 @@ const InventoryView = () => (
               { sku: "RED-SOCK-S", product: "Crew Sock Pack (S)", shopify: 0, wms: 24, tpl: 24, delta: 24, action: "Relisting queued" },
               { sku: "BLU-JKT-XL", product: "Puffer Jacket (XL)", shopify: 12, wms: 12, tpl: 12, delta: 0, action: "Synced ✓" },
             ].map((item, i) => (
-              <tr key={i} className="border-t border-border/30 text-[11px] hover:bg-muted/30 transition-colors">
+              <tr key={i} className="border-t border-border text-xs hover:bg-secondary transition-colors">
                 <td className="p-2.5 font-mono font-semibold">{item.sku}</td>
                 <td className="p-2.5">{item.product}</td>
                 <td className="p-2.5 text-right font-mono">{item.shopify}</td>
                 <td className="p-2.5 text-right font-mono">{item.wms}</td>
                 <td className="p-2.5 text-right font-mono">{item.tpl}</td>
                 <td className="p-2.5">
-                  <span className={`font-mono font-semibold ${item.delta !== 0 ? "text-rose-500" : "text-emerald-600"}`}>
+                  <span className={`font-mono font-semibold ${item.delta !== 0 ? "text-destructive" : "text-teal"}`}>
                     {item.delta > 0 ? "+" : ""}{item.delta}
                   </span>
                 </td>
@@ -221,7 +217,7 @@ const InventoryView = () => (
 );
 
 const FulfillmentView = () => (
-  <div className="bg-background rounded-lg border border-border overflow-hidden text-foreground">
+  <div className="bg-background rounded-control border border-border overflow-hidden text-foreground">
     <TopBar title="Fulfillment Control Tower" />
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -230,9 +226,9 @@ const FulfillmentView = () => (
         <KpiCard label="Exceptions" value="14" change="7 auto-resolved" positive />
         <KpiCard label="Avg delivery" value="2.4d" change="-0.3d vs last month" positive />
       </div>
-      <div className="rounded-lg border border-border/60 overflow-x-auto">
-        <div className="bg-muted/50 p-2.5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Active exceptions</p>
+      <div className="rounded-control border border-border overflow-x-auto">
+        <div className="bg-secondary p-2.5">
+          <p className="text-xs font-semibold text-muted-foreground">Active exceptions</p>
         </div>
         <div className="divide-y divide-border/30 min-w-[520px]">
           {[
@@ -242,7 +238,7 @@ const FulfillmentView = () => (
             { tracking: "FX8294688", carrier: "FedEx Express", order: "#10821", issue: "Damaged scan", eta: "Delivered", status: "warning", action: "Customer notified" },
             { tracking: "DH2948710", carrier: "DHL eComm", order: "#10818", issue: "Customs hold", eta: "TBD", status: "warning", action: "Docs uploaded" },
           ].map((item, i) => (
-            <div key={i} className="flex items-center gap-3 p-2.5 text-[11px] hover:bg-muted/30 transition-colors">
+            <div key={i} className="flex items-center gap-3 p-2.5 text-xs hover:bg-secondary transition-colors">
               <span className="font-mono font-semibold w-24">{item.tracking}</span>
               <span className="w-24">{item.carrier}</span>
               <span className="font-mono w-16">{item.order}</span>
@@ -259,7 +255,7 @@ const FulfillmentView = () => (
 );
 
 const ReturnsView = () => (
-  <div className="bg-background rounded-lg border border-border overflow-hidden text-foreground">
+  <div className="bg-background rounded-control border border-border overflow-hidden text-foreground">
     <TopBar title="Returns & Refunds Hub" />
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -268,10 +264,10 @@ const ReturnsView = () => (
         <KpiCard label="Pending review" value="8" change="Avg: 6 min" positive />
         <KpiCard label="Leakage flagged" value="$347" change="2 policy violations" positive={false} />
       </div>
-      <div className="rounded-lg border border-border/60 overflow-x-auto">
+      <div className="rounded-control border border-border overflow-x-auto">
         <table className="w-full min-w-[560px]">
-          <thead className="bg-muted/50">
-            <tr className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <thead className="bg-secondary">
+            <tr className="text-xs font-semibold text-muted-foreground">
               <th className="text-left p-2.5">RMA</th>
               <th className="text-left p-2.5">Type</th>
               <th className="text-left p-2.5">Product</th>
@@ -289,7 +285,7 @@ const ReturnsView = () => (
               { rma: "RMA-4817", type: "Missing item", product: "Crew Sock 3-Pack", value: "$24.00", risk: "warning", decision: "Reship queued" },
               { rma: "RMA-4816", type: "Refund", product: "Classic Tee (S, White)", value: "$29.00", risk: "warning", decision: "Policy flag, repeat" },
             ].map((item, i) => (
-              <tr key={i} className="border-t border-border/30 text-[11px] hover:bg-muted/30 transition-colors">
+              <tr key={i} className="border-t border-border text-xs hover:bg-secondary transition-colors">
                 <td className="p-2.5 font-mono font-semibold">{item.rma}</td>
                 <td className="p-2.5">{item.type}</td>
                 <td className="p-2.5">{item.product}</td>
@@ -306,7 +302,7 @@ const ReturnsView = () => (
 );
 
 const SupportView = () => (
-  <div className="bg-background rounded-lg border border-border overflow-hidden text-foreground">
+  <div className="bg-background rounded-control border border-border overflow-hidden text-foreground">
     <TopBar title="Support Ticket Routing" />
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -315,10 +311,10 @@ const SupportView = () => (
         <KpiCard label="Avg handle time" value="3.2m" change="-1.4m vs manual" positive />
         <KpiCard label="CSAT (today)" value="4.7" change="+0.2 vs avg" positive />
       </div>
-      <div className="rounded-lg border border-border/60 overflow-x-auto">
+      <div className="rounded-control border border-border overflow-x-auto">
         <table className="w-full min-w-[560px]">
-          <thead className="bg-muted/50">
-            <tr className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <thead className="bg-secondary">
+            <tr className="text-xs font-semibold text-muted-foreground">
               <th className="text-left p-2.5">Ticket</th>
               <th className="text-left p-2.5">Category</th>
               <th className="text-left p-2.5">Customer</th>
@@ -336,7 +332,7 @@ const SupportView = () => (
               { ticket: "T-8468", cat: "Damage", customer: "chris@biz.co", subject: "Box arrived crushed", route: "Escalations", draft: "✓ Review", status: "escalated" },
               { ticket: "T-8467", cat: "Billing", customer: "pat@inc.com", subject: "Double charged", route: "Finance queue", draft: "✓ Pending", status: "open" },
             ].map((item, i) => (
-              <tr key={i} className="border-t border-border/30 text-[11px] hover:bg-muted/30 transition-colors">
+              <tr key={i} className="border-t border-border text-xs hover:bg-secondary transition-colors">
                 <td className="p-2.5 font-mono font-semibold">{item.ticket}</td>
                 <td className="p-2.5">{item.cat}</td>
                 <td className="p-2.5 font-mono">{item.customer}</td>
@@ -354,7 +350,7 @@ const SupportView = () => (
 );
 
 const FinanceView = () => (
-  <div className="bg-background rounded-lg border border-border overflow-hidden text-foreground">
+  <div className="bg-background rounded-control border border-border overflow-hidden text-foreground">
     <TopBar title="Finance, Daily Ops Close" />
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -364,8 +360,8 @@ const FinanceView = () => (
         <KpiCard label="Payout variance" value="$12.40" change="0.03%, healthy" positive />
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-lg border border-border/60 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Payout reconciliation</p>
+        <div className="rounded-control border border-border p-3">
+          <p className="text-xs font-semibold text-muted-foreground mb-3">Payout reconciliation</p>
           <div className="space-y-2">
             {[
               { label: "Shopify payout", amount: "$43,614.40", match: true },
@@ -373,18 +369,18 @@ const FinanceView = () => (
               { label: "Variance", amount: "$12.40", match: true },
               { label: "Processing fees", amount: "$1,436.22", match: true },
             ].map((item, i) => (
-              <div key={i} className="flex justify-between items-center text-[11px]">
+              <div key={i} className="flex justify-between items-center text-xs">
                 <span>{item.label}</span>
                 <div className="flex items-center gap-2">
                   <span className="font-mono font-semibold">{item.amount}</span>
-                  {item.match && <CheckCircle2 className="h-3 w-3 text-emerald-600" />}
+                  {item.match && <CheckCircle2 className="h-3 w-3 text-teal" />}
                 </div>
               </div>
             ))}
           </div>
         </div>
-        <div className="rounded-lg border border-border/60 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Leakage report</p>
+        <div className="rounded-control border border-border p-3">
+          <p className="text-xs font-semibold text-muted-foreground mb-3">Leakage report</p>
           <div className="space-y-2">
             {[
               { type: "Unapproved discounts", amount: "$89.00", count: "3 instances" },
@@ -392,18 +388,18 @@ const FinanceView = () => (
               { type: "Free shipping override", amount: "$47.94", count: "6 instances" },
               { type: "Policy exceptions", amount: "$61.00", count: "2 instances" },
             ].map((item, i) => (
-              <div key={i} className="flex justify-between items-center text-[11px]">
+              <div key={i} className="flex justify-between items-center text-xs">
                 <span>{item.type}</span>
                 <div className="flex items-center gap-3">
-                  <span className="text-[9px] text-muted-foreground">{item.count}</span>
-                  <span className="font-mono font-semibold text-rose-500">{item.amount}</span>
+                  <span className="text-xs text-muted-foreground">{item.count}</span>
+                  <span className="font-mono font-semibold text-destructive">{item.amount}</span>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-3 pt-2 border-t border-border/40 flex justify-between text-[11px] font-semibold">
+          <div className="mt-3 pt-2 border-t border-border flex justify-between text-xs font-semibold">
             <span>Total leakage</span>
-            <span className="text-rose-500 font-mono">$346.94</span>
+            <span className="text-destructive font-mono">$346.94</span>
           </div>
         </div>
       </div>
@@ -412,13 +408,13 @@ const FinanceView = () => (
 );
 
 const SettingsView = () => (
-  <div className="bg-background rounded-lg border border-border overflow-hidden text-foreground">
+  <div className="bg-background rounded-control border border-border overflow-hidden text-foreground">
     <TopBar title="Automation Rules & Workflows" />
     <div className="p-4 space-y-4">
-      <div className="rounded-lg border border-border/60 overflow-x-auto">
+      <div className="rounded-control border border-border overflow-x-auto">
         <table className="w-full min-w-[560px]">
-          <thead className="bg-muted/50">
-            <tr className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <thead className="bg-secondary">
+            <tr className="text-xs font-semibold text-muted-foreground">
               <th className="text-left p-2.5">Rule</th>
               <th className="text-left p-2.5">Trigger</th>
               <th className="text-left p-2.5">Action</th>
@@ -438,7 +434,7 @@ const SettingsView = () => (
               { rule: "Discount audit", trigger: "Unapproved discount applied", action: "Flag for review", approval: "Manual", runs: "6", status: "active" },
               { rule: "Daily ops close", trigger: "6PM daily", action: "Generate summary report", approval: "Auto", runs: "7", status: "active" },
             ].map((item, i) => (
-              <tr key={i} className="border-t border-border/30 text-[11px] hover:bg-muted/30 transition-colors">
+              <tr key={i} className="border-t border-border text-xs hover:bg-secondary transition-colors">
                 <td className="p-2.5 font-semibold">{item.rule}</td>
                 <td className="p-2.5 text-muted-foreground">{item.trigger}</td>
                 <td className="p-2.5">{item.action}</td>

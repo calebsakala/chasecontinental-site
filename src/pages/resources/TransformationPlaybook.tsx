@@ -5,24 +5,7 @@
 */
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Download,
-  ArrowRight,
-  CheckCircle2,
-  AlertTriangle,
-  Target,
-  Workflow,
-  BarChart3,
-  ChevronDown,
-  ChevronUp,
-  BookOpen,
-  Users,
-  Lightbulb,
-  Shield,
-  Zap,
-  Calendar,
-} from "lucide-react";
+import { Download, ArrowRight, CheckCircle2, AlertTriangle, Workflow, BarChart3, ChevronDown, ChevronUp, BookOpen, Shield, Calendar } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -33,9 +16,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 
-import playbookCover from "@/assets/playbook/playbook-cover.jpg";
+import PagePicture from "@/components/PagePicture";
 import playbookPages from "@/assets/playbook/playbook-pages.jpg";
-import workflowLines from "@/assets/playbook/workflow-lines.jpg";
+import playbookCover from "@/assets/playbook/playbook-cover.jpg";
 import { BOOK_PATH } from "@/lib/bookings";
 
 /* ─── Constants ─── */
@@ -354,29 +337,19 @@ const TransformationPlaybook = () => {
         {/* ─── Hero Section ─── */}
         <section className="relative pt-20 pb-12 md:pt-36 md:pb-28 overflow-hidden">
           {/* Background */}
-          <div className="absolute inset-0 -z-10">
-            <img
-              src={workflowLines}
-              alt=""
-              className="w-full h-full object-cover opacity-30"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background" />
-          </div>
+          
 
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               {/* Left: Copy */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
+              <div
               >
-                <span className="inline-block mb-4 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                <span className="inline-block mb-4 rounded-chip border border-border bg-secondary px-4 py-1.5 text-xs font-semibold text-muted-foreground">
                   Free Playbook
                 </span>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading mb-6 leading-tight">
-                  A practical playbook to ship AI automation, 
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold font-heading mb-6 leading-tight">
+                  A practical playbook to ship AI automation,{" "}
+                  <span className="text-teal">
                     without failed pilots.
                   </span>
                 </h1>
@@ -388,7 +361,7 @@ const TransformationPlaybook = () => {
                   <Button
                     size="lg"
                     onClick={scrollToForm}
-                    className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25"
+                   
                   >
                     <Download className="mr-2 h-5 w-5" />
                     Download the playbook
@@ -401,83 +374,64 @@ const TransformationPlaybook = () => {
                     Explore Chase Agents
                   </Button>
                 </div>
-                <p className="mt-4 text-sm text-muted-foreground/70">
+                <p className="mt-4 text-sm text-muted-foreground">
                   Instant access. No spam.
                 </p>
-              </motion.div>
+              </div>
 
               {/* Right: Playbook Visual */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
+              <div
                 className="relative"
               >
                 <div className="relative">
-                  {/* Glow effect */}
-                  <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-3xl blur-2xl" />
-
                   {/* Main playbook cover */}
-                  <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 backdrop-blur-sm">
+                  <div className="relative rounded-card overflow-hidden border border-border">
                     <img
                       src={playbookCover}
                       alt="AI Transformation Playbook Cover"
                       className="w-full h-auto"
                     />
                   </div>
-
-                  {/* Floating pages preview */}
-                  <motion.div
-                    className="absolute -bottom-8 -right-8 w-2/3 rounded-xl overflow-hidden shadow-xl border border-white/10"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.5 }}
-                  >
-                    <img
-                      src={playbookPages}
-                      alt="Playbook interior pages"
-                      className="w-full h-auto"
-                    />
-                  </motion.div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
-        </section>
+          <PagePicture src={playbookPages} alt="Pages from the AI Transformation Playbook" />
+      </section>
 
         {/* ─── Stats Band ─── */}
-        <section className="py-12 border-y border-border/50 bg-muted/30">
+        <section className="py-12 border-y border-border bg-stone">
           <div className="mx-auto max-w-5xl px-6">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
               <div>
-                <p className="text-3xl md:text-4xl font-bold text-amber-400">
+                <p className="text-3xl md:text-4xl font-semibold text-foreground">
                   48%
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   of digital initiatives meet outcomes
                 </p>
-                <p className="text-xs text-muted-foreground/60 mt-1">
-                 , Gartner, 2024
+                <p className="text-xs text-muted-foreground mt-1">
+                  Gartner, 2024
                 </p>
               </div>
               <div>
-                <p className="text-3xl md:text-4xl font-bold text-amber-400">
+                <p className="text-3xl md:text-4xl font-semibold text-foreground">
                   $4T
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   global DX spend by 2027
                 </p>
-                <p className="text-xs text-muted-foreground/60 mt-1">,  IDC</p>
+                <p className="text-xs text-muted-foreground mt-1">IDC</p>
               </div>
               <div className="col-span-2 md:col-span-1">
-                <p className="text-3xl md:text-4xl font-bold text-amber-400">
+                <p className="text-3xl md:text-4xl font-semibold text-foreground">
                   74%
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   of companies struggle to scale value from AI
                 </p>
-                <p className="text-xs text-muted-foreground/60 mt-1">
-                 , BCG, 2024
+                <p className="text-xs text-muted-foreground mt-1">
+                  BCG, 2024
                 </p>
               </div>
             </div>
@@ -487,76 +441,62 @@ const TransformationPlaybook = () => {
         {/* ─── What's Inside ─── */}
         <section className="py-12 md:py-28">
           <div className="mx-auto max-w-5xl px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <div
               className="text-center mb-12"
             >
-              <span className="inline-block mb-3 text-emerald-400 font-semibold text-sm uppercase tracking-wider">
+              <span className="inline-block mb-3 text-muted-foreground font-semibold text-sm">
                 What's inside
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold font-heading">
+              <h2 className="text-3xl md:text-4xl font-semibold font-heading">
                 Everything you need to ship automation that works
               </h2>
-            </motion.div>
+            </div>
 
             <div className="grid gap-4">
               {WHATS_INSIDE.map((item, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-4 p-5 rounded-xl bg-card/50 border border-border/50 hover:border-emerald-400/30 transition-colors"
+                  className="flex items-start gap-4 p-5 rounded-card bg-card border border-border hover:border-border transition-colors"
                 >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-400/10 flex items-center justify-center">
-                    <item.icon className="w-5 h-5 text-emerald-400" />
+                  <div className="flex-shrink-0 w-10 h-10 rounded-control bg-secondary flex items-center justify-center">
+                    <item.icon className="w-5 h-5 text-teal" />
                   </div>
                   <p className="text-lg font-medium pt-1.5">{item.text}</p>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         {/* ─── Why This Works ─── */}
-        <section className="py-12 md:py-28 bg-muted/30">
+        <section className="py-12 md:py-28 bg-stone">
           <div className="mx-auto max-w-6xl px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <div
               className="text-center mb-12"
             >
-              <span className="inline-block mb-3 text-emerald-400 font-semibold text-sm uppercase tracking-wider">
+              <span className="inline-block mb-3 text-muted-foreground font-semibold text-sm">
                 Why this works
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold font-heading">
+              <h2 className="text-3xl md:text-4xl font-semibold font-heading">
                 The approach that makes transformation stick
               </h2>
-            </motion.div>
+            </div>
 
             <div className="grid md:grid-cols-3 gap-6">
               {WHY_THIS_WORKS.map((card, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
-                  className="group relative p-6 rounded-2xl bg-card border border-border/50 hover:border-emerald-400/30 transition-all duration-300"
+                  className="group relative p-6 rounded-card bg-card border border-border hover:border-border transition-all duration-300"
                 >
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-emerald-400/5 to-teal-400/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  
                   <div className="relative">
-                    <div className="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center mb-4">
-                      <card.icon className="w-6 h-6 text-emerald-400" />
+                    <div className="w-12 h-12 rounded-card bg-secondary flex items-center justify-center mb-4">
+                      <card.icon className="w-6 h-6 text-teal" />
                     </div>
-                    <h3 className="text-xl font-bold mb-3">{card.title}</h3>
+                    <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
                     <p className="text-muted-foreground">{card.desc}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -565,22 +505,19 @@ const TransformationPlaybook = () => {
         {/* ─── Opt-in Form / Thank You ─── */}
         <section ref={formRef} className="py-12 md:py-28" id="download">
           <div className="mx-auto max-w-4xl px-6">
-            <AnimatePresence mode="wait">
+            <>
               {phase === "landing" ? (
-                <motion.div
+                <div
                   key="form"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
                   className="relative"
                 >
                   {/* Glow */}
-                  <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 rounded-3xl blur-2xl -z-10" />
+                  
 
-                  <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-8 md:p-12">
+                  <div className="bg-card border border-border rounded-card p-8 md:p-12">
                     <div className="text-center mb-8">
-                      <BookOpen className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
-                      <h2 className="text-2xl md:text-3xl font-bold font-heading mb-2">
+                      <BookOpen className="w-12 h-12 text-teal mx-auto mb-4" />
+                      <h2 className="text-2xl md:text-3xl font-semibold font-heading mb-2">
                         Get your free playbook
                       </h2>
                       <p className="text-muted-foreground">
@@ -657,7 +594,7 @@ const TransformationPlaybook = () => {
                             onChange={(e) =>
                               setLeadForm({ ...leadForm, role: e.target.value })
                             }
-                            className="mt-1.5 w-full h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="mt-1.5 w-full h-10 rounded-chip border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <option value="">Select your role</option>
                             {ROLE_OPTIONS.map((r) => (
@@ -678,7 +615,7 @@ const TransformationPlaybook = () => {
                                 vertical: e.target.value,
                               })
                             }
-                            className="mt-1.5 w-full h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="mt-1.5 w-full h-10 rounded-chip border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <option value="">Select your industry</option>
                             {VERTICAL_OPTIONS.map((v) => (
@@ -694,11 +631,11 @@ const TransformationPlaybook = () => {
                         type="submit"
                         size="lg"
                         disabled={submitting}
-                        className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25"
+                        className="w-full"
                       >
                         {submitting ? (
                           <>
-                            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                            <div className="w-5 h-5 border-2 border-border border-t-white rounded-full animate-spin mr-2" />
                             Processing...
                           </>
                         ) : (
@@ -709,28 +646,26 @@ const TransformationPlaybook = () => {
                         )}
                       </Button>
 
-                      <p className="text-center text-xs text-muted-foreground/70">
+                      <p className="text-center text-xs text-muted-foreground">
                         By downloading, you agree to receive occasional emails
                         from Chase Agents. Unsubscribe anytime.
                       </p>
                     </form>
                   </div>
-                </motion.div>
+                </div>
               ) : (
-                <motion.div
+                <div
                   key="complete"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
                   className="relative"
                 >
                   {/* Glow */}
-                  <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 rounded-3xl blur-2xl -z-10" />
+                  
 
-                  <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-8 md:p-12 text-center">
-                    <div className="w-16 h-16 rounded-full bg-emerald-400/10 flex items-center justify-center mx-auto mb-6">
-                      <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+                  <div className="bg-card border border-border rounded-card p-8 md:p-12 text-center">
+                    <div className="w-16 h-16 rounded-control bg-secondary flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle2 className="w-8 h-8 text-teal" />
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-bold font-heading mb-2">
+                    <h2 className="text-2xl md:text-3xl font-semibold font-heading mb-2">
                       Your playbook is ready!
                     </h2>
                     <p className="text-muted-foreground mb-8">
@@ -743,7 +678,7 @@ const TransformationPlaybook = () => {
                       <Button
                         size="lg"
                         asChild
-                        className="mb-8 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25"
+                        className="mb-8"
                       >
                         <a
                           href={pdfUrl}
@@ -766,11 +701,11 @@ const TransformationPlaybook = () => {
                     )}
 
                     {/* 3-Step Start Here */}
-                    <div className="border-t border-border/50 pt-8 mt-8">
-                      <h3 className="text-lg font-bold mb-6">Start here:</h3>
+                    <div className="border-t border-border pt-8 mt-8">
+                      <h3 className="text-lg font-semibold mb-6">Start here:</h3>
                       <div className="grid md:grid-cols-3 gap-6 text-left">
                         <div className="flex gap-4">
-                          <div className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-400/10 flex items-center justify-center text-emerald-400 font-bold text-sm">
+                          <div className="flex-shrink-0 w-8 h-8 rounded-control bg-secondary flex items-center justify-center text-teal font-semibold text-sm">
                             1
                           </div>
                           <div>
@@ -781,7 +716,7 @@ const TransformationPlaybook = () => {
                           </div>
                         </div>
                         <div className="flex gap-4">
-                          <div className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-400/10 flex items-center justify-center text-emerald-400 font-bold text-sm">
+                          <div className="flex-shrink-0 w-8 h-8 rounded-control bg-secondary flex items-center justify-center text-teal font-semibold text-sm">
                             2
                           </div>
                           <div>
@@ -792,7 +727,7 @@ const TransformationPlaybook = () => {
                           </div>
                         </div>
                         <div className="flex gap-4">
-                          <div className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-400/10 flex items-center justify-center text-emerald-400 font-bold text-sm">
+                          <div className="flex-shrink-0 w-8 h-8 rounded-control bg-secondary flex items-center justify-center text-teal font-semibold text-sm">
                             3
                           </div>
                           <div>
@@ -806,12 +741,12 @@ const TransformationPlaybook = () => {
                     </div>
 
                     {/* Book Call CTA */}
-                    <div className="mt-8 pt-8 border-t border-border/50">
+                    <div className="mt-8 pt-8 border-t border-border">
                       <div className="flex flex-col sm:flex-row gap-3 justify-center">
                         <Button
                           size="lg"
                           onClick={handleExploreChaseAgents}
-                          className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25"
+                         
                         >
                           <ArrowRight className="mr-2 h-5 w-5" />
                           Explore Chase Agents
@@ -820,7 +755,7 @@ const TransformationPlaybook = () => {
                           size="lg"
                           variant="outline"
                           onClick={handleBookCall}
-                          className="border-emerald-400/30 hover:bg-emerald-400/10 hover:border-emerald-400/50"
+                         
                         >
                           <Calendar className="mr-2 h-5 w-5" />
                           Book a scoping call
@@ -828,39 +763,32 @@ const TransformationPlaybook = () => {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
+            </>
           </div>
         </section>
 
         {/* ─── FAQ ─── */}
-        <section className="py-12 md:py-28 bg-muted/30">
+        <section className="py-12 md:py-28 bg-stone">
           <div className="mx-auto max-w-3xl px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <div
               className="text-center mb-12"
             >
-              <h2 className="text-3xl md:text-4xl font-bold font-heading">
+              <h2 className="text-3xl md:text-4xl font-semibold font-heading">
                 Frequently asked questions
               </h2>
-            </motion.div>
+            </div>
 
             <div className="space-y-3">
               {FAQ_ITEMS.map((item, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="border border-border/50 rounded-xl overflow-hidden bg-card/50"
+                  className="border border-border rounded-card overflow-hidden bg-card"
                 >
                   <button
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                    className="w-full flex items-center justify-between p-5 text-left hover:bg-muted/50 transition-colors"
+                    className="w-full flex items-center justify-between p-5 text-left hover:bg-secondary transition-colors"
                   >
                     <span className="font-medium pr-4">{item.q}</span>
                     {openFaq === i ? (
@@ -869,22 +797,18 @@ const TransformationPlaybook = () => {
                       <ChevronDown className="w-5 h-5 text-muted-foreground flex-shrink-0" />
                     )}
                   </button>
-                  <AnimatePresence>
+                  <>
                     {openFaq === i && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
+                      <div
                         className="overflow-hidden"
                       >
                         <div className="px-5 pb-5 text-muted-foreground">
                           {item.a}
                         </div>
-                      </motion.div>
+                      </div>
                     )}
-                  </AnimatePresence>
-                </motion.div>
+                  </>
+                </div>
               ))}
             </div>
           </div>
@@ -893,12 +817,9 @@ const TransformationPlaybook = () => {
         {/* ─── Final CTA ─── */}
         <section className="py-12 md:py-28">
           <div className="mx-auto max-w-4xl px-6 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <div
             >
-              <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
                 Ready to ship automation that actually works?
               </h2>
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -908,7 +829,7 @@ const TransformationPlaybook = () => {
               <Button
                 size="lg"
                 onClick={scrollToForm}
-                className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25"
+               
               >
                 <Download className="mr-2 h-5 w-5" />
                 Get the free playbook
@@ -927,7 +848,7 @@ const TransformationPlaybook = () => {
                   Book a scoping call
                 </Button>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 

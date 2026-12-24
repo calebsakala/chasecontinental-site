@@ -4,19 +4,9 @@
   Accent: amber/orange | Highlight: gold
 */
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  AlertTriangle,
-  Shield,
-  Clock,
-  ChevronDown,
-  Download,
-  Loader2,
-} from "lucide-react";
+import { ArrowRight, AlertTriangle, Shield, Clock, Download, Loader2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -51,8 +41,9 @@ import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
 
 // Hero background image
-import heroImage from "@/assets/ai-network.jpg";
 import { BOOK_PATH } from "@/lib/bookings";
+import PagePicture from "@/components/PagePicture";
+import heroImage from "@/assets/ai-network.jpg";
 
 const ASSET_KEY = "reliability-assessment";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
@@ -229,27 +220,27 @@ const getBand = (score: number): "high-risk" | "medium-risk" | "strong" => {
 const bandConfig = {
   "high-risk": {
     label: "High Risk",
-    color: "text-red-500",
-    bgColor: "bg-red-500/10",
-    borderColor: "border-red-500/30",
+    color: "text-destructive",
+    bgColor: "bg-destructive/10",
+    borderColor: "border-destructive/40",
     icon: AlertTriangle,
     description:
       "Your automation has significant vulnerabilities that could cause production failures.",
   },
   "medium-risk": {
     label: "Medium Risk",
-    color: "text-amber-500",
-    bgColor: "bg-amber-500/10",
-    borderColor: "border-amber-500/30",
+    color: "text-foreground",
+    bgColor: "bg-secondary",
+    borderColor: "border-border",
     icon: Clock,
     description:
       "Your automation has some gaps that should be addressed before scaling.",
   },
   strong: {
     label: "Strong",
-    color: "text-emerald-500",
-    bgColor: "bg-emerald-500/10",
-    borderColor: "border-emerald-500/30",
+    color: "text-teal",
+    bgColor: "bg-secondary",
+    borderColor: "border-border",
     icon: Shield,
     description:
       "Your automation foundation is solid, but there's always room to optimize.",
@@ -646,73 +637,48 @@ const ReliabilityAssessment = () => {
       <Header />
 
       {/* Hero Phase */}
-      <AnimatePresence mode="wait">
+      <>
         {phase === "hero" && (
-          <motion.div
+          <div
             key="hero"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
           >
             {/* Full-bleed Hero Section */}
-            <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+            <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
               {/* Background Image */}
-              <div className="absolute inset-0 z-0">
-                <img
-                  src={heroImage}
-                  alt="AI Network Visualization"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/30 to-background/90" />
-                <div className="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-transparent to-amber-600/10" />
-              </div>
-
-              {/* Floating gradient orbs */}
-              <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-amber-500/20 rounded-full blur-[120px] animate-pulse" />
-              <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-orange-500/15 rounded-full blur-[100px] animate-pulse delay-1000" />
+              
+              
 
               {/* Hero Content */}
               <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-                <motion.span
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="inline-block mb-6 rounded-full border border-amber-400/30 bg-amber-400/10 backdrop-blur-sm px-5 py-2 text-sm font-semibold uppercase tracking-wider text-amber-400"
+                <span
+                  className="inline-block mb-6 rounded-chip border border-border bg-secondary px-5 py-2 text-sm font-semibold text-foreground"
                 >
                   Free 5-Minute Assessment
-                </motion.span>
+                </span>
 
-                <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
-                  className="text-4xl md:text-5xl lg:text-7xl font-bold font-heading mb-6 leading-tight"
+                <h1
+                  className="text-4xl md:text-5xl lg:text-7xl font-semibold font-heading mb-6 leading-tight"
                 >
                   Will Your Automation{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
+                  <span className="text-teal">
                     Survive Production?
                   </span>
-                </motion.h1>
+                </h1>
 
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
+                <p
                   className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto mb-10"
                 >
                   Score your AI workflows across 10 reliability factors. Get
                   instant results and a personalized action plan.
-                </motion.p>
+                </p>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
+                <div
                   className="flex flex-col items-center gap-4"
                 >
                   <Button
                     size="lg"
                     onClick={handleStartAssessment}
-                    className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-black font-semibold px-10 py-7 text-lg rounded-2xl shadow-lg shadow-amber-500/25 transition-all hover:shadow-xl hover:shadow-amber-500/30 hover:scale-105"
+                   
                   >
                     Start Assessment
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -720,43 +686,28 @@ const ReliabilityAssessment = () => {
                   <span className="text-sm text-muted-foreground">
                     No technical expertise needed • Results in 5 minutes
                   </span>
-                </motion.div>
+                </div>
               </div>
 
               {/* Scroll indicator */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2"
-              >
-                <motion.div
-                  animate={{ y: [0, 8, 0] }}
-                  transition={{ repeat: Infinity, duration: 2 }}
-                  className="w-6 h-10 rounded-full border-2 border-amber-500/30 flex items-start justify-center p-2"
-                >
-                  <div className="w-1.5 h-2.5 bg-amber-500 rounded-full" />
-                </motion.div>
-              </motion.div>
+              
+              <PagePicture src={heroImage} alt="" />
             </section>
 
             {/* Why this exists section */}
-            <section className="py-14 md:py-24 px-6 bg-gradient-to-b from-background to-muted/30">
+            <section className="py-14 md:py-24 px-6 bg-stone">
               <div className="mx-auto max-w-5xl">
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                <div
                   className="text-center mb-16"
                 >
-                  <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                  <h2 className="text-3xl md:text-4xl font-semibold mb-4">
                     Why This Assessment Exists
                   </h2>
                   <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                     Automation projects often fail in production.
                     Here's what happens when reliability isn't built in.
                   </p>
-                </motion.div>
+                </div>
 
                 <div className="grid md:grid-cols-3 gap-8">
                   {[
@@ -779,17 +730,13 @@ const ReliabilityAssessment = () => {
                         "When outputs drift and nobody can verify what happened, stakeholders lose confidence fast.",
                     },
                   ].map((item, i) => (
-                    <motion.div
+                    <div
                       key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.1 }}
                     >
-                      <Card className="h-full bg-card/50 backdrop-blur-xl border-amber-500/10 hover:border-amber-500/30 transition-all">
+                      <Card className="h-full bg-card border-border hover:border-border transition-all">
                         <CardContent className="p-8">
-                          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center mb-6">
-                            <item.icon className="h-7 w-7 text-amber-500" />
+                          <div className="w-14 h-14 rounded-card bg-secondary flex items-center justify-center mb-6">
+                            <item.icon className="h-7 w-7 text-foreground" />
                           </div>
                           <h3 className="text-xl font-semibold mb-3">
                             {item.title}
@@ -799,7 +746,7 @@ const ReliabilityAssessment = () => {
                           </p>
                         </CardContent>
                       </Card>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -808,24 +755,21 @@ const ReliabilityAssessment = () => {
             {/* FAQ Section */}
             <section className="py-14 md:py-24 px-6">
               <div className="mx-auto max-w-3xl">
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                <div
                   className="text-center mb-12"
                 >
-                  <h2 className="text-3xl font-bold mb-4">
+                  <h2 className="text-3xl font-semibold mb-4">
                     Frequently Asked Questions
                   </h2>
-                </motion.div>
+                </div>
                 <Accordion type="single" collapsible className="w-full">
                   {faqs.map((faq, i) => (
                     <AccordionItem
                       key={i}
                       value={`faq-${i}`}
-                      className="border-amber-500/10"
+                      className="border-border"
                     >
-                      <AccordionTrigger className="text-left hover:text-amber-500 text-lg">
+                      <AccordionTrigger className="text-left hover:text-foreground text-lg">
                         {faq.question}
                       </AccordionTrigger>
                       <AccordionContent className="text-muted-foreground text-base">
@@ -836,33 +780,27 @@ const ReliabilityAssessment = () => {
                 </Accordion>
 
                 {/* CTA at bottom of FAQ */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                <div
                   className="mt-12 text-center"
                 >
                   <Button
                     size="lg"
                     onClick={handleStartAssessment}
-                    className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-black font-semibold px-8 py-6 text-lg rounded-xl"
+                   
                   >
                     Take the Assessment
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
-                </motion.div>
+                </div>
               </div>
             </section>
-          </motion.div>
+          </div>
         )}
 
         {/* Assessment Phase */}
         {phase === "assessment" && (
-          <motion.div
+          <div
             key="assessment"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
           >
             <section className="pt-32 pb-24 px-6">
               <div className="mx-auto max-w-2xl">
@@ -884,22 +822,18 @@ const ReliabilityAssessment = () => {
                 </div>
 
                 {/* Question Card */}
-                <AnimatePresence mode="wait">
-                  <motion.div
+                <>
+                  <div
                     key={currentQuestion}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.3 }}
                   >
-                    <Card className="bg-card/50 backdrop-blur border-amber-500/20">
+                    <Card className="bg-card border-border">
                       <CardContent className="p-8">
                         <h2 className="text-xl md:text-2xl font-semibold mb-4">
                           {questions[currentQuestion].question}
                         </h2>
 
-                        <p className="text-sm text-muted-foreground mb-8 p-3 bg-amber-500/5 rounded-lg border border-amber-500/10">
-                          <span className="font-medium text-amber-500">
+                        <p className="text-sm text-muted-foreground mb-8 p-3 bg-secondary rounded-control border border-border">
+                          <span className="font-medium text-foreground">
                             Why it matters:
                           </span>{" "}
                           {questions[currentQuestion].whyItMatters}
@@ -914,18 +848,15 @@ const ReliabilityAssessment = () => {
                         >
                           {questions[currentQuestion].options.map(
                             (option, i) => (
-                              <motion.div
+                              <div
                                 key={i}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: i * 0.1 }}
                               >
                                 <Label
                                   htmlFor={`option-${i}`}
-                                  className={`flex items-center gap-4 p-4 rounded-lg border cursor-pointer transition-all ${
+                                  className={`flex items-center gap-4 p-4 rounded-control border cursor-pointer transition-all ${
                                     selectedOption === i.toString()
-                                      ? "border-amber-500 bg-amber-500/10"
-                                      : "border-border hover:border-amber-500/50"
+                                      ? "border-border bg-secondary"
+                                      : "border-border hover:border-border"
                                   }`}
                                 >
                                   <RadioGroupItem
@@ -936,7 +867,7 @@ const ReliabilityAssessment = () => {
                                     {option.label}
                                   </span>
                                 </Label>
-                              </motion.div>
+                              </div>
                             ),
                           )}
                         </RadioGroup>
@@ -945,7 +876,7 @@ const ReliabilityAssessment = () => {
                           <Button
                             onClick={handleNext}
                             disabled={selectedOption === null}
-                            className="bg-amber-500 hover:bg-amber-600 text-black font-semibold"
+                           
                           >
                             {currentQuestion < questions.length - 1
                               ? "Next"
@@ -955,38 +886,32 @@ const ReliabilityAssessment = () => {
                         </div>
                       </CardContent>
                     </Card>
-                  </motion.div>
-                </AnimatePresence>
+                  </div>
+                </>
               </div>
             </section>
-          </motion.div>
+          </div>
         )}
 
         {/* Results Phase */}
         {phase === "results" && (
-          <motion.div
+          <div
             key="results"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
           >
             <section className="pt-32 pb-24 px-6">
               <div className="mx-auto max-w-3xl">
                 {/* Score Display */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.2 }}
+                <div
                   className="text-center mb-12"
                 >
-                  <h1 className="text-3xl md:text-4xl font-bold mb-8">
+                  <h1 className="text-3xl md:text-4xl font-semibold mb-8">
                     Your Reliability Score
                   </h1>
 
                   <div
-                    className={`inline-flex flex-col items-center p-8 rounded-2xl border ${config.bgColor} ${config.borderColor}`}
+                    className={`inline-flex flex-col items-center p-8 rounded-card border ${config.bgColor}  ${config.borderColor}`}
                   >
-                    <div className="text-6xl md:text-7xl font-bold mb-2">
+                    <div className="text-6xl md:text-7xl font-semibold mb-2">
                       {totalScore}
                     </div>
                     <div className="text-lg text-muted-foreground mb-4">
@@ -1003,56 +928,47 @@ const ReliabilityAssessment = () => {
                   <p className="mt-6 text-muted-foreground max-w-lg mx-auto">
                     {config.description}
                   </p>
-                </motion.div>
+                </div>
 
                 {/* Recommendations */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
+                <div
                   className="mb-12"
                 >
-                  <h2 className="text-2xl font-bold mb-6">
+                  <h2 className="text-2xl font-semibold mb-6">
                     Your Top 3 Priorities
                   </h2>
                   <div className="space-y-4">
                     {recommendationsByBand[band].map((rec, i) => (
-                      <motion.div
+                      <div
                         key={i}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.5 + i * 0.1 }}
                       >
-                        <Card className="bg-card/50 backdrop-blur border-amber-500/10">
+                        <Card className="bg-card border-border">
                           <CardContent className="p-4 flex items-start gap-4">
-                            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center">
-                              <span className="text-amber-500 font-semibold">
+                            <div className="flex-shrink-0 w-8 h-8 rounded-control bg-secondary flex items-center justify-center">
+                              <span className="text-foreground font-semibold">
                                 {i + 1}
                               </span>
                             </div>
                             <p className="text-base">{rec}</p>
                           </CardContent>
                         </Card>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Download Report CTA */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.7 }}
+                <div
                   className="mb-8"
                 >
-                  <Card className="bg-gradient-to-br from-amber-500/10 to-amber-600/5 border-amber-500/20">
+                  <Card className="bg-secondary border-border">
                     <CardContent className="p-8">
                       <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center">
-                          <Download className="h-6 w-6 text-amber-500" />
+                        <div className="flex-shrink-0 w-12 h-12 rounded-card bg-secondary flex items-center justify-center">
+                          <Download className="h-6 w-6 text-foreground" />
                         </div>
                         <div className="flex-1">
-                          <h3 className="text-xl font-bold mb-2">
+                          <h3 className="text-xl font-semibold mb-2">
                             Download Your Full Report
                           </h3>
                           <p className="text-muted-foreground mb-4">
@@ -1064,7 +980,7 @@ const ReliabilityAssessment = () => {
                             <Button
                               size="lg"
                               onClick={() => window.open(pdfUrl, "_blank")}
-                              className="bg-amber-500 hover:bg-amber-600 text-black font-semibold"
+                             
                             >
                               <Download className="mr-2 h-5 w-5" />
                               Download Report (PDF)
@@ -1073,7 +989,7 @@ const ReliabilityAssessment = () => {
                             <Button
                               size="lg"
                               onClick={() => setShowLeadForm(true)}
-                              className="bg-amber-500 hover:bg-amber-600 text-black font-semibold"
+                             
                             >
                               Get Your Free Report
                               <ArrowRight className="ml-2 h-5 w-5" />
@@ -1083,18 +999,15 @@ const ReliabilityAssessment = () => {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
 
                 {/* CTA */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 }}
+                <div
                   className="text-center"
                 >
-                  <Card className="bg-card/50 backdrop-blur border-amber-500/10">
+                  <Card className="bg-card border-border">
                     <CardContent className="p-8">
-                      <h3 className="text-xl font-bold mb-3">
+                      <h3 className="text-xl font-semibold mb-3">
                         Ready to harden this workflow in production?
                       </h3>
                       <p className="text-muted-foreground mb-6">
@@ -1105,7 +1018,7 @@ const ReliabilityAssessment = () => {
                         <Button
                           size="lg"
                           onClick={handleExploreChaseAgents}
-                          className="bg-amber-500 hover:bg-amber-600 text-black font-semibold"
+                         
                         >
                           Explore Chase Agents
                           <ArrowRight className="ml-2 h-5 w-5" />
@@ -1114,7 +1027,7 @@ const ReliabilityAssessment = () => {
                           size="lg"
                           variant="outline"
                           onClick={handleBookCall}
-                          className="border-amber-500/30 hover:bg-amber-500/10"
+                         
                         >
                           Book a scoping call
                           <ArrowRight className="ml-2 h-5 w-5" />
@@ -1122,13 +1035,10 @@ const ReliabilityAssessment = () => {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
 
                 {/* Retake */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1 }}
+                <div
                   className="mt-8 text-center"
                 >
                   <Button
@@ -1142,16 +1052,16 @@ const ReliabilityAssessment = () => {
                       setAssessmentRunId(null);
                       setPdfUrl(null);
                     }}
-                    className="text-muted-foreground hover:text-foreground"
+                    className="text-muted-foreground"
                   >
                     Retake assessment
                   </Button>
-                </motion.div>
+                </div>
               </div>
             </section>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+      </>
 
       {/* Lead Capture Modal */}
       <Dialog open={showLeadForm} onOpenChange={setShowLeadForm}>
@@ -1278,7 +1188,7 @@ const ReliabilityAssessment = () => {
               </div>
             </div>
             <Button
-              className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-black font-semibold"
+              className="w-full"
               onClick={handleGeneratePdf}
               disabled={isGeneratingPdf || !leadForm.name || !leadForm.email}
             >

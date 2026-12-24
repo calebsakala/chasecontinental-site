@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
                 collect, use, disclose, and safeguard your information when you
                 visit our website or book a demo call with us.
               </p>
-              <div className="rounded-xl border bg-secondary/30 p-5">
+              <div className="rounded-card border bg-secondary p-5">
                 <p className="text-sm text-muted-foreground">
                   By using our products and offerings or booking a demo, you
                   agree to the collection and use of information in accordance
@@ -40,7 +40,7 @@ const PrivacyPolicy = () => {
                 offerings:
               </p>
               <div className="space-y-4">
-                <div className="rounded-xl border bg-secondary/30 p-5">
+                <div className="rounded-card border bg-secondary p-5">
                   <h4 className="text-sm font-semibold text-foreground mb-2">
                     Personal Information
                   </h4>
@@ -56,7 +56,7 @@ const PrivacyPolicy = () => {
                     </li>
                   </ul>
                 </div>
-                <div className="rounded-xl border bg-secondary/30 p-5">
+                <div className="rounded-card border bg-secondary p-5">
                   <h4 className="text-sm font-semibold text-foreground mb-2">
                     Automatically Collected Information
                   </h4>
@@ -100,7 +100,7 @@ const PrivacyPolicy = () => {
                 We use the following third-party providers to operate our
                 business:
               </p>
-              <div className="rounded-xl border bg-secondary/30 p-5">
+              <div className="rounded-card border bg-secondary p-5">
                 <h4 className="text-sm font-semibold text-foreground mb-2">
                   Microsoft Bookings
                 </h4>
@@ -113,7 +113,7 @@ const PrivacyPolicy = () => {
                     href="https://privacy.microsoft.com/privacystatement"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gold hover:underline"
+                    className="text-teal hover:underline"
                   >
                     Microsoft's Privacy Statement
                   </a>
@@ -176,7 +176,7 @@ const PrivacyPolicy = () => {
                 To exercise any of these rights, please contact us at{" "}
                 <a
                   href="mailto:charles@chasecontinental.com"
-                  className="text-gold hover:underline"
+                  className="text-teal hover:underline"
                 >
                   charles@chasecontinental.com
                 </a>
@@ -242,7 +242,7 @@ const PrivacyPolicy = () => {
                 If you have any questions about this Privacy Policy or our data
                 practices, please contact us:
               </p>
-              <div className="mt-4 rounded-xl border bg-secondary/30 p-5 space-y-2 text-sm text-muted-foreground">
+              <div className="mt-4 rounded-card border bg-secondary p-5 space-y-2 text-sm text-muted-foreground">
                 <p>
                   <strong className="text-foreground">Chase Continental</strong>
                 </p>
@@ -250,7 +250,7 @@ const PrivacyPolicy = () => {
                   Email:{" "}
                   <a
                     href="mailto:charles@chasecontinental.com"
-                    className="text-gold hover:underline"
+                    className="text-teal hover:underline"
                   >
                     charles@chasecontinental.com
                   </a>
@@ -259,7 +259,7 @@ const PrivacyPolicy = () => {
                   Website:{" "}
                   <a
                     href="https://chasecontinental.com"
-                    className="text-gold hover:underline"
+                    className="text-teal hover:underline"
                   >
                     chasecontinental.com
                   </a>

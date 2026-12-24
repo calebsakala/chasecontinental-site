@@ -1,16 +1,6 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
-import {
-  FileText,
-  ArrowRight,
-  CheckCircle,
-  Clock,
-  BarChart3,
-  TrendingDown,
-  Eye,
-  Phone,
-} from "lucide-react";
+import { FileText, CheckCircle, Clock, TrendingDown, Eye, Phone } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -27,8 +17,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { queueResourceEmail } from "@/lib/resourceEmail";
-import heroImg from "@/assets/cape-town-hero.jpg";
 import { BOOK_PATH } from "@/lib/bookings";
+import PagePicture from "@/components/PagePicture";
+import heroImage from "@/assets/cape-town-hero.jpg";
 
 const CHASE_AGENTS_URL = "https://chaseagents.com";
 const CASE_STUDY_FILE_PATH = "ccid-case-study/ccid-case-study.pdf";
@@ -294,90 +285,58 @@ const CcidCaseStudy = () => {
 
       {/* ── Hero ── */}
       <section className="relative pt-20 pb-12 md:pt-36 md:pb-28 overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={heroImg}
-            alt="CCID Case Study cover with KPI charts"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/80 to-primary/60" />
-        </div>
+        
         <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-          <motion.span
-            initial="hidden"
-            animate="visible"
-            custom={0}
-            variants={fade}
-            className="inline-block mb-5 rounded-full border border-gold/40 bg-gold/10 px-5 py-1.5 text-xs font-bold uppercase tracking-widest text-gold"
+          <span
+            className="inline-block mb-5 rounded-chip border border-border bg-secondary px-5 py-1.5 text-xs font-semibold text-muted-foreground"
           >
             Chase Agents Case Study
-          </motion.span>
-          <motion.h1
-            initial="hidden"
-            animate="visible"
-            custom={1}
-            variants={fade}
-            className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-primary-foreground mb-5 leading-[1.1]"
+          </span>
+          <h1
+            className="text-4xl md:text-5xl lg:text-6xl font-heading font-semibold text-foreground mb-5 leading-[1.1]"
           >
             How CCID achieved 90% faster processing with Chase Agents.
-          </motion.h1>
-          <motion.p
-            initial="hidden"
-            animate="visible"
-            custom={2}
-            variants={fade}
-            className="text-lg md:text-xl text-primary-foreground/80 max-w-2xl mx-auto mb-8"
+          </h1>
+          <p
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8"
           >
             See exactly how CCID connected fragmented workflows with the Chase
             Agents operating layer to improve speed, cost, and visibility.
-          </motion.p>
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            custom={3}
-            variants={fade}
+          </p>
+          <div
           >
             <Button
               size="lg"
               onClick={scrollToOptIn}
-              className="bg-teal hover:bg-teal/90 text-teal-foreground gap-2 text-base px-8"
+              className="gap-2"
             >
               <FileText className="w-5 h-5" /> Download the case study
             </Button>
-            <p className="mt-3 text-xs text-primary-foreground/50">
+            <p className="mt-3 text-xs text-muted-foreground">
               Instant access.
             </p>
-          </motion.div>
+          </div>
         </div>
+        <PagePicture src={heroImage} alt="" />
       </section>
 
       {/* ── The Challenge ── */}
-      <section className="py-12 md:py-20 px-6 bg-secondary/30">
+      <section className="py-12 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-4xl">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0}
-            variants={fade}
-            className="text-3xl md:text-4xl font-heading font-bold mb-10 text-center"
+          <h2
+            className="text-3xl md:text-4xl font-heading font-semibold mb-10 text-center"
           >
             The Challenge
-          </motion.h2>
+          </h2>
           <div className="space-y-6">
             {CHALLENGE_BULLETS.map((b, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                variants={fade}
-                className="flex items-start gap-4 p-5 rounded-xl bg-card border border-border"
+                className="flex items-start gap-4 p-5 rounded-card bg-card border border-border"
               >
                 <b.icon className="w-6 h-6 text-destructive shrink-0 mt-0.5" />
                 <p className="text-base text-card-foreground">{b.text}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -386,72 +345,52 @@ const CcidCaseStudy = () => {
       {/* ── What Changed ── */}
       <section className="py-12 md:py-20 px-6">
         <div className="mx-auto max-w-4xl">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0}
-            variants={fade}
-            className="text-3xl md:text-4xl font-heading font-bold mb-10 text-center"
+          <h2
+            className="text-3xl md:text-4xl font-heading font-semibold mb-10 text-center"
           >
             What Changed
-          </motion.h2>
+          </h2>
           <div className="space-y-6">
             {WHAT_CHANGED_BULLETS.map((b, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                variants={fade}
-                className="flex items-start gap-4 p-5 rounded-xl bg-card border border-teal/20"
+                className="flex items-start gap-4 p-5 rounded-card bg-card border border-border"
               >
                 <b.icon className="w-6 h-6 text-teal shrink-0 mt-0.5" />
                 <p className="text-base text-card-foreground">{b.text}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── Results KPI Tiles ── */}
-      <section className="py-12 md:py-20 px-6 bg-primary text-primary-foreground">
+      <section className="py-12 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-5xl">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0}
-            variants={fade}
-            className="text-3xl md:text-4xl font-heading font-bold mb-12 text-center"
+          <h2
+            className="text-3xl md:text-4xl font-heading font-semibold mb-12 text-center"
           >
             Results
-          </motion.h2>
+          </h2>
           <div className="grid md:grid-cols-3 gap-8">
             {KPI_TILES.map((kpi, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                variants={fade}
               >
-                <Card className="bg-primary-foreground/5 border-primary-foreground/10 text-center p-8">
+                <Card className="bg-secondary border-border text-center p-8">
                   <CardContent className="p-0">
-                    <div className="text-5xl font-heading font-bold text-gold mb-2">
+                    <div className="text-5xl font-heading font-semibold text-teal mb-2">
                       {kpi.number}
                     </div>
-                    <div className="text-sm font-semibold uppercase tracking-wider text-teal mb-3">
+                    <div className="text-sm font-semibold text-muted-foreground mb-3">
                       {kpi.label}
                     </div>
-                    <p className="text-sm text-primary-foreground/70">
+                    <p className="text-sm text-muted-foreground">
                       {kpi.desc}
                     </p>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -460,42 +399,32 @@ const CcidCaseStudy = () => {
       {/* ── Timeline ── */}
       <section className="py-12 md:py-20 px-6">
         <div className="mx-auto max-w-4xl">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0}
-            variants={fade}
-            className="text-3xl md:text-4xl font-heading font-bold mb-12 text-center"
+          <h2
+            className="text-3xl md:text-4xl font-heading font-semibold mb-12 text-center"
           >
             Implementation Timeline
-          </motion.h2>
+          </h2>
           <div className="relative">
             <div className="absolute left-6 top-0 bottom-0 w-px bg-border hidden md:block" />
             <div className="space-y-10">
               {TIMELINE_STEPS.map((step, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  custom={i}
-                  variants={fade}
                   className="flex gap-6 items-start"
                 >
-                  <div className="relative z-10 flex-shrink-0 w-12 h-12 rounded-full bg-teal/10 border-2 border-teal flex items-center justify-center">
-                    <span className="text-sm font-bold text-teal">{i + 1}</span>
+                  <div className="relative z-10 flex-shrink-0 w-12 h-12 rounded-control bg-secondary border-2 border-border flex items-center justify-center">
+                    <span className="text-sm font-semibold text-teal">{i + 1}</span>
                   </div>
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                    <span className="text-xs font-semibold text-muted-foreground">
                       {step.week}
                     </span>
-                    <h3 className="text-xl font-heading font-bold mt-1 mb-2">
+                    <h3 className="text-xl font-heading font-semibold mt-1 mb-2">
                       {step.title}
                     </h3>
                     <p className="text-muted-foreground">{step.desc}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -503,18 +432,14 @@ const CcidCaseStudy = () => {
       </section>
 
       {/* ── Opt-in ── */}
-      <section id="ccid-optin" className="py-12 md:py-20 px-6 bg-secondary/30">
+      <section id="ccid-optin" className="py-12 md:py-20 px-6 bg-stone">
         <div className="mx-auto max-w-lg">
           {phase === "done" ? (
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              custom={0}
-              variants={fade}
+            <div
               className="text-center"
             >
               <CheckCircle className="w-16 h-16 text-teal mx-auto mb-4" />
-              <h3 className="text-2xl font-heading font-bold mb-3">
+              <h3 className="text-2xl font-heading font-semibold mb-3">
                 You're all set!
               </h3>
               <p className="text-muted-foreground mb-6">
@@ -523,7 +448,7 @@ const CcidCaseStudy = () => {
               <div className="flex flex-col sm:flex-row justify-center gap-3">
                 <Button
                   size="lg"
-                  className="bg-teal hover:bg-teal/90 text-teal-foreground gap-2"
+                  className="gap-2"
                   onClick={handleDownloadCaseStudy}
                 >
                   <FileText className="w-5 h-5" /> Download PDF
@@ -531,21 +456,16 @@ const CcidCaseStudy = () => {
                 <Button
                   size="lg"
                   onClick={() => window.open(CHASE_AGENTS_URL, "_blank")}
-                  className="bg-foreground text-background hover:bg-foreground/90"
+                 
                 >
                   Explore Chase Agents
                 </Button>
               </div>
-            </motion.div>
+            </div>
           ) : (
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              custom={0}
-              variants={fade}
+            <div
             >
-              <h3 className="text-2xl md:text-3xl font-heading font-bold text-center mb-2">
+              <h3 className="text-2xl md:text-3xl font-heading font-semibold text-center mb-2">
                 Get the Full Case Study
               </h3>
               <p className="text-center text-muted-foreground mb-8">
@@ -647,7 +567,7 @@ const CcidCaseStudy = () => {
                   type="submit"
                   size="lg"
                   disabled={loading}
-                  className="w-full bg-teal hover:bg-teal/90 text-teal-foreground gap-2"
+                  className="w-full gap-2"
                 >
                   {loading ? (
                     "Submitting…"
@@ -658,32 +578,27 @@ const CcidCaseStudy = () => {
                   )}
                 </Button>
               </form>
-            </motion.div>
+            </div>
           )}
         </div>
       </section>
 
       {/* ── Book a Call CTA ── */}
-      <section className="py-12 md:py-20 px-6 bg-primary text-primary-foreground">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          custom={0}
-          variants={fade}
+      <section className="py-12 md:py-20 px-6 bg-stone">
+        <div
           className="mx-auto max-w-3xl text-center"
         >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">
+          <h2 className="text-3xl md:text-4xl font-heading font-semibold mb-4">
             Want results like CCID's?
           </h2>
-          <p className="text-lg text-primary-foreground/70 mb-8 max-w-xl mx-auto">
+          <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
             Explore Chase Agents to see how the same operating layer can run in
             your environment.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
             <Button
               size="lg"
-              className="bg-gold hover:bg-gold/90 text-gold-foreground gap-2 text-base px-8"
+              className="gap-2"
               onClick={() => window.open(CHASE_AGENTS_URL, "_blank")}
             >
               Explore Chase Agents
@@ -691,13 +606,13 @@ const CcidCaseStudy = () => {
             <Button
               size="lg"
               variant="outline"
-              className="gap-2 text-base px-8"
+              className="gap-2"
               onClick={() => window.open(BOOK_PATH, "_blank")}
             >
               <Phone className="w-5 h-5" /> Book a scoping call
             </Button>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       <Footer />

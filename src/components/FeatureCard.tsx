@@ -21,9 +21,9 @@ const FeatureCard = ({
   return (
     <div
       className={cn(
-        "group relative rounded-2xl border bg-card p-6 transition-all duration-300 hover-border-snake snake-variant-thin-2xl",
+        "group relative rounded-card border bg-card p-6 transition-all duration-300 hover-border-snake snake-variant-thin-2xl",
         variant === "premium" && "glow-gold-hover",
-        variant === "minimal" && "border-transparent bg-transparent shadow-none",
+        variant === "minimal" && "border-transparent bg-transparent",
         className
       )}
     >
@@ -33,8 +33,8 @@ const FeatureCard = ({
 
       <div className="mb-4">
         {Icon && (
-          <div className="inline-flex rounded-xl bg-secondary p-3">
-            <Icon className="h-6 w-6 text-gold" />
+          <div className="inline-flex rounded-card bg-secondary p-3">
+            <Icon className="h-6 w-6 text-teal" />
           </div>
         )}
         {iconSrc && (

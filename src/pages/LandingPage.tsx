@@ -160,7 +160,7 @@ const LandingPage = () => (
             <span className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <span className="w-full text-[15px] text-muted-foreground sm:w-auto">Backed by</span>
               <img src="/static/images/google-cloud-startups.webp" alt="Google Cloud for Startups" loading="lazy" className="h-[30px] w-auto" />
-              <img src="/static/images/ms-startups-badge.png" alt="Microsoft for Startups Founders Hub" loading="lazy" className="h-[30px] w-auto rounded-chip" />
+              <img src="/static/images/ms-startups-badge.png" alt="Microsoft for Startups" loading="lazy" className="h-[30px] w-auto rounded-chip" />
             </span>
           </div>
         </div>

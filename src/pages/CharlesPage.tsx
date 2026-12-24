@@ -5,7 +5,6 @@
 
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -134,7 +133,7 @@ const WRITING = [
 ];
 
 const SectionRule = () => (
-  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+  null
 );
 
 const CharlesPage = () => {
@@ -184,54 +183,39 @@ const CharlesPage = () => {
 
       <main>
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-secondary/25 to-background px-6 pt-32 pb-16 md:pt-40 md:pb-20">
-          <div className="pointer-events-none absolute top-1/3 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-teal/5 blur-[160px]" />
+        <section className="relative overflow-hidden bg-stone px-6 pt-32 pb-16 md:pt-40 md:pb-20">
+          
           <div className="relative z-10 mx-auto max-w-5xl">
             <div className="grid items-center gap-10 md:grid-cols-[1.3fr_0.7fr]">
               <div>
-                <motion.span
-                  className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
+                <span
+                  className="text-xs font-semibold text-muted-foreground"
                 >
                   Charles K. Chirongoma
-                </motion.span>
-                <motion.h1
-                  className="mt-4 text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.4rem]"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
+                </span>
+                <h1
+                  className="mt-4 text-4xl font-semibold leading-[1.06] text-foreground md:text-5xl lg:text-[3.4rem]"
                 >
                   Building organizations <span className="text-teal">that think.</span>
-                </motion.h1>
-                <motion.p
+                </h1>
+                <p
                   className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
                 >
                   I design how organizations make decisions, then build the systems that execute
                   them.
-                </motion.p>
-                <motion.p
+                </p>
+                <p
                   className="mt-4 max-w-xl leading-relaxed text-muted-foreground"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
                 >
                   The companies that outperform over the next decade won't simply adopt AI.
                   They'll redesign how work happens. That's the work I do.
-                </motion.p>
-                <motion.div
+                </p>
+                <div
                   className="mt-8 flex flex-wrap gap-3"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
                 >
                   <Button
                     size="lg"
-                    className="h-12 rounded-full bg-foreground px-7 text-sm font-semibold text-background hover:bg-foreground/90"
+                    className="rounded-control"
                     onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                   >
                     Get in touch
@@ -241,22 +225,19 @@ const CharlesPage = () => {
                     href={LINKEDIN_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-semibold text-foreground transition-colors hover:border-teal/40 hover:text-teal"
+                    className="inline-flex h-12 items-center gap-2 rounded-control border border-border px-6 text-sm font-semibold text-foreground transition-colors hover:border-border hover:text-teal"
                   >
                     <Linkedin className="h-4 w-4" /> LinkedIn
                   </a>
-                </motion.div>
+                </div>
               </div>
-              <motion.div
+              <div
                 className="relative flex justify-center md:justify-end"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
               >
-                <div className="h-48 w-48 overflow-hidden rounded-3xl ring-2 ring-border md:h-56 md:w-56">
+                <div className="h-48 w-48 overflow-hidden rounded-window ring-2 ring-border md:h-56 md:w-56">
                   <img src={charlesPhoto} alt="Charles K. Chirongoma" className="h-full w-full object-cover" />
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -265,15 +246,15 @@ const CharlesPage = () => {
         <section className="relative bg-background px-6 pb-8">
           <div className="mx-auto max-w-5xl">
             <Reveal>
-              <div className="grid items-center gap-6 rounded-2xl border border-border bg-secondary/40 p-6 sm:grid-cols-[auto_1fr] md:p-7">
+              <div className="grid items-center gap-6 rounded-card border border-border bg-secondary p-6 sm:grid-cols-[auto_1fr] md:p-7">
                 <img
                   src="/static/images/charles-capetalk.jpg"
                   alt="Charles K. Chirongoma on CapeTalk for Nedbank Business Ignite"
-                  className="h-24 w-24 shrink-0 rounded-2xl object-cover ring-1 ring-border sm:h-28 sm:w-28"
+                  className="h-24 w-24 shrink-0 rounded-card object-cover ring-1 ring-border sm:h-28 sm:w-28"
                 />
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-teal-ink">Recognition</span>
-                  <p className="mt-2 font-heading text-lg font-bold text-foreground">
+                  <span className="text-xs font-semibold text-muted-foreground">Recognition</span>
+                  <p className="mt-2 font-heading text-lg font-semibold text-foreground">
                     2024 Nedbank Business Ignite finalist
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -288,15 +269,15 @@ const CharlesPage = () => {
         </section>
 
         {/* ── The Thesis ── */}
-        <section className="relative bg-foreground px-6 py-10 md:py-20">
+        <section className="relative bg-stone px-6 py-10 md:py-20">
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">The Thesis</span>
-              <h2 className="mt-5 text-background">
+              <span className="text-xs font-semibold text-muted-foreground">The Thesis</span>
+              <h2 className="mt-5 text-foreground">
                 Organizations don't have a software problem.{" "}
                 <span className="text-teal">They have an execution problem.</span>
               </h2>
-              <div className="mt-6 space-y-4 leading-relaxed text-background/70">
+              <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
                 <p>
                   Most organizations already know what they should do. The challenge is turning
                   decisions into consistent action. Knowledge sits inside individuals instead of
@@ -309,7 +290,7 @@ const CharlesPage = () => {
                   compound, decisions should be repeatable, and execution should improve as the
                   organization learns.
                 </p>
-                <p className="font-medium text-background">
+                <p className="font-medium text-foreground">
                   Artificial intelligence makes this possible, but only when it's built into the
                   operating model rather than layered on top of it.
                 </p>
@@ -323,7 +304,7 @@ const CharlesPage = () => {
           <SectionRule />
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Why I Care</span>
+              <span className="text-xs font-semibold text-muted-foreground">Why I Care</span>
               <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
                 <p>
                   I began my career in management consulting, working on industrial development,
@@ -346,11 +327,11 @@ const CharlesPage = () => {
         </section>
 
         {/* ── How I Think: Fractal Fit ── */}
-        <section className="relative bg-secondary/40 px-6 py-10 md:py-20">
+        <section className="relative bg-stone px-6 py-10 md:py-20">
           <SectionRule />
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground">
                 <Brain className="h-4 w-4" /> How I Think
               </span>
               <h2 className="mt-5 text-foreground">Fractal Fit.</h2>
@@ -383,16 +364,16 @@ const CharlesPage = () => {
           <div className="mx-auto max-w-5xl">
             <Reveal>
               <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">How I Build</span>
+                <span className="text-xs font-semibold text-muted-foreground">How I Build</span>
                 <h2 className="mt-5 text-foreground">Every engagement follows the same philosophy.</h2>
               </div>
             </Reveal>
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {HOW_I_BUILD.map((s, i) => (
                 <Reveal key={s.n} delay={i * 0.08}>
-                  <div className="h-full rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                    <span className="font-heading text-3xl font-extrabold text-teal">{s.n}</span>
-                    <h4 className="mt-4 font-heading text-lg font-bold text-foreground">{s.title}</h4>
+                  <div className="h-full rounded-card border border-border bg-card p-7 transition-all duration-300">
+                    <span className="font-heading text-3xl font-semibold text-teal">{s.n}</span>
+                    <h4 className="mt-4 font-heading text-lg font-semibold text-foreground">{s.title}</h4>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                   </div>
                 </Reveal>
@@ -402,41 +383,41 @@ const CharlesPage = () => {
         </section>
 
         {/* ── The Systems ── */}
-        <section className="relative bg-foreground px-6 py-10 md:py-20">
+        <section className="relative bg-stone px-6 py-10 md:py-20">
           <div className="mx-auto max-w-5xl">
             <Reveal>
               <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">The Systems</span>
-                <h2 className="mt-5 text-background">What I'm building.</h2>
+                <span className="text-xs font-semibold text-muted-foreground">The Systems</span>
+                <h2 className="mt-5 text-foreground">What I'm building.</h2>
               </div>
             </Reveal>
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {SYSTEMS.map((s, i) => {
                 const inner = (
-                  <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-background/10 bg-background/[0.04] transition-all duration-300 hover:-translate-y-1 hover:border-teal/30 hover:bg-background/[0.07]">
-                    <div className="aspect-[16/9] overflow-hidden border-b border-background/10 bg-[#0d1526]">
+                  <div className="group flex h-full flex-col overflow-hidden rounded-card border border-border bg-background/[0.04] transition-all duration-300 hover:border-border hover:bg-background/[0.07]">
+                    <div className="aspect-[16/9] overflow-hidden border-b border-border bg-secondary">
                       {s.image ? (
                         <img
                           src={s.image}
                           alt={s.name}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-500"
                         />
                       ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center">
-                          <s.icon className="h-6 w-6 text-teal/70" />
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-background/40">Coming soon</span>
+                          <s.icon className="h-6 w-6 text-teal" />
+                          <span className="text-xs font-semibold text-muted-foreground">Coming soon</span>
                         </div>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-7">
-                      <div className="mb-4 inline-flex w-fit rounded-xl bg-teal/10 p-3">
+                      <div className="mb-4 inline-flex w-fit rounded-card bg-secondary p-3">
                         <s.icon className="h-5 w-5 text-teal" />
                       </div>
-                      <h4 className="flex items-center gap-1.5 font-heading text-lg font-bold text-background">
+                      <h4 className="flex items-center gap-1.5 font-heading text-lg font-semibold text-foreground">
                         {s.name}
                         {s.href && <ArrowUpRight className="h-4 w-4 text-teal opacity-0 transition-opacity group-hover:opacity-100" />}
                       </h4>
-                      <p className="mt-3 flex-1 text-sm leading-relaxed text-background/60">{s.desc}</p>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                     </div>
                   </div>
                 );
@@ -460,7 +441,7 @@ const CharlesPage = () => {
           <div className="mx-auto max-w-5xl">
             <Reveal>
               <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Selected Work</span>
+                <span className="text-xs font-semibold text-muted-foreground">Selected Work</span>
                 <h2 className="mt-5 text-foreground">Theory only matters when it survives contact with reality.</h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">
                   How these ideas have been applied across public infrastructure, enterprise
@@ -471,14 +452,14 @@ const CharlesPage = () => {
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {SELECTED_WORK.map((w, i) => {
                 const inner = (
-                  <div className="group flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-teal/30 hover:shadow-md">
+                  <div className="group flex h-full flex-col rounded-card border border-border bg-card p-7 transition-all duration-300 hover:border-border">
                     <div className="mb-5 flex items-center gap-3">
-                      <div className="rounded-xl bg-teal/10 p-2.5"><w.icon className="h-4 w-4 text-teal" /></div>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">{w.tag}</span>
+                      <div className="rounded-card bg-secondary p-2.5"><w.icon className="h-4 w-4 text-teal" /></div>
+                      <span className="text-xs font-semibold text-muted-foreground">{w.tag}</span>
                     </div>
-                    <h4 className="font-heading text-lg font-bold text-foreground transition-colors group-hover:text-teal">{w.name}</h4>
+                    <h4 className="font-heading text-lg font-semibold text-foreground transition-colors group-hover:text-teal">{w.name}</h4>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{w.desc}</p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-teal opacity-0 transition-opacity group-hover:opacity-100">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal opacity-0 transition-opacity group-hover:opacity-100">
                       Read case study <ArrowRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -498,19 +479,19 @@ const CharlesPage = () => {
         </section>
 
         {/* ── Principles ── */}
-        <section className="relative bg-secondary/40 px-6 py-10 md:py-20">
+        <section className="relative bg-stone px-6 py-10 md:py-20">
           <SectionRule />
           <div className="mx-auto max-w-4xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Principles</span>
+              <span className="text-xs font-semibold text-muted-foreground">Principles</span>
             </Reveal>
             <div className="mt-8 space-y-5">
               {PRINCIPLES.map((p, i) => (
                 <Reveal key={p.title} delay={i * 0.06}>
-                  <div className="flex gap-5 rounded-2xl border border-border bg-card p-6">
-                    <span className="font-heading text-xl font-extrabold text-teal">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="flex gap-5 rounded-card border border-border bg-card p-6">
+                    <span className="font-heading text-xl font-semibold text-teal">{String(i + 1).padStart(2, "0")}</span>
                     <div>
-                      <h4 className="font-heading text-base font-bold text-foreground">{p.title}</h4>
+                      <h4 className="font-heading text-base font-semibold text-foreground">{p.title}</h4>
                       <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                     </div>
                   </div>
@@ -525,14 +506,14 @@ const CharlesPage = () => {
           <SectionRule />
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Writing</span>
+              <span className="text-xs font-semibold text-muted-foreground">Writing</span>
               <h2 className="mt-5 text-foreground">On organizational design, AI, and the future of execution.</h2>
             </Reveal>
-            <div className="mt-8 divide-y divide-border/70 border-y border-border/70">
+            <div className="mt-8 divide-y divide-border/70 border-y border-border">
               {WRITING.map((item, i) => (
                 <Reveal key={item.slug} delay={i * 0.04}>
                   <Link to={`/blog/${item.slug}`} className="group flex items-center justify-between gap-4 py-4">
-                    <span className="font-medium text-foreground transition-colors group-hover:text-teal-ink">{item.title}</span>
+                    <span className="font-medium text-foreground transition-colors group-hover:text-teal">{item.title}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-teal" />
                   </Link>
                 </Reveal>
@@ -542,11 +523,11 @@ const CharlesPage = () => {
         </section>
 
         {/* ── What I'm Building Toward ── */}
-        <section className="relative bg-foreground px-6 py-10 md:py-20">
+        <section className="relative bg-stone px-6 py-10 md:py-20">
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal">What I'm Building Toward</span>
-              <div className="mt-5 space-y-4 leading-relaxed text-background/70">
+              <span className="text-xs font-semibold text-muted-foreground">What I'm Building Toward</span>
+              <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
                 <p>
                   My work today is focused on helping organizations become more intelligent. But my
                   ambition is larger than building software.
@@ -558,7 +539,7 @@ const CharlesPage = () => {
                   knowledge, removing friction, and building systems that let organizations improve
                   continuously.
                 </p>
-                <p className="font-medium text-background">
+                <p className="font-medium text-foreground">
                   The software is one part of that vision. The organizations it enables are the real
                   product.
                 </p>
@@ -573,22 +554,22 @@ const CharlesPage = () => {
           <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-2">
             <Reveal>
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-ink">Contact</span>
+                <span className="text-xs font-semibold text-muted-foreground">Contact</span>
                 <h2 className="mt-5 text-foreground">Building something difficult?</h2>
                 <p className="mt-5 leading-relaxed text-muted-foreground">
-                  I work with a small number of organizations willing to rethink how they operate , 
+                  I work with a small number of organizations willing to rethink how they operate, 
                   not just adopt new technology. If you're dealing with complex workflows, large
                   volumes of structured information, or institutional knowledge that's difficult to
                   scale, I'd like to hear about it.
                 </p>
                 <div className="mt-8 space-y-3">
-                  <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-teal-ink">
-                    <span className="inline-flex rounded-lg border border-border p-2.5"><Mail className="h-4 w-4" /></span>
+                  <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-teal">
+                    <span className="inline-flex rounded-control border border-border p-2.5"><Mail className="h-4 w-4" /></span>
                     {EMAIL}
                   </a>
                   <br />
-                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-teal-ink">
-                    <span className="inline-flex rounded-lg border border-border p-2.5"><Linkedin className="h-4 w-4" /></span>
+                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-teal">
+                    <span className="inline-flex rounded-control border border-border p-2.5"><Linkedin className="h-4 w-4" /></span>
                     LinkedIn
                   </a>
                 </div>
@@ -596,7 +577,7 @@ const CharlesPage = () => {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="rounded-2xl border border-border bg-card p-7">
+              <div className="rounded-card border border-border bg-card p-7">
                 <p className="text-sm font-semibold text-foreground">Leave your details and I'll reach out.</p>
                 <div className="mt-5 space-y-4">
                   <Input
@@ -617,7 +598,7 @@ const CharlesPage = () => {
                     onChange={(e) => setContactForm((p) => ({ ...p, message: e.target.value }))}
                   />
                   <Button
-                    className="h-12 w-full rounded-full bg-teal font-semibold text-teal-foreground hover:bg-teal/90"
+                    className="w-full rounded-control"
                     onClick={handleContactSubmit}
                     disabled={submitting}
                   >

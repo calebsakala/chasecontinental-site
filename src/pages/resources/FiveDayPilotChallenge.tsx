@@ -6,7 +6,6 @@
 
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Loader2,
@@ -50,8 +49,9 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
-
+import PagePicture from "@/components/PagePicture";
 import heroImage from "@/assets/pilot-challenge-hero.jpg";
+
 
 const CHASE_AGENTS_URL = "https://chaseagents.com";
 
@@ -141,7 +141,6 @@ const guideSectionCards = [
     desc: "Identify repetitive, high-volume, rule-based tasks. Start with process mapping to find bottlenecks and manual errors. Examples: invoice processing, data entry, report generation.",
     stat: "Cut time spent on repetitive, high-volume work",
     icon: Target,
-    color: "hsl(190, 95%, 45%)",
   },
   {
     section: 2,
@@ -149,7 +148,6 @@ const guideSectionCards = [
     desc: "Document the current process step by step using flowcharts. Involve team members for accuracy to identify redundancies and inefficiencies.",
     stat: "Surface the hidden steps that break automation",
     icon: GitBranch,
-    color: "hsl(200, 100%, 50%)",
   },
   {
     section: 3,
@@ -157,7 +155,6 @@ const guideSectionCards = [
     desc: "Identify potential exceptions, unusual cases, errors, and define approval workflows. Design for flexibility to handle real-world variations.",
     stat: "Handle the edge cases before they cause failures",
     icon: CheckCircle2,
-    color: "hsl(160, 84%, 39%)",
   },
   {
     section: 4,
@@ -165,7 +162,6 @@ const guideSectionCards = [
     desc: "Set measurable KPIs using SMART goals. Examples: cycle time reduction, error rates, cost savings, productivity increase.",
     stat: "Set conservative, defensible success metrics",
     icon: BarChart3,
-    color: "hsl(45, 80%, 55%)",
   },
   {
     section: 5,
@@ -173,7 +169,6 @@ const guideSectionCards = [
     desc: "Develop a phased rollout: start small, gather feedback, and scale with explicit ownership, training, and change management.",
     stat: "Roll out in phases with clear ownership",
     icon: Rocket,
-    color: "hsl(270, 60%, 55%)",
   },
 ];
 
@@ -474,89 +469,59 @@ const FiveDayPilotChallenge = () => {
       <Header />
 
       {/* ════════ HERO ════════ */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={heroImage}
-            alt="Automation pilot guide preview"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[hsl(220,50%,8%)]/60 via-[hsl(220,50%,8%)]/40 to-background/95" />
-        </div>
+      <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
+        
 
-        <div className="absolute top-24 right-16 w-52 h-52 rounded-full bg-[hsl(190,95%,50%)]/10 blur-[70px] animate-pulse" />
-        <div
-          className="absolute bottom-32 left-12 w-40 h-40 rounded-full bg-[hsl(45,80%,55%)]/10 blur-[60px] animate-pulse"
-          style={{ animationDelay: "1.5s" }}
-        />
+        
+        
 
         <div className="relative z-10 mx-auto max-w-4xl text-center px-6 pt-24">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-block mb-6 rounded-full border border-[hsl(45,80%,55%)]/40 bg-[hsl(190,95%,30%)]/40 px-5 py-2 text-xs font-bold uppercase tracking-widest text-[hsl(45,80%,65%)]"
+          <span
+            className="inline-block mb-6 rounded-chip border border-border bg-secondary px-5 py-2 text-xs font-semibold text-muted-foreground"
           >
             Free 5-Part Guide
-          </motion.span>
+          </span>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading leading-tight mb-6 text-white"
+          <h1
+            className="text-4xl sm:text-5xl md:text-6xl font-semibold font-heading leading-tight mb-6 text-foreground"
           >
             Get your first automation pilot plan{" "}
-            <span className="bg-gradient-to-r from-[hsl(190,95%,55%)] to-[hsl(45,80%,55%)] bg-clip-text text-transparent">
+            <span className="text-teal">
               with one practical guide.
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8"
+          <p
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8"
           >
             Get the full 5-part guide immediately, work through each planning
             section at your own pace, and receive one follow-up email in 5 days.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+          <div
             className="flex flex-col items-center gap-3"
           >
             <Button
               size="lg"
               onClick={openSignup}
-              className="bg-gradient-to-r from-[hsl(190,95%,45%)] to-[hsl(160,84%,39%)] hover:from-[hsl(190,95%,35%)] hover:to-[hsl(160,84%,29%)] text-white font-bold px-10 py-6 text-lg rounded-xl shadow-lg shadow-[hsl(190,95%,45%)]/25 transition-all hover:scale-105"
+              className="font-semibold rounded-control"
             >
               Get the guide <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <span className="text-sm text-white/50">
+            <span className="text-sm text-muted-foreground">
               Instant download. One follow-up in 5 days.
             </span>
 
             <Button
               variant="outline"
               onClick={() => window.open(CHASE_AGENTS_URL, "_blank")}
-              className="border-white/40 bg-white/5 text-white hover:border-white/60 hover:bg-white/15"
+             
             >
               Explore Chase Agents
             </Button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            className="mt-16"
-          >
-            <ChevronDown className="mx-auto h-6 w-6 text-white/30 animate-bounce" />
-          </motion.div>
+          </div>
         </div>
+        <PagePicture src={heroImage} alt="" />
       </section>
 
       {/* ════════ HOW IT WORKS STRIP ════════ */}
@@ -569,17 +534,13 @@ const FiveDayPilotChallenge = () => {
               { icon: Users, label: "No coding" },
               { icon: CheckCircle2, label: "1 follow-up after 5 days" },
             ].map((item, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className="flex items-center gap-2 text-muted-foreground"
               >
-                <item.icon className="h-5 w-5 text-[hsl(190,95%,45%)]" />
+                <item.icon className="h-5 w-5 text-teal" />
                 <span className="text-sm font-medium">{item.label}</span>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -588,48 +549,36 @@ const FiveDayPilotChallenge = () => {
       {/* ════════ GUIDE SECTIONS ════════ */}
       <section className="py-14 md:py-24 px-6">
         <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-16"
           >
-            <span className="inline-block mb-4 rounded-full border border-[hsl(190,95%,50%)]/20 bg-[hsl(190,95%,50%)]/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[hsl(190,95%,50%)]">
+            <span className="inline-block mb-4 rounded-chip border border-border bg-secondary px-4 py-1.5 text-xs font-semibold text-muted-foreground">
               Inside the Guide
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-heading">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading">
               The 5 guide sections you will work through
             </h2>
-          </motion.div>
+          </div>
 
           <div className="space-y-6">
             {guideSectionCards.map((card, i) => (
-              <motion.div
+              <div
                 key={card.section}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
               >
-                <Card className="overflow-hidden border-border/50 bg-card/80 backdrop-blur-sm hover:shadow-lg transition-all">
+                <Card className="overflow-hidden border-border bg-card transition-all">
                   <CardContent className="p-0">
                     <div className="flex flex-col md:flex-row">
                       <div
-                        className="flex items-center justify-center p-6 md:p-8 md:w-32 shrink-0"
-                        style={{
-                          background: `linear-gradient(135deg, ${card.color}20, ${card.color}08)`,
-                        }}
+                        className="flex items-center justify-center bg-secondary p-6 md:p-8 md:w-32 shrink-0"
                       >
                         <div className="text-center">
                           <span
-                            className="text-xs font-bold uppercase tracking-widest"
-                            style={{ color: card.color }}
+                            className="text-xs font-semibold"
                           >
                             Part
                           </span>
                           <div
-                            className="text-4xl font-extrabold font-heading"
-                            style={{ color: card.color }}
+                            className="text-4xl font-semibold font-heading text-teal"
                           >
                             {card.section}
                           </div>
@@ -638,10 +587,9 @@ const FiveDayPilotChallenge = () => {
                       <div className="p-6 md:p-8 flex-1">
                         <div className="flex items-start gap-3 mb-2">
                           <card.icon
-                            className="h-5 w-5 mt-0.5 shrink-0"
-                            style={{ color: card.color }}
+                            className="h-5 w-5 mt-0.5 shrink-0 text-teal"
                           />
-                          <h3 className="text-lg font-bold font-heading">
+                          <h3 className="text-lg font-semibold font-heading">
                             {card.title}
                           </h3>
                         </div>
@@ -650,11 +598,7 @@ const FiveDayPilotChallenge = () => {
                         </p>
                         <div className="ml-8">
                           <span
-                            className="inline-block rounded-full px-3 py-1 text-xs font-semibold"
-                            style={{
-                              backgroundColor: `${card.color}15`,
-                              color: card.color,
-                            }}
+                            className="inline-block rounded-chip bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground"
                           >
                             {card.stat}
                           </span>
@@ -663,22 +607,19 @@ const FiveDayPilotChallenge = () => {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ════════ CTA BAND ════════ */}
-      <section className="py-14 md:py-24 px-6 bg-gradient-to-b from-background via-[hsl(190,20%,96%)] to-background">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="mx-auto max-w-3xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
           >
-            <Calendar className="mx-auto h-12 w-12 text-[hsl(45,80%,55%)] mb-6" />
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+            <Calendar className="mx-auto h-12 w-12 text-teal mb-6" />
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
               Ready to get the pilot guide?
             </h2>
             <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
@@ -688,31 +629,28 @@ const FiveDayPilotChallenge = () => {
             <Button
               size="lg"
               onClick={openSignup}
-              className="bg-gradient-to-r from-[hsl(190,95%,45%)] to-[hsl(160,84%,39%)] hover:from-[hsl(190,95%,35%)] hover:to-[hsl(160,84%,29%)] text-white font-bold px-10 py-6 text-lg rounded-xl shadow-lg shadow-[hsl(190,95%,45%)]/25 transition-all hover:scale-105"
+              className="font-semibold rounded-control"
             >
               Get the guide <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ════════ FAQ ════════ */}
-      <section className="py-14 md:py-24 px-6 bg-card/50">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="mx-auto max-w-3xl">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl font-bold font-heading text-center mb-12"
+          <h2
+            className="text-3xl font-semibold font-heading text-center mb-12"
           >
             Frequently Asked Questions
-          </motion.h2>
+          </h2>
           <Accordion type="single" collapsible className="space-y-3">
             {faqItems.map((item, i) => (
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="border border-border/50 rounded-xl px-6 bg-card shadow-sm"
+                className="border border-border rounded-card px-6 bg-card"
               >
                 <AccordionTrigger className="text-left font-semibold hover:no-underline text-foreground">
                   {item.q}
@@ -729,13 +667,13 @@ const FiveDayPilotChallenge = () => {
       <Footer />
 
       {/* ════════ SIGNUP MODAL ════════ */}
-      <AnimatePresence>
+      <>
         {showModal && (
           <Dialog open={showModal} onOpenChange={setShowModal}>
-            <DialogContent className="sm:max-w-lg border-border/50 bg-card max-h-[90vh] overflow-y-auto">
+            <DialogContent className="sm:max-w-lg border-border bg-card max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="text-xl font-heading flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-[hsl(190,95%,45%)]" />
+                  <Calendar className="h-5 w-5 text-teal" />
                   Get the 5-Day Pilot Guide
                 </DialogTitle>
                 <DialogDescription className="text-muted-foreground">
@@ -873,7 +811,7 @@ const FiveDayPilotChallenge = () => {
                 <Button
                   onClick={handleSignup}
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[hsl(190,95%,45%)] to-[hsl(160,84%,39%)] hover:from-[hsl(190,95%,35%)] hover:to-[hsl(160,84%,29%)] text-white font-bold py-5 rounded-xl"
+                  className="w-full font-semibold rounded-control"
                 >
                   {loading ? (
                     <>
@@ -893,7 +831,7 @@ const FiveDayPilotChallenge = () => {
             </DialogContent>
           </Dialog>
         )}
-      </AnimatePresence>
+      </>
     </div>
   );
 };

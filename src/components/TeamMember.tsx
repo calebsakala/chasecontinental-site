@@ -11,20 +11,20 @@ interface TeamMemberProps {
 
 const TeamMember = ({ name, role, bio, image, linkedin, twitter }: TeamMemberProps) => {
   return (
-    <div className="group relative rounded-2xl border bg-card p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.01]">
+    <div className="group relative rounded-card border bg-card p-6 transition-all duration-300">
       {/* Glow behind */}
-      <div className="absolute -inset-2 rounded-3xl bg-gradient-to-b from-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity blur-xl -z-10" />
+      
 
       <div className="flex flex-col items-center text-center">
-        <div className="mb-4 h-28 w-28 overflow-hidden rounded-full border-2 border-gold/30">
+        <div className="mb-4 h-28 w-28 overflow-hidden rounded-control border-2 border-border">
           <img
             src={image}
             alt={name}
             className="h-full w-full object-cover"
           />
         </div>
-        <h3 className="text-xl font-bold font-heading text-foreground">{name}</h3>
-        <p className="text-sm text-gold font-medium mt-1">{role}</p>
+        <h3 className="text-xl font-semibold font-heading text-foreground">{name}</h3>
+        <p className="text-sm text-teal font-medium mt-1">{role}</p>
         <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-sm">
           {bio}
         </p>
@@ -34,7 +34,7 @@ const TeamMember = ({ name, role, bio, image, linkedin, twitter }: TeamMemberPro
               href={linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border p-2 text-muted-foreground hover:text-gold hover:border-gold transition-colors"
+              className="inline-flex items-center justify-center rounded-control border p-2 text-muted-foreground hover:text-teal hover:border-border transition-colors"
               aria-label={`${name}'s LinkedIn`}
             >
               <Linkedin className="h-4 w-4" />
@@ -45,7 +45,7 @@ const TeamMember = ({ name, role, bio, image, linkedin, twitter }: TeamMemberPro
               href={twitter}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border p-2 text-muted-foreground hover:text-gold hover:border-gold transition-colors"
+              className="inline-flex items-center justify-center rounded-control border p-2 text-muted-foreground hover:text-teal hover:border-border transition-colors"
               aria-label={`${name}'s Twitter`}
             >
               <Twitter className="h-4 w-4" />

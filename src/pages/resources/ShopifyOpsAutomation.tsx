@@ -1,36 +1,11 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  ShoppingCart,
-  Package,
-  Truck,
-  RotateCcw,
-  Headphones,
-  DollarSign,
-  ShieldCheck,
-  AlertTriangle,
-  CheckCircle2,
-  BarChart3,
-  Clock,
-  Zap,
-  Bot,
-  ChevronDown,
-  ChevronUp,
-  Eye,
-  Users,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-} from "lucide-react";
+import { ShoppingCart, Package, Truck, RotateCcw, Headphones, DollarSign, ShieldCheck, CheckCircle2, BarChart3, Clock, Zap, Bot, ChevronDown, ChevronUp, Eye, Users, X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import ShopifyControlTower from "@/components/products/ShopifyControlTower";
 
-import shopifyHero from "@/assets/shopify/shopify-hero.jpg";
 import orderFulfillment from "@/assets/shopify/order-fulfillment.jpg";
 import inventoryManagement from "@/assets/shopify/inventory-management.jpg";
 import supportAutomation from "@/assets/shopify/support-automation.jpg";
@@ -38,6 +13,8 @@ import financeReconciliation from "@/assets/shopify/finance-reconciliation.jpg";
 import shippingLogistics from "@/assets/shopify/shipping-logistics.jpg";
 import returnsProcessing from "@/assets/shopify/returns-processing.jpg";
 import { BOOK_PATH } from "@/lib/bookings";
+import PagePicture from "@/components/PagePicture";
+import shopifyHero from "@/assets/shopify/shopify-hero.jpg";
 
 const CHASE_AGENTS_URL = "https://chaseagents.com";
 
@@ -193,7 +170,6 @@ const ShopifyOpsAutomation = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [isAutoRotating, setIsAutoRotating] = useState(true);
 
   useEffect(() => {
     document.title =
@@ -206,91 +182,43 @@ const ShopifyOpsAutomation = () => {
       );
   }, []);
 
-  // Auto-rotate use cases every 5 seconds
-  useEffect(() => {
-    if (!isAutoRotating) return;
-    const interval = setInterval(() => {
-      setActiveUseCase((prev) => (prev + 1) % USE_CASES.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [isAutoRotating]);
 
   const currentUseCase = USE_CASES[activeUseCase];
 
   return (
     <div className="min-h-screen bg-background">
-      <Header variant="transparent" />
+      <Header />
 
       {/* ─── HERO ─── */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={shopifyHero}
-            alt="Shopify operations dashboard"
-            className="w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to right, rgba(7,12,25,0.95) 0%, rgba(7,12,25,0.8) 50%, rgba(7,12,25,0.5) 100%)",
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(7,12,25,0.95) 0%, transparent 50%)",
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
+        
 
-        <motion.div
-          className="absolute top-1/4 right-[10%] w-96 h-96 rounded-full opacity-10"
-          style={{
-            background:
-              "radial-gradient(circle, hsl(142 71% 45% / 0.6), transparent)",
-          }}
-          animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.1, 1] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
+        
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-32 w-full">
           <div className="max-w-3xl">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 mb-6 rounded-full border border-emerald-400/30 bg-emerald-400/10 backdrop-blur-sm px-4 py-2 text-xs font-semibold uppercase tracking-wider text-emerald-400"
+            <span
+              className="inline-flex items-center gap-2 mb-6 rounded-chip border border-border bg-secondary px-4 py-2 text-xs font-semibold text-muted-foreground"
             >
               <ShoppingCart className="h-3.5 w-3.5" />
               Shopify + Chase Agents
-            </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-heading text-white mb-6"
-              style={{ lineHeight: 1.08 }}
+            </span>
+            <h1
+              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold font-heading text-foreground mb-6"
             >
               Automate every layer of{" "}
-              <span className="bg-gradient-to-r from-emerald-400 to-[hsl(var(--teal))] bg-clip-text text-transparent">
+              <span className="text-teal">
                 Shopify operations
               </span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed"
+            </h1>
+            <p
+              className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed"
             >
-              Orders, inventory, fulfillment, returns, support, and finance , 
+              Orders, inventory, fulfillment, returns, support, and finance, 
               connected end-to-end with deterministic AI automation that doesn't
               break in production.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+            </p>
+            <div
               className="flex flex-col sm:flex-row gap-4"
             >
               <a
@@ -300,24 +228,25 @@ const ShopifyOpsAutomation = () => {
               >
                 <Button
                   size="lg"
-                  className="group text-base font-semibold px-8 py-6 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 transition-all duration-300 shadow-[0_0_30px_rgba(16,185,129,0.3)]"
+                  className="rounded-control"
                 >
                   Explore Chase Agents
-                  <ExternalLink className="ml-2 h-5 w-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ExternalLink className="ml-2 h-5 w-5 transition-transform" />
                 </Button>
               </a>
               <a href={BOOK_PATH} target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
                   variant="outline"
-                  className="text-base font-semibold px-8 py-6 rounded-xl border-white/30 bg-white/10 text-white hover:bg-white/20 hover:border-white/40"
+                  className="rounded-control"
                 >
                   Book a scoping call
                 </Button>
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
+        <PagePicture src={shopifyHero} alt="" />
       </section>
 
       {/* ─── WHAT WE AUTOMATE ─── */}
@@ -325,15 +254,14 @@ const ShopifyOpsAutomation = () => {
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <div className="text-center mb-16">
-              <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+              <span className="inline-block mb-3 text-xs font-semibold text-muted-foreground">
                 Use cases
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">
+              <h2 className="text-3xl md:text-5xl font-semibold font-heading mb-4">
                 Everything you can automate on Shopify
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Six automation pillars. Each one connects to your existing tools
-               , no rip-and-replace.
+                Six automation pillars. Each one connects to your existing tools, no rip-and-replace.
               </p>
             </div>
           </Reveal>
@@ -347,73 +275,51 @@ const ShopifyOpsAutomation = () => {
                   key={uc.id}
                   onClick={() => {
                     setActiveUseCase(i);
-                    setIsAutoRotating(false);
                   }}
-                  className={`relative flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 overflow-hidden ${
+                  className={`relative flex items-center gap-2 px-5 py-2.5 rounded-control text-sm font-semibold transition-all duration-300 overflow-hidden ${
                     i === activeUseCase
-                      ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/20"
-                      : "bg-muted text-muted-foreground hover:bg-muted/80"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground hover:bg-secondary"
                   }`}
                 >
                   <Icon className="h-4 w-4 relative z-10" />
-                  <span className="hidden sm:inline relative z-10">
+                  <span className="relative z-10">
                     {uc.title}
                   </span>
-                  {i === activeUseCase && isAutoRotating && (
-                    <motion.div
-                      className="absolute bottom-0 left-0 h-[3px] bg-white/40"
-                      initial={{ width: "0%" }}
-                      animate={{ width: "100%" }}
-                      transition={{ duration: 5, ease: "linear" }}
-                      key={`progress-${activeUseCase}`}
-                    />
-                  )}
                 </button>
               );
             })}
           </div>
 
           {/* Active use case detail */}
-          <AnimatePresence mode="wait">
-            <motion.div
+          <>
+            <div
               key={activeUseCase}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
               className="grid lg:grid-cols-2 gap-10 items-start"
             >
               {/* Left: Image + stats */}
               <div className="space-y-6">
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/3] border border-border/60">
+                <div className="relative rounded-card overflow-hidden aspect-[4/3] border border-border">
                   <img
                     src={currentUseCase.image}
                     alt={currentUseCase.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <div className="inline-flex flex-col rounded-xl backdrop-blur-xl bg-white/10 border border-white/20 px-5 py-3">
-                      <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60">
-                        What it tracks
-                      </span>
-                      <span className="text-sm font-semibold text-white">
-                        {currentUseCase.stats.label}
-                      </span>
-                    </div>
-                  </div>
                 </div>
+                <p className="text-sm text-muted-foreground">
+                  What it tracks: <span className="font-medium text-foreground">{currentUseCase.stats.label}</span>
+                </p>
               </div>
 
               {/* Right: Details */}
               <div className="space-y-6">
                 <div>
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="h-12 w-12 rounded-xl bg-emerald-500/10 flex items-center justify-center">
-                      <currentUseCase.icon className="h-6 w-6 text-emerald-500" />
+                    <div className="h-12 w-12 rounded-card bg-secondary flex items-center justify-center">
+                      <currentUseCase.icon className="h-6 w-6 text-teal" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold font-heading">
+                      <h3 className="text-2xl font-semibold font-heading">
                         {currentUseCase.title}
                       </h3>
                       <p className="text-sm text-muted-foreground">
@@ -427,21 +333,18 @@ const ShopifyOpsAutomation = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-muted-foreground/60 mb-4">
+                  <h4 className="text-sm font-semibold text-muted-foreground mb-4">
                     What Chase Agents automates
                   </h4>
                   <ul className="space-y-3">
                     {currentUseCase.automations.map((item, j) => (
-                      <motion.li
+                      <li
                         key={j}
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: j * 0.08 }}
                         className="flex gap-3 text-sm"
                       >
-                        <CheckCircle2 className="h-5 w-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-5 w-5 text-teal flex-shrink-0 mt-0.5" />
                         <span>{item}</span>
-                      </motion.li>
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -451,26 +354,26 @@ const ShopifyOpsAutomation = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button className="mt-4 bg-emerald-500 text-white hover:bg-emerald-600 rounded-xl px-6 py-5 text-sm font-semibold">
+                  <Button className="mt-4 rounded-control">
                     See this in Chase Agents{" "}
                     <ExternalLink className="ml-2 h-4 w-4" />
                   </Button>
                 </a>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </>
         </div>
       </section>
 
       {/* ─── HOW IT WORKS (Reliability) ─── */}
-      <section className="py-14 md:py-24 px-6 bg-card/50">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="mx-auto max-w-5xl">
           <Reveal>
             <div className="text-center mb-14">
-              <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+              <span className="inline-block mb-3 text-xs font-semibold text-muted-foreground">
                 How it works
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
                 AI that doesn't break in production
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -505,11 +408,11 @@ const ShopifyOpsAutomation = () => {
               const Icon = item.icon;
               return (
                 <Reveal key={i}>
-                  <div className="text-center p-6 rounded-xl border border-border/60 bg-card h-full">
-                    <div className="h-12 w-12 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-4">
-                      <Icon className="h-6 w-6 text-emerald-500" />
+                  <div className="text-center p-6 rounded-card border border-border bg-card h-full">
+                    <div className="h-12 w-12 rounded-control bg-secondary flex items-center justify-center mx-auto mb-4">
+                      <Icon className="h-6 w-6 text-teal" />
                     </div>
-                    <h3 className="font-bold font-heading mb-2">
+                    <h3 className="font-semibold font-heading mb-2">
                       {item.title}
                     </h3>
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
@@ -526,10 +429,10 @@ const ShopifyOpsAutomation = () => {
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <div className="text-center mb-14">
-              <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+              <span className="inline-block mb-3 text-xs font-semibold text-muted-foreground">
                 Operating layer preview
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
                 The Shopify Ops Control Tower
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -543,54 +446,44 @@ const ShopifyOpsAutomation = () => {
           </Reveal>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {GALLERY_FRAMES.map((frame, i) => (
-              <motion.button
+              <button
                 key={frame.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
                 onClick={() => {
                   setLightboxIndex(i);
                   setLightboxOpen(true);
                 }}
-                className="group relative rounded-xl border border-border/60 bg-card overflow-hidden aspect-[4/3] hover:border-emerald-500/40 transition-all hover:shadow-lg hover:shadow-emerald-500/5"
+                className="group relative rounded-control border border-border bg-card overflow-hidden aspect-[4/3] hover:border-border transition-all"
               >
                 <div className="absolute inset-0 p-2 overflow-hidden">
                   <div
-                    className="w-full h-full rounded-lg overflow-hidden transform scale-[0.5] origin-top-left"
+                    className="w-full h-full rounded-control overflow-hidden transform scale-[0.5] origin-top-left"
                     style={{ width: "200%", height: "200%" }}
                   >
                     <ShopifyControlTower view={frame.view} />
                   </div>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-card via-card/80 to-transparent p-3 pt-8">
+                <div className="absolute bottom-0 left-0 right-0 bg-secondary p-3 pt-8">
                   <p className="text-xs font-semibold">{frame.label}</p>
                 </div>
-              </motion.button>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
       {/* Lightbox */}
-      <AnimatePresence>
+      <>
         {lightboxOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 md:p-8"
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/50 p-4 md:p-8"
             onClick={() => setLightboxOpen(false)}
           >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="relative w-full max-w-5xl bg-card rounded-2xl border border-border overflow-hidden"
+            <div
+              className="relative w-full max-w-5xl bg-card rounded-card border border-border overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between p-4 border-b border-border">
-                <h3 className="font-bold font-heading">
+                <h3 className="font-semibold font-heading">
                   {GALLERY_FRAMES[lightboxIndex].label}
                 </h3>
                 <div className="flex items-center gap-2">
@@ -633,21 +526,21 @@ const ShopifyOpsAutomation = () => {
                   view={GALLERY_FRAMES[lightboxIndex].view}
                 />
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
+      </>
 
       {/* ─── WHY CHASE AGENTS ─── */}
       <section className="py-14 md:py-24 px-6">
         <div className="mx-auto max-w-5xl">
-          <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-card to-emerald-500/5 p-8 md:p-12">
+          <div className="rounded-card border border-border bg-secondary p-8 md:p-12">
             <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
-                <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-emerald-500">
+                <span className="inline-block mb-3 text-xs font-semibold text-muted-foreground">
                   Why Chase Agents
                 </span>
-                <h2 className="text-3xl font-bold font-heading mb-4">
+                <h2 className="text-3xl font-semibold font-heading mb-4">
                   Production-grade automation for ops-led brands
                 </h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
@@ -665,7 +558,7 @@ const ShopifyOpsAutomation = () => {
                     "Live in 2–4 weeks with measurable KPIs",
                   ].map((item, i) => (
                     <li key={i} className="flex gap-2 text-sm">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-teal flex-shrink-0 mt-0.5" />
                       {item}
                     </li>
                   ))}
@@ -677,7 +570,7 @@ const ShopifyOpsAutomation = () => {
                 >
                   <Button
                     size="lg"
-                    className="bg-emerald-500 text-white hover:bg-emerald-600 text-base font-semibold px-8 py-6 rounded-xl"
+                    className="rounded-control"
                   >
                     Explore Chase Agents{" "}
                     <ExternalLink className="ml-2 h-5 w-5" />
@@ -707,11 +600,11 @@ const ShopifyOpsAutomation = () => {
                   return (
                     <div
                       key={i}
-                      className="rounded-xl border border-emerald-500/20 bg-card p-5 text-center"
+                      className="rounded-card border border-border bg-card p-5 text-center"
                     >
-                      <Icon className="h-6 w-6 text-emerald-500 mx-auto mb-2" />
-                      <p className="font-bold text-sm">{item.title}</p>
-                      <p className="text-[11px] text-muted-foreground mt-1">
+                      <Icon className="h-6 w-6 text-teal mx-auto mb-2" />
+                      <p className="font-semibold text-sm">{item.title}</p>
+                      <p className="text-xs text-muted-foreground mt-1">
                         {item.desc}
                       </p>
                     </div>
@@ -724,16 +617,16 @@ const ShopifyOpsAutomation = () => {
       </section>
 
       {/* ─── FAQ ─── */}
-      <section className="py-14 md:py-24 px-6 bg-card/50">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-bold font-heading text-center mb-10">
+          <h2 className="text-3xl font-semibold font-heading text-center mb-10">
             Frequently asked questions
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((faq, i) => (
               <div
                 key={i}
-                className="rounded-xl border border-border/60 bg-card overflow-hidden"
+                className="rounded-card border border-border bg-card overflow-hidden"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -746,21 +639,17 @@ const ShopifyOpsAutomation = () => {
                     <ChevronDown className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                   )}
                 </button>
-                <AnimatePresence>
+                <>
                   {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
+                    <div
                       className="overflow-hidden"
                     >
                       <p className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
                         {faq.a}
                       </p>
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
+                </>
               </div>
             ))}
           </div>
@@ -770,9 +659,9 @@ const ShopifyOpsAutomation = () => {
       {/* ─── FINAL CTA ─── */}
       <section className="py-14 md:py-24 px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+          <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
             Ready to automate{" "}
-            <span className="bg-gradient-to-r from-emerald-400 to-[hsl(var(--teal))] bg-clip-text text-transparent">
+            <span className="text-teal">
               Shopify ops?
             </span>
           </h2>
@@ -787,7 +676,7 @@ const ShopifyOpsAutomation = () => {
             >
               <Button
                 size="lg"
-                className="text-base font-semibold px-8 py-6 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600"
+                className="rounded-control"
               >
                 Explore Chase Agents <ExternalLink className="ml-2 h-5 w-5" />
               </Button>
@@ -796,7 +685,7 @@ const ShopifyOpsAutomation = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="text-base font-semibold px-8 py-6 rounded-xl border-foreground/30 text-foreground hover:bg-foreground/10"
+                className="rounded-control"
               >
                 Book a scoping call
               </Button>

@@ -1,12 +1,10 @@
 /*
   LM10, Neutral vs Proprietary Scorecard
   Slug: /resources/neutral-vs-proprietary-scorecard
-  Palette: Slate #2F4F4F + Aqua #00FFFF + Gold #FFD700
 */
 
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Download,
@@ -54,8 +52,9 @@ import type { Database, Json } from "@/integrations/supabase/types";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
 
-import heroImage from "@/assets/scorecard-hero.jpg";
 import { BOOK_PATH } from "@/lib/bookings";
+import PagePicture from "@/components/PagePicture";
+import heroImage from "@/assets/scorecard-hero.jpg";
 
 const CHASE_AGENTS_URL = "https://chaseagents.com";
 const ASSET_KEY = "neutral-vs-proprietary-scorecard";
@@ -209,8 +208,8 @@ const bandConfig = {
     range: "10–15",
     headline: "Minimal Lock-in Risk",
     subtitle: "Your stack is flexible and future-proof.",
-    color: "hsl(142,70%,45%)",
-    bgColor: "hsl(142,70%,45%)",
+    color: "#0A7F59",
+    bgColor: "#0A7F59",
     icon: ShieldCheck,
     analysis: [
       "Your choices favour neutral tools, which keeps switching costs low and your options open.",
@@ -241,8 +240,8 @@ const bandConfig = {
     range: "16–22",
     headline: "Moderate Lock-in Risk",
     subtitle: "Balance needed to avoid escalation.",
-    color: "hsl(45,90%,50%)",
-    bgColor: "hsl(45,90%,50%)",
+    color: "#8A5A00",
+    bgColor: "#8A5A00",
     icon: ShieldAlert,
     analysis: [
       "A mixed stack exposes you to partial lock-in, which can make a future migration slower and more expensive.",
@@ -273,8 +272,8 @@ const bandConfig = {
     range: "23–30",
     headline: "Severe Lock-in Risk",
     subtitle: "Urgent action required.",
-    color: "hsl(0,75%,55%)",
-    bgColor: "hsl(0,75%,55%)",
+    color: "#B42318",
+    bgColor: "#B42318",
     icon: Shield,
     analysis: [
       "Heavy proprietary reliance raises exit barriers, so a future migration can cost far more than the original build.",
@@ -589,78 +588,49 @@ const NeutralVsProprietaryScorecard = () => {
 
       {/* ════════ HERO ════════ */}
       {phase === "hero" && (
-        <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0">
-            <img
-              src={heroImage}
-              alt="Technology assessment dashboard"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[hsl(180,25%,15%)]/80 via-[hsl(180,25%,15%)]/60 to-background/95" />
-          </div>
+        <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
+          
 
-          <div className="absolute top-20 right-20 w-72 h-72 rounded-full bg-[hsl(180,100%,50%)]/8 blur-[100px] animate-pulse" />
-          <div
-            className="absolute bottom-20 left-20 w-56 h-56 rounded-full bg-[hsl(45,100%,50%)]/8 blur-[80px] animate-pulse"
-            style={{ animationDelay: "1.5s" }}
-          />
+          
+          
 
           <div className="relative z-10 mx-auto max-w-4xl text-center px-6 pt-24">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-block mb-6 rounded-full border border-[hsl(45,100%,50%)]/40 bg-[hsl(180,25%,20%)]/60 px-5 py-2 text-xs font-bold uppercase tracking-widest text-[hsl(45,100%,60%)]"
+            <span
+              className="inline-block mb-6 rounded-chip border border-border bg-secondary px-5 py-2 text-xs font-semibold text-muted-foreground"
             >
               Free Scorecard
-            </motion.span>
+            </span>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading leading-tight mb-6 text-white"
+            <h1
+              className="text-4xl sm:text-5xl md:text-6xl font-semibold font-heading leading-tight mb-6 text-foreground"
             >
               Is your stack{" "}
-              <span className="bg-gradient-to-r from-[hsl(180,100%,50%)] to-[hsl(45,100%,50%)] bg-clip-text text-transparent">
+              <span className="text-teal">
                 locking you in?
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8"
+            <p
+              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8"
             >
               Score your tools in 5 minutes. Get a clear recommendation.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+            <div
             >
               <Button
                 size="lg"
                 onClick={startScorecard}
-                className="bg-[hsl(180,100%,40%)] hover:bg-[hsl(45,100%,50%)] hover:text-[hsl(180,25%,15%)] text-white font-bold px-10 py-6 text-lg rounded-xl shadow-lg transition-all hover:scale-105"
+                className="font-semibold rounded-control"
               >
                 Start scorecard <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <p className="text-sm text-white/50 mt-4">
+              <p className="text-sm text-muted-foreground mt-4">
                 Takes about 5 minutes. No signup required to start.
               </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-              className="mt-16"
-            >
-              <ChevronDown className="mx-auto h-6 w-6 text-white/30 animate-bounce" />
-            </motion.div>
+            </div>
           </div>
+          <PagePicture src={heroImage} alt="" />
         </section>
       )}
 
@@ -685,11 +655,11 @@ const NeutralVsProprietaryScorecard = () => {
                 <button
                   key={q.id}
                   onClick={() => setCurrentQ(i)}
-                  className={`w-8 h-8 rounded-full text-xs font-bold transition-all ${
+                  className={`w-8 h-8 rounded-control text-xs font-semibold transition-all ${
                     i === currentQ
-                      ? "bg-[hsl(180,100%,40%)] text-white scale-110"
+                      ? "bg-primary text-primary-foreground scale-110"
                       : answers[q.id]
-                        ? "bg-[hsl(180,100%,40%)]/20 text-[hsl(180,100%,40%)]"
+                        ? "bg-secondary text-teal"
                         : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -699,22 +669,18 @@ const NeutralVsProprietaryScorecard = () => {
             </div>
 
             {/* Current Question */}
-            <AnimatePresence mode="wait">
-              <motion.div
+            <>
+              <div
                 key={currentQ}
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -30 }}
-                transition={{ duration: 0.3 }}
               >
-                <Card className="border-border/50 bg-card shadow-xl">
+                <Card className="border-border bg-card">
                   <CardContent className="p-8 md:p-10">
                     <div className="mb-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[hsl(180,100%,40%)]">
+                      <span className="text-xs font-semibold text-muted-foreground">
                         {questions[currentQ].category}
                       </span>
                     </div>
-                    <h3 className="text-xl md:text-2xl font-bold font-heading mb-6">
+                    <h3 className="text-xl md:text-2xl font-semibold font-heading mb-6">
                       {questions[currentQ].question}
                     </h3>
 
@@ -728,14 +694,14 @@ const NeutralVsProprietaryScorecard = () => {
                             onClick={() =>
                               selectAnswer(questions[currentQ].id, opt.value)
                             }
-                            className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
+                            className={`w-full text-left p-4 rounded-control border-2 transition-all ${
                               selected
                                 ? opt.value === 1
-                                  ? "border-green-500 bg-green-500/10"
+                                  ? "border-border bg-secondary"
                                   : opt.value === 2
-                                    ? "border-yellow-500 bg-yellow-500/10"
-                                    : "border-red-500 bg-red-500/10"
-                                : "border-border hover:border-[hsl(180,100%,40%)]/50 hover:bg-muted/50"
+                                    ? "border-border bg-secondary"
+                                    : "border-destructive/40 bg-destructive/10"
+                                : "border-border hover:border-border hover:bg-secondary"
                             }`}
                           >
                             <div className="flex items-center justify-between">
@@ -754,7 +720,7 @@ const NeutralVsProprietaryScorecard = () => {
                                       : "Mix of both"}
                                 </span>
                                 {selected && (
-                                  <CheckCircle2 className="h-5 w-5 text-[hsl(180,100%,40%)]" />
+                                  <CheckCircle2 className="h-5 w-5 text-teal" />
                                 )}
                               </div>
                             </div>
@@ -777,7 +743,7 @@ const NeutralVsProprietaryScorecard = () => {
                         <Button
                           onClick={() => setCurrentQ(currentQ + 1)}
                           disabled={!answers[questions[currentQ].id]}
-                          className="bg-[hsl(180,100%,40%)] hover:bg-[hsl(180,100%,35%)] text-white"
+                         
                         >
                           Next <ChevronRight className="ml-1 h-4 w-4" />
                         </Button>
@@ -785,7 +751,7 @@ const NeutralVsProprietaryScorecard = () => {
                         <Button
                           onClick={handleComplete}
                           disabled={!allAnswered}
-                          className="bg-gradient-to-r from-[hsl(180,100%,40%)] to-[hsl(45,100%,45%)] text-white font-bold px-8"
+                          className="font-semibold"
                         >
                           See my results <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
@@ -793,18 +759,16 @@ const NeutralVsProprietaryScorecard = () => {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            </>
 
             {/* Running score */}
             {Object.keys(answers).length > 0 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+              <div
                 className="mt-6 text-center text-sm text-muted-foreground"
               >
-                Running score: <span className="font-bold">{score}</span>/30
-              </motion.div>
+                Running score: <span className="font-semibold">{score}</span>/30
+              </div>
             )}
           </div>
         </section>
@@ -815,13 +779,11 @@ const NeutralVsProprietaryScorecard = () => {
         <section className="pt-28 pb-24 px-6">
           <div className="mx-auto max-w-4xl">
             {/* Score Hero */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
+            <div
               className="text-center mb-16"
             >
               <div
-                className="inline-flex items-center justify-center w-24 h-24 rounded-full mb-6"
+                className="inline-flex items-center justify-center w-24 h-24 rounded-control mb-6"
                 style={{ backgroundColor: `${config.color}20` }}
               >
                 <config.icon
@@ -830,7 +792,7 @@ const NeutralVsProprietaryScorecard = () => {
                 />
               </div>
               <h2
-                className="text-4xl md:text-5xl font-extrabold font-heading mb-2"
+                className="text-4xl md:text-5xl font-semibold font-heading mb-2"
                 style={{ color: config.color }}
               >
                 {config.headline}
@@ -839,34 +801,31 @@ const NeutralVsProprietaryScorecard = () => {
                 {config.subtitle}
               </p>
               <div
-                className="inline-block rounded-2xl px-8 py-4 mt-2"
+                className="inline-block rounded-card px-8 py-4 mt-2"
                 style={{
                   backgroundColor: `${config.color}15`,
                   border: `2px solid ${config.color}40`,
                 }}
               >
                 <span
-                  className="text-5xl font-extrabold"
+                  className="text-5xl font-semibold"
                   style={{ color: config.color }}
                 >
                   {score}
                 </span>
                 <span className="text-2xl text-muted-foreground">/30</span>
               </div>
-            </motion.div>
+            </div>
 
             {/* Analysis */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+            <div
             >
-              <Card className="mb-8 border-border/50 shadow-lg overflow-hidden">
+              <Card className="mb-8 border-border overflow-hidden">
                 <div
                   className="px-8 py-4"
                   style={{ backgroundColor: `${config.color}15` }}
                 >
-                  <h3 className="text-lg font-bold flex items-center gap-2">
+                  <h3 className="text-lg font-semibold flex items-center gap-2">
                     <AlertTriangle
                       className="h-5 w-5"
                       style={{ color: config.color }}
@@ -885,28 +844,25 @@ const NeutralVsProprietaryScorecard = () => {
                   </ul>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Score Breakdown */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+            <div
             >
-              <Card className="mb-8 border-border/50 shadow-lg">
+              <Card className="mb-8 border-border">
                 <CardContent className="p-8">
-                  <h3 className="text-lg font-bold mb-6">Score Breakdown</h3>
+                  <h3 className="text-lg font-semibold mb-6">Score Breakdown</h3>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b-2 border-border">
-                          <th className="text-left py-3 px-2 font-bold">
+                          <th className="text-left py-3 px-2 font-semibold">
                             Category
                           </th>
-                          <th className="text-left py-3 px-2 font-bold">
+                          <th className="text-left py-3 px-2 font-semibold">
                             Assessment
                           </th>
-                          <th className="text-center py-3 px-2 font-bold">
+                          <th className="text-center py-3 px-2 font-semibold">
                             Points
                           </th>
                         </tr>
@@ -922,14 +878,14 @@ const NeutralVsProprietaryScorecard = () => {
                                 : "Proprietary";
                           const labelColor =
                             val === 1
-                              ? "text-green-600"
+                              ? "text-teal"
                               : val === 2
-                                ? "text-yellow-600"
-                                : "text-red-600";
+                                ? "text-foreground"
+                                : "text-destructive";
                           return (
                             <tr
                               key={q.id}
-                              className="border-b border-border/50"
+                              className="border-b border-border"
                             >
                               <td className="py-3 px-2 font-medium">
                                 {q.category}
@@ -939,18 +895,18 @@ const NeutralVsProprietaryScorecard = () => {
                               >
                                 {label}
                               </td>
-                              <td className="py-3 px-2 text-center font-bold">
+                              <td className="py-3 px-2 text-center font-semibold">
                                 {val}
                               </td>
                             </tr>
                           );
                         })}
                         <tr className="border-t-2 border-border">
-                          <td className="py-3 px-2 font-bold" colSpan={2}>
+                          <td className="py-3 px-2 font-semibold" colSpan={2}>
                             Total Score
                           </td>
                           <td
-                            className="py-3 px-2 text-center font-extrabold text-lg"
+                            className="py-3 px-2 text-center font-semibold text-lg"
                             style={{ color: config.color }}
                           >
                             {score}
@@ -961,33 +917,30 @@ const NeutralVsProprietaryScorecard = () => {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Recommendations */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
+            <div
             >
-              <h3 className="text-2xl font-bold font-heading mb-6">
+              <h3 className="text-2xl font-semibold font-heading mb-6">
                 Recommendations
               </h3>
               <div className="space-y-4 mb-12">
                 {config.recommendations.map((rec, i) => (
                   <Card
                     key={i}
-                    className="border-border/50 shadow-md hover:shadow-lg transition-shadow"
+                    className="border-border transition-shadow"
                   >
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
                         <div
-                          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white font-bold"
+                          className="w-10 h-10 rounded-card flex items-center justify-center shrink-0 text-foreground font-semibold"
                           style={{ backgroundColor: config.color }}
                         >
                           {i + 1}
                         </div>
                         <div>
-                          <h4 className="font-bold text-lg mb-2">
+                          <h4 className="font-semibold text-lg mb-2">
                             {rec.title}
                           </h4>
                           <p className="text-muted-foreground leading-relaxed">
@@ -999,20 +952,17 @@ const NeutralVsProprietaryScorecard = () => {
                   </Card>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
             {/* Actions */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
+            <div
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
               <Button
                 size="lg"
                 onClick={handleDownloadPdf}
                 disabled={pdfLoading}
-                className="bg-[hsl(180,100%,40%)] hover:bg-[hsl(180,100%,35%)] text-white font-bold px-8 py-6 rounded-xl"
+                className="font-semibold rounded-control"
               >
                 {pdfLoading ? (
                   <>
@@ -1029,22 +979,22 @@ const NeutralVsProprietaryScorecard = () => {
                 size="lg"
                 variant="outline"
                 onClick={() => window.open(BOOK_PATH, "_blank")}
-                className="px-8 py-6 rounded-xl font-bold"
+                className="rounded-control font-semibold"
                 style={{ borderColor: config.color, color: config.color }}
               >
                 {config.cta} <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-            </motion.div>
+            </div>
           </div>
         </section>
       )}
 
       {/* ════════ FAQ (show on hero phase) ════════ */}
       {phase === "hero" && (
-        <section className="py-14 md:py-24 px-6 bg-card/50">
+        <section className="py-14 md:py-24 px-6 bg-stone">
           <div className="mx-auto max-w-3xl">
-            <div className="mb-14 rounded-2xl border border-border/60 bg-background p-6 md:p-8 text-center">
-              <h2 className="text-2xl md:text-3xl font-bold font-heading mb-3">
+            <div className="mb-14 rounded-card border border-border bg-background p-6 md:p-8 text-center">
+              <h2 className="text-2xl md:text-3xl font-semibold font-heading mb-3">
                 Need implementation support after the scorecard?
               </h2>
               <p className="text-muted-foreground mb-6">
@@ -1064,7 +1014,7 @@ const NeutralVsProprietaryScorecard = () => {
               </div>
             </div>
 
-            <h2 className="text-3xl font-bold font-heading text-center mb-12">
+            <h2 className="text-3xl font-semibold font-heading text-center mb-12">
               How It Works
             </h2>
             <div className="grid md:grid-cols-3 gap-8 mb-16">
@@ -1086,16 +1036,16 @@ const NeutralVsProprietaryScorecard = () => {
                 },
               ].map((s) => (
                 <div key={s.step} className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-[hsl(180,100%,40%)]/10 text-[hsl(180,100%,40%)] font-bold text-lg flex items-center justify-center mx-auto mb-4">
+                  <div className="w-12 h-12 rounded-control bg-secondary text-teal font-semibold text-lg flex items-center justify-center mx-auto mb-4">
                     {s.step}
                   </div>
-                  <h3 className="font-bold mb-2">{s.title}</h3>
+                  <h3 className="font-semibold mb-2">{s.title}</h3>
                   <p className="text-sm text-muted-foreground">{s.desc}</p>
                 </div>
               ))}
             </div>
 
-            <h2 className="text-3xl font-bold font-heading text-center mb-8">
+            <h2 className="text-3xl font-semibold font-heading text-center mb-8">
               FAQ
             </h2>
             <Accordion type="single" collapsible className="space-y-3">
@@ -1124,7 +1074,7 @@ const NeutralVsProprietaryScorecard = () => {
                 <AccordionItem
                   key={i}
                   value={`faq-${i}`}
-                  className="border border-border/50 rounded-xl px-6 bg-card shadow-sm"
+                  className="border border-border rounded-card px-6 bg-card"
                 >
                   <AccordionTrigger className="text-left font-semibold hover:no-underline">
                     {item.q}
@@ -1143,10 +1093,10 @@ const NeutralVsProprietaryScorecard = () => {
 
       {/* ════════ LEAD GATE MODAL ════════ */}
       <Dialog open={showLeadModal} onOpenChange={setShowLeadModal}>
-        <DialogContent className="sm:max-w-md border-border/50 bg-card">
+        <DialogContent className="sm:max-w-md border-border bg-card">
           <DialogHeader>
             <DialogTitle className="text-xl font-heading flex items-center gap-2">
-              <Shield className="h-5 w-5 text-[hsl(180,100%,40%)]" />
+              <Shield className="h-5 w-5 text-teal" />
               See Your Results
             </DialogTitle>
             <DialogDescription>
@@ -1260,7 +1210,7 @@ const NeutralVsProprietaryScorecard = () => {
             <Button
               onClick={handleLeadSubmit}
               disabled={loading}
-              className="w-full bg-[hsl(180,100%,40%)] hover:bg-[hsl(180,100%,35%)] text-white font-bold py-5 rounded-xl"
+              className="w-full font-semibold rounded-control"
             >
               {loading ? (
                 <>

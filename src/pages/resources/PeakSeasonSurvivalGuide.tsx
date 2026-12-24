@@ -6,22 +6,7 @@
 
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  Lock,
-  Download,
-  Loader2,
-  CheckCircle2,
-  AlertTriangle,
-  ClipboardCheck,
-  BarChart3,
-  ChevronDown,
-  Snowflake,
-  Gift,
-  ShieldCheck,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowRight, Lock, Download, Loader2, CheckCircle2, AlertTriangle, ClipboardCheck, BarChart3, ChevronDown, Snowflake, Gift, TrendingUp } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -52,8 +37,9 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
-
+import PagePicture from "@/components/PagePicture";
 import heroImage from "@/assets/peak-season-hero.jpg";
+
 
 const ASSET_KEY = "peak-season-survival-guide";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
@@ -418,64 +404,41 @@ const PeakSeasonSurvivalGuide = () => {
       <Header />
 
       {/* ═══ HERO ═══ */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
-        <img
-          src={heroImage}
-          alt="Peak season volume surge dashboard"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-background/95" />
-
-        {/* subtle seasonal accents */}
-        <Snowflake className="absolute top-20 left-[10%] w-6 h-6 text-white/10 animate-pulse" />
-        <Snowflake className="absolute top-40 right-[15%] w-4 h-4 text-white/8 animate-pulse delay-700" />
-        <Gift className="absolute bottom-32 left-[20%] w-5 h-5 text-white/8 animate-pulse delay-300" />
-        <Snowflake className="absolute bottom-48 right-[25%] w-5 h-5 text-white/10 animate-pulse delay-1000" />
+      <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block mb-6 rounded-full bg-[hsl(var(--teal))]/90 px-5 py-2 text-xs font-bold uppercase tracking-widest text-white"
+          <span
+            className="inline-block mb-6 rounded-chip bg-secondary px-5 py-2 text-xs font-semibold text-foreground"
           >
             Free Guide
-          </motion.span>
+          </span>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading text-white leading-tight mb-6"
+          <h1
+            className="text-4xl sm:text-5xl md:text-6xl font-semibold font-heading text-foreground leading-tight mb-6"
           >
             Peak season breaks{" "}
-            <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+            <span className="text-teal">
               weak automation.
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-8"
+          <p
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8"
           >
             Learn the failure modes that show up under volume, and the fixes
             that keep delivery stable.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+          <div
           >
             <Button
               onClick={handleCta}
               size="lg"
-              className="bg-[hsl(var(--teal))] hover:bg-[hsl(var(--teal))]/80 text-white text-lg px-10 py-6 rounded-xl shadow-lg shadow-[hsl(var(--teal))]/25"
+              className="rounded-control"
             >
               Download the guide <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <p className="mt-3 text-sm text-gray-400 italic">
+            <p className="mt-3 text-sm text-muted-foreground italic">
               Instant access. No spam.
             </p>
 
@@ -483,41 +446,30 @@ const PeakSeasonSurvivalGuide = () => {
               <Button
                 variant="outline"
                 onClick={() => window.open(CHASE_AGENTS_URL, "_blank")}
-                className="border-white/40 bg-white/5 text-white hover:border-white/60 hover:bg-white/15"
+               
               >
                 Explore Chase Agents
               </Button>
             </div>
-          </motion.div>
+          </div>
         </div>
-
-        {/* scroll indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-        >
-          <ChevronDown className="w-6 h-6 text-white/40" />
-        </motion.div>
+        <PagePicture src={heroImage} alt="" />
       </section>
 
       {/* ═══ WHAT YOU'LL LEARN ═══ */}
-      <section className="py-14 md:py-24 px-6 bg-card">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
               What you'll learn
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
               Practical strategies to bulletproof your workflows before the next
               volume surge.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
@@ -537,20 +489,16 @@ const PeakSeasonSurvivalGuide = () => {
                 desc: "How to set up dashboards, alerts and tiered escalation so nothing slips through.",
               },
             ].map((card, i) => (
-              <motion.div
+              <div
                 key={card.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
               >
-                <Card className="h-full border-border/50 bg-card hover:shadow-lg transition-shadow group relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[hsl(var(--teal))] to-[hsl(var(--cyan))]" />
+                <Card className="h-full border-border bg-card transition-shadow group relative overflow-hidden">
+                  
                   <CardContent className="p-8">
-                    <div className="w-14 h-14 rounded-xl bg-[hsl(var(--teal))]/10 flex items-center justify-center mb-6">
-                      <card.icon className="w-7 h-7 text-[hsl(var(--teal))]" />
+                    <div className="w-14 h-14 rounded-card bg-secondary flex items-center justify-center mb-6">
+                      <card.icon className="w-7 h-7 text-teal" />
                     </div>
-                    <h3 className="text-xl font-bold font-heading mb-3">
+                    <h3 className="text-xl font-semibold font-heading mb-3">
                       {card.title}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">
@@ -558,7 +506,7 @@ const PeakSeasonSurvivalGuide = () => {
                     </p>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -567,39 +515,32 @@ const PeakSeasonSurvivalGuide = () => {
       {/* ═══ 7 FAILURE MODES ═══ */}
       <section className="py-14 md:py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-16"
           >
-            <span className="inline-block mb-4 rounded-full border border-destructive/30 bg-destructive/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-destructive">
+            <span className="inline-block mb-4 rounded-chip border border-destructive/30 bg-destructive/5 px-4 py-1.5 text-xs font-semibold text-destructive">
               Failure Points
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
               7 ways peak season breaks automation
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {failureModes.map((mode, i) => (
-              <motion.div
+              <div
                 key={mode.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
               >
-                <Card className="h-full border-border/50 hover:border-destructive/30 transition-colors group">
+                <Card className="h-full border-border hover:border-destructive/30 transition-colors group">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-destructive/10 flex items-center justify-center shrink-0 mt-1">
-                        <span className="text-destructive font-bold text-sm">
+                      <div className="w-10 h-10 rounded-control bg-destructive/10 flex items-center justify-center shrink-0 mt-1">
+                        <span className="text-destructive font-semibold text-sm">
                           {i + 1}
                         </span>
                       </div>
                       <div>
-                        <h3 className="font-bold font-heading mb-2">
+                        <h3 className="font-semibold font-heading mb-2">
                           {mode.title}
                         </h3>
                         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -609,71 +550,64 @@ const PeakSeasonSurvivalGuide = () => {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ═══ PRE-PEAK CHECKLIST TEASER ═══ */}
-      <section className="py-14 md:py-24 px-6 bg-card relative overflow-hidden">
+      <section className="py-14 md:py-24 px-6 bg-stone relative overflow-hidden">
         {/* subtle seasonal border accent */}
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500/50 via-[hsl(var(--teal))]/50 to-amber-500/50" />
+        
 
         <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-12"
           >
-            <span className="inline-block mb-4 rounded-full border border-[hsl(var(--teal))]/30 bg-[hsl(var(--teal))]/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[hsl(var(--teal))]">
+            <span className="inline-block mb-4 rounded-chip border border-border bg-secondary px-4 py-1.5 text-xs font-semibold text-muted-foreground">
               Checklist Preview
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
               Pre-peak readiness checklist
             </h2>
             <p className="text-muted-foreground">
               5 of 12 items shown. Download the guide for the full list.
             </p>
-          </motion.div>
+          </div>
 
           <div className="space-y-4 mb-8">
             {checklistItems.slice(0, 5).map((item, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="flex items-start gap-4 p-4 rounded-xl border border-border/50 bg-background"
+                className="flex items-start gap-4 p-4 rounded-card border border-border bg-background"
               >
-                <div className="w-8 h-8 rounded-full bg-[hsl(var(--teal))]/10 flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-4 h-4 text-[hsl(var(--teal))]" />
+                <div className="w-8 h-8 rounded-control bg-secondary flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-4 h-4 text-teal" />
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-muted-foreground">
                     Item {i + 1}
                   </span>
                   <p className="font-medium">{item}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* locked items */}
           <div className="relative">
-            <div className="space-y-4 blur-[6px] select-none pointer-events-none">
+            <div className="space-y-4 select-none pointer-events-none">
               {checklistItems.slice(5, 9).map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-4 p-4 rounded-xl border border-border/50 bg-background"
+                  className="flex items-start gap-4 p-4 rounded-card border border-border bg-background"
                 >
-                  <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-control bg-muted flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4 text-muted-foreground" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-muted-foreground uppercase">
+                    <span className="text-xs font-semibold text-muted-foreground">
                       Item {i + 6}
                     </span>
                     <p className="font-medium">{item}</p>
@@ -682,7 +616,7 @@ const PeakSeasonSurvivalGuide = () => {
               ))}
             </div>
 
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-card/60 backdrop-blur-sm rounded-2xl">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-card rounded-card">
               <Lock className="w-8 h-8 text-muted-foreground mb-3" />
               <p className="text-sm font-semibold text-center max-w-sm mb-4">
                 Download the full guide to access the complete 12-item checklist
@@ -690,7 +624,7 @@ const PeakSeasonSurvivalGuide = () => {
               </p>
               <Button
                 onClick={handleCta}
-                className="bg-[hsl(var(--teal))] hover:bg-[hsl(var(--teal))]/80 text-white"
+               
               >
                 <Download className="w-4 h-4 mr-2" /> Unlock the full guide
               </Button>
@@ -703,12 +637,9 @@ const PeakSeasonSurvivalGuide = () => {
       <section className="py-14 md:py-24 px-6">
         <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-16">
           {/* Opt-in form inline */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
           >
-            <h2 className="text-3xl font-bold font-heading mb-2">
+            <h2 className="text-3xl font-semibold font-heading mb-2">
               Get the guide
             </h2>
             <p className="text-muted-foreground mb-8">
@@ -832,7 +763,7 @@ const PeakSeasonSurvivalGuide = () => {
               <Button
                 onClick={handleSubmit}
                 disabled={loading}
-                className="w-full bg-[hsl(var(--teal))] hover:bg-[hsl(var(--teal))]/80 text-white py-6 text-lg"
+                className="w-full"
               >
                 {loading ? (
                   <Loader2 className="w-5 h-5 animate-spin mr-2" />
@@ -842,16 +773,12 @@ const PeakSeasonSurvivalGuide = () => {
                 {loading ? "Generating…" : "Get the Guide"}
               </Button>
             </div>
-          </motion.div>
+          </div>
 
           {/* FAQ */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          <div
           >
-            <h2 className="text-3xl font-bold font-heading mb-2">FAQ</h2>
+            <h2 className="text-3xl font-semibold font-heading mb-2">FAQ</h2>
             <p className="text-muted-foreground mb-8">
               Common questions about the guide.
             </p>
@@ -861,7 +788,7 @@ const PeakSeasonSurvivalGuide = () => {
                 <AccordionItem
                   key={i}
                   value={`faq-${i}`}
-                  className="border border-border/50 rounded-xl px-5 overflow-hidden"
+                  className="border border-border rounded-card px-5 overflow-hidden"
                 >
                   <AccordionTrigger className="text-left font-semibold py-4 hover:no-underline">
                     {faq.q}
@@ -872,12 +799,12 @@ const PeakSeasonSurvivalGuide = () => {
                 </AccordionItem>
               ))}
             </Accordion>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ═══ OPT-IN DIALOG (from CTA buttons) ═══ */}
-      <AnimatePresence>
+      <>
         {showOptIn && (
           <Dialog open={showOptIn} onOpenChange={setShowOptIn}>
             <DialogContent className="sm:max-w-lg">
@@ -1007,7 +934,7 @@ const PeakSeasonSurvivalGuide = () => {
                 <Button
                   onClick={handleSubmit}
                   disabled={loading}
-                  className="w-full bg-[hsl(var(--teal))] hover:bg-[hsl(var(--teal))]/80 text-white py-6 text-lg"
+                  className="w-full"
                 >
                   {loading ? (
                     <Loader2 className="w-5 h-5 animate-spin mr-2" />
@@ -1020,7 +947,7 @@ const PeakSeasonSurvivalGuide = () => {
             </DialogContent>
           </Dialog>
         )}
-      </AnimatePresence>
+      </>
 
       <Footer />
     </div>
