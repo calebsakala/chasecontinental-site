@@ -179,6 +179,10 @@ describe("copy rules", () => {
     expect(read("src/components/Footer.tsx")).toMatch(/Microsoft for Startups member/);
   });
 
+  it("says in the footer, in plain text, that we are in the Microsoft AI Cloud Partner Program", () => {
+    expect(read("src/components/Footer.tsx")).toContain(">Member of the Microsoft AI Cloud Partner Program</p>");
+  });
+
   it("shows the restored credentials (owner's request)", () => {
     const home = read("src/pages/LandingPage.tsx");
     expect(home).toContain("Meta Tech Provider");
