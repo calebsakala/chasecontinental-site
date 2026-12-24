@@ -6,18 +6,7 @@
 
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  Lock,
-  Download,
-  Loader2,
-  CheckCircle2,
-  Zap,
-  AlertTriangle,
-  Lightbulb,
-  ChevronDown,
-} from "lucide-react";
+import { ArrowRight, Download, Loader2, Zap, AlertTriangle, Lightbulb } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -49,11 +38,12 @@ import type { Json } from "@/integrations/supabase/types";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
 
+import { BOOK_PATH } from "@/lib/bookings";
+import PagePicture from "@/components/PagePicture";
 import heroImage from "@/assets/swipefile-hero.jpg";
 
 const ASSET_KEY = "orchestration-swipe-file";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 
 // Session tracking
 const getSessionId = () => {
@@ -432,12 +422,12 @@ const OrchestrationSwipeFile = () => {
   const categoryColor = (cat: string) => {
     const map: Record<string, string> = {
       "E-commerce":
-        "text-[hsl(160,84%,39%)] border-[hsl(160,84%,39%)]/30 bg-[hsl(160,84%,39%)]/10",
-      "Supply Chain": "text-blue-400 border-blue-400/30 bg-blue-400/10",
-      Logistics: "text-amber-400 border-amber-400/30 bg-amber-400/10",
-      "Big Data": "text-purple-400 border-purple-400/30 bg-purple-400/10",
-      BPO: "text-pink-400 border-pink-400/30 bg-pink-400/10",
-      Operations: "text-cyan-400 border-cyan-400/30 bg-cyan-400/10",
+        "text-teal border-border bg-secondary",
+      "Supply Chain": "text-teal border-border bg-secondary",
+      Logistics: "text-foreground border-border bg-secondary",
+      "Big Data": "text-teal border-border bg-secondary",
+      BPO: "text-teal border-border bg-secondary",
+      Operations: "text-teal border-border bg-secondary",
     };
     return map[cat] || "text-muted-foreground border-border bg-muted";
   };
@@ -455,62 +445,43 @@ const OrchestrationSwipeFile = () => {
       <Header />
 
       {/* ───── HERO ───── */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroImage}
-            alt="Workflow automation grid"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-600/15 via-transparent to-[hsl(75,100%,50%)]/10" />
-        </div>
+      <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
+        
 
         {/* Floating orbs */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(75,100%,50%)]/10 rounded-full blur-[100px] animate-pulse delay-1000" />
+        
+        
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block mb-6 rounded-full border border-blue-400/30 bg-blue-400/10 backdrop-blur-sm px-5 py-2 text-sm font-semibold uppercase tracking-wider text-blue-400"
+          <span
+            className="inline-block mb-6 rounded-chip border border-border bg-secondary px-5 py-2 text-sm font-semibold text-muted-foreground"
           >
             Free Swipe File
-          </motion.span>
+          </span>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-7xl font-bold font-heading mb-6 leading-tight drop-shadow-lg"
+          <h1
+            className="text-4xl md:text-5xl lg:text-7xl font-semibold font-heading mb-6 leading-tight"
           >
             Steal 15 workflows{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-[hsl(75,100%,50%)]">
+            <span className="text-teal">
               that actually work.
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto mb-10 drop-shadow-sm"
+          <p
+            className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto mb-10"
           >
             Real patterns for connecting tools, handling exceptions, and keeping
             work moving.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+          <div
             className="flex flex-col items-center gap-4"
           >
             <Button
               size="lg"
               onClick={handleGetSwipeFile}
-              className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-10 py-7 text-lg rounded-2xl shadow-lg shadow-blue-500/25 transition-all hover:shadow-xl hover:shadow-blue-500/30 hover:scale-105"
+              className="rounded-control"
             >
               Get the swipe file
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -518,69 +489,45 @@ const OrchestrationSwipeFile = () => {
             <span className="text-sm text-muted-foreground">
               Instant access · No spam
             </span>
-          </motion.div>
+          </div>
         </div>
 
         {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="w-6 h-10 rounded-full border-2 border-blue-500/30 flex items-start justify-center p-2"
-          >
-            <div className="w-1.5 h-2.5 bg-blue-500 rounded-full" />
-          </motion.div>
-        </motion.div>
+        
+        <PagePicture src={heroImage} alt="" />
       </section>
 
       {/* ───── PREVIEW GRID ───── */}
-      <section className="py-14 md:py-24 px-6 bg-gradient-to-b from-background to-muted/30">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="mx-auto max-w-6xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
               Preview the Patterns
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Here's a taste of the 15 battle-tested workflow patterns inside.
+              Three of the 15 workflow patterns inside.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {workflows.map((wf, i) => {
-              const isLocked = i >= 3 && !unlocked;
+            {(unlocked ? workflows : workflows.slice(0, 3)).map((wf) => {
               return (
-                <motion.div
+                <div
                   key={wf.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: Math.min(i * 0.05, 0.4) }}
                   className="relative"
                 >
                   <Card
-                    className={`h-full bg-card/50 backdrop-blur-xl border-blue-500/10 hover:border-blue-500/30 transition-all ${
-                      isLocked ? "select-none" : ""
-                    }`}
+                    className="h-full bg-card border-border"
                   >
-                    <CardContent
-                      className={`p-6 ${isLocked ? "filter blur-[6px]" : ""}`}
-                    >
+                    <CardContent className="p-6">
                       <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs font-bold text-muted-foreground">
+                        <span className="text-xs font-semibold text-muted-foreground">
                           #{wf.id}
                         </span>
                         <span
-                          className={`text-xs font-semibold rounded-full border px-2.5 py-0.5 ${categoryColor(wf.category)}`}
+                          className={`text-xs font-semibold rounded-chip border px-2.5 py-0.5 ${categoryColor(wf.category)}`}
                         >
                           {wf.category}
                         </span>
@@ -591,7 +538,7 @@ const OrchestrationSwipeFile = () => {
                       </p>
                       <div className="space-y-2">
                         <div className="flex items-start gap-2 text-sm">
-                          <AlertTriangle className="h-4 w-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                          <AlertTriangle className="h-4 w-4 text-foreground flex-shrink-0 mt-0.5" />
                           <span className="text-muted-foreground">
                             <span className="font-medium text-foreground">
                               Breaks at:
@@ -600,7 +547,7 @@ const OrchestrationSwipeFile = () => {
                           </span>
                         </div>
                         <div className="flex items-start gap-2 text-sm">
-                          <Lightbulb className="h-4 w-4 text-blue-400 flex-shrink-0 mt-0.5" />
+                          <Lightbulb className="h-4 w-4 text-teal flex-shrink-0 mt-0.5" />
                           <span className="text-muted-foreground">
                             <span className="font-medium text-foreground">
                               Tip:
@@ -611,37 +558,27 @@ const OrchestrationSwipeFile = () => {
                       </div>
                     </CardContent>
                   </Card>
-
-                  {/* Lock overlay */}
-                  {isLocked && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-card/60 backdrop-blur-sm rounded-lg border border-blue-500/10">
-                      <Lock className="h-8 w-8 text-amber-400 mb-2" />
-                      <span className="text-sm font-semibold text-foreground">
-                        Unlock All 15
-                      </span>
-                    </div>
-                  )}
-                </motion.div>
+                </div>
               );
             })}
           </div>
 
           {!unlocked && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mt-12 text-center"
+            <div
+              className="mt-10 text-center"
             >
+              <p className="mb-5 text-muted-foreground">
+                {workflows.length - 3} more patterns are in the file.
+              </p>
               <Button
                 size="lg"
                 onClick={handleGetSwipeFile}
-                className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-10 py-6 text-lg rounded-xl shadow-lg shadow-blue-500/25"
+                className="rounded-control"
               >
-                Unlock All 15 Patterns
+                Get all 15 patterns
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-            </motion.div>
+            </div>
           )}
         </div>
       </section>
@@ -649,53 +586,43 @@ const OrchestrationSwipeFile = () => {
       {/* ───── WHAT'S INSIDE ───── */}
       <section className="py-14 md:py-24 px-6">
         <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
               What's Inside
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Everything you need to build resilient automation, stolen from real
               deployments.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {whatsInside.map((item, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
               >
-                <Card className="h-full bg-card/50 backdrop-blur-xl border-blue-500/10 hover:border-blue-500/30 transition-all">
+                <Card className="h-full bg-card border-border hover:border-border transition-all">
                   <CardContent className="p-8 text-center">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-[hsl(75,100%,50%)]/20 flex items-center justify-center mx-auto mb-6">
-                      <item.icon className="h-7 w-7 text-blue-400" />
+                    <div className="w-14 h-14 rounded-card bg-secondary flex items-center justify-center mx-auto mb-6">
+                      <item.icon className="h-7 w-7 text-teal" />
                     </div>
                     <p className="text-lg font-semibold">{item.text}</p>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ───── WHY THIS MATTERS ───── */}
-      <section className="py-14 md:py-24 px-6 bg-gradient-to-b from-muted/30 to-background">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="mx-auto max-w-3xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-6">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-6">
               Why This Matters
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
@@ -707,16 +634,16 @@ const OrchestrationSwipeFile = () => {
               </span>
               .
             </p>
-            <Card className="bg-gradient-to-br from-blue-500/10 to-blue-600/5 border-blue-500/20">
+            <Card className="bg-secondary border-border">
               <CardContent className="p-8">
-                <div className="grid grid-cols-3 gap-6 text-center">
+                <div className="grid gap-6 text-center sm:grid-cols-3">
                   {[
                     { stat: "Integration", label: "Where most failures happen" },
                     { stat: "Resilience", label: "Handle exceptions gracefully" },
                     { stat: "15+", label: "Proven patterns" },
                   ].map((s, i) => (
                     <div key={i}>
-                      <div className="text-2xl md:text-3xl font-bold text-blue-400">
+                      <div className="text-2xl md:text-3xl font-semibold text-teal">
                         {s.stat}
                       </div>
                       <div className="text-sm text-muted-foreground mt-1">
@@ -727,19 +654,16 @@ const OrchestrationSwipeFile = () => {
                 </div>
               </CardContent>
             </Card>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ───── OPT-IN CTA ───── */}
       <section className="py-14 md:py-24 px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading mb-4">
               Ready to steal these workflows?
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
@@ -750,7 +674,7 @@ const OrchestrationSwipeFile = () => {
               <Button
                 size="lg"
                 onClick={() => window.open(pdfUrl, "_blank")}
-                className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-10 py-6 text-lg rounded-xl"
+                className="rounded-control"
               >
                 <Download className="mr-2 h-5 w-5" />
                 Download Again
@@ -759,7 +683,7 @@ const OrchestrationSwipeFile = () => {
               <Button
                 size="lg"
                 onClick={handleGetSwipeFile}
-                className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-10 py-6 text-lg rounded-xl shadow-lg shadow-blue-500/25"
+                className="rounded-control"
               >
                 Get the swipe file
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -778,36 +702,33 @@ const OrchestrationSwipeFile = () => {
               </Button>
               <Button
                 variant="outline"
-                onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+                onClick={() => window.open(BOOK_PATH, "_blank")}
               >
-                Book a scoping call
+                Book a meeting
               </Button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ───── FAQ ───── */}
-      <section className="py-14 md:py-24 px-6 bg-gradient-to-b from-background to-muted/30">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="mx-auto max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-12"
           >
-            <h2 className="text-3xl font-bold font-heading mb-4">
+            <h2 className="text-3xl font-semibold font-heading mb-4">
               Frequently Asked Questions
             </h2>
-          </motion.div>
+          </div>
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((faq, i) => (
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="border-blue-500/10"
+                className="border-border"
               >
-                <AccordionTrigger className="text-left hover:text-blue-400 text-lg">
+                <AccordionTrigger className="text-left hover:text-teal text-lg">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground text-base">
@@ -929,7 +850,7 @@ const OrchestrationSwipeFile = () => {
               </Select>
             </div>
             <Button
-              className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold"
+              className="w-full"
               onClick={handleSubmit}
               disabled={
                 isGeneratingPdf ||

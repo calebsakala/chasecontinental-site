@@ -23,6 +23,7 @@ const ROUTES = [
   "/resources/charles",
   "/resources/heineken-case-study",
   "/resources/ccid-case-study",
+  "/book",
   "/blogs",
   "/privacy",
   "/terms",
@@ -37,7 +38,7 @@ const ROUTES = [
 // Routes written as dist/<route>.html instead of dist/<route>/index.html, so
 // the host answers the exact URL with a 200 rather than a 301 to a trailing
 // slash.
-const FLAT_ROUTES = new Set(["/terms"]);
+const FLAT_ROUTES = new Set(["/terms", "/book"]);
 
 const MIME = {
   ".html": "text/html",

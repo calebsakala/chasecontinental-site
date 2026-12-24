@@ -71,10 +71,10 @@ const ResourceDownloadRedirect = () => {
 
       <main className="px-6 pt-32 pb-24">
         <div className="mx-auto max-w-3xl">
-          <div className="relative overflow-hidden rounded-3xl border border-border/50 bg-card/80 p-8 shadow-xl backdrop-blur md:p-12">
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400" />
+          <div className="relative overflow-hidden rounded-window border border-border bg-card p-8 md:p-12">
+            
 
-            <div className="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500">
+            <div className="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-card bg-secondary text-teal">
               {errorMessage ? (
                 <RefreshCcw className="h-7 w-7" />
               ) : (
@@ -82,7 +82,7 @@ const ResourceDownloadRedirect = () => {
               )}
             </div>
 
-            <h1 className="mb-3 text-3xl font-bold font-heading md:text-4xl">
+            <h1 className="mb-3 text-3xl font-semibold font-heading md:text-4xl">
               {errorMessage
                 ? "We couldn't open your download yet"
                 : `Preparing your ${assetRoute.title}`}
@@ -94,7 +94,7 @@ const ResourceDownloadRedirect = () => {
                 : "We are generating a fresh private access link now. This should only take a moment."}
             </p>
 
-            <div className="mt-10 rounded-2xl border border-border/50 bg-muted/30 p-6">
+            <div className="mt-10 rounded-card border border-border bg-secondary p-6">
               {errorMessage ? (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">
@@ -104,10 +104,10 @@ const ResourceDownloadRedirect = () => {
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <Button
                       asChild
-                      className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:from-emerald-600 hover:to-teal-600"
+                     
                     >
                       <Link to={assetRoute.resourcePath}>
-                        Return to the resource page
+                        Back to the resource
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                     </Button>
@@ -119,7 +119,7 @@ const ResourceDownloadRedirect = () => {
               ) : (
                 <div className="space-y-4">
                   <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-teal" />
                     Verifying your link and preparing a new signed download URL.
                   </div>
                   <p className="text-sm text-muted-foreground">

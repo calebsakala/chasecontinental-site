@@ -181,6 +181,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     image: DEFAULT_IMAGE,
     canonicalPath: "/resources/ai-roi-calculator",
   },
+  "/book": {
+    title: "Book a meeting | Chase Continental",
+    description:
+      "Pick a time to talk. On a first call we look at how one part of your work runs today, what software could take over, and what the next step would be.",
+    image: DEFAULT_IMAGE,
+  },
   "/privacy": {
     title: "Privacy Policy | Chase Continental",
     description: "How Chase Continental collects, uses, and protects your data.",

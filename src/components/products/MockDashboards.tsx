@@ -1,26 +1,4 @@
-import {
-  BarChart3,
-  TrendingUp,
-  TrendingDown,
-  Clock,
-  AlertTriangle,
-  CheckCircle,
-  Circle,
-  Search,
-  Bell,
-  Settings,
-  ChevronDown,
-  MoreHorizontal,
-  ArrowUpRight,
-  ArrowDownRight,
-  Filter,
-  Users,
-  Package,
-  MapPin,
-  FileText,
-  Shield,
-  Activity,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle, Circle, Search, Bell, ArrowUpRight, ArrowDownRight, Filter, Users, Package, MapPin, FileText, Activity } from "lucide-react";
 
 /* ─── Reusable Building Blocks ─── */
 
@@ -49,13 +27,13 @@ const KpiCard = ({
   positive: boolean;
   accent: string;
 }) => (
-  <div className="bg-white dark:bg-white/5 rounded-lg border border-border/30 p-3 space-y-1">
-    <p className="text-[9px] text-muted-foreground uppercase tracking-wider font-medium">
+  <div className="bg-white dark:bg-secondary rounded-control border border-border p-3 space-y-1">
+    <p className="text-xs text-muted-foreground font-medium">
       {label}
     </p>
-    <p className="text-lg font-bold text-foreground leading-none">{value}</p>
+    <p className="text-lg font-semibold text-foreground leading-none">{value}</p>
     <p
-      className={`text-[10px] font-medium flex items-center gap-0.5 ${positive ? "text-emerald-600" : "text-red-500"}`}
+      className={`text-xs font-medium flex items-center gap-0.5 ${positive ? "text-teal" : "text-destructive"}`}
     >
       {positive ? (
         <ArrowUpRight className="w-2.5 h-2.5" />
@@ -85,18 +63,18 @@ const StatusBadge = ({
 }) => {
   const colors: Record<string, string> = {
     active:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
+      "bg-background text-teal border border-border",
     warning:
-      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-    critical: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
-    pending: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
+      "bg-secondary text-foreground dark:bg-secondary dark:text-foreground",
+    critical: "bg-destructive/10 text-destructive dark:bg-destructive/10 dark:text-destructive",
+    pending: "bg-background text-teal border border-border",
     resolved:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
-    draft: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400",
+      "bg-background text-teal border border-border",
+    draft: "bg-secondary text-muted-foreground dark:bg-secondary dark:text-muted-foreground",
   };
   return (
     <span
-      className={`text-[8px] font-semibold uppercase px-1.5 py-0.5 rounded ${colors[status] || "bg-gray-100 text-gray-600"}`}
+      className={`text-xs font-semibold px-1.5 py-0.5 rounded-chip ${colors[status] || "bg-secondary text-muted-foreground"}`}
     >
       {status}
     </span>
@@ -110,7 +88,7 @@ const TableRow = ({
   cells: (string | { status: string })[];
   accent: string;
 }) => (
-  <div className="flex items-center gap-2 py-1.5 border-b border-border/20 text-[9px] text-muted-foreground">
+  <div className="flex items-center gap-2 py-1.5 border-b border-border text-xs text-muted-foreground">
     {cells.map((cell, i) => (
       <div
         key={i}
@@ -142,18 +120,18 @@ const DashShell = ({
   children: React.ReactNode;
 }) => (
   <div
-    className="rounded-xl border border-border/50 bg-card overflow-hidden shadow-sm"
+    className="rounded-card border border-border bg-card overflow-hidden"
     style={{ fontSize: 0 }}
   >
     {/* Top bar */}
-    <div className="flex items-center justify-between px-3 py-2 border-b border-border/30 bg-muted/30">
+    <div className="flex items-center justify-between px-3 py-2 border-b border-border bg-secondary">
       <div className="flex items-center gap-2">
         <div className="flex gap-1">
-          <span className="w-2 h-2 rounded-full bg-red-400" />
-          <span className="w-2 h-2 rounded-full bg-amber-400" />
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+          <span className="w-2 h-2 rounded-full bg-destructive" />
+          <span className="w-2 h-2 rounded-full bg-foreground/60" />
+          <span className="w-2 h-2 rounded-full bg-teal" />
         </div>
-        <span className="text-[10px] font-bold text-foreground ml-1">
+        <span className="text-xs font-semibold text-foreground ml-1">
           {title}
         </span>
       </div>
@@ -161,18 +139,18 @@ const DashShell = ({
         <Search className="w-3 h-3 text-muted-foreground" />
         <Bell className="w-3 h-3 text-muted-foreground" />
         <div
-          className="w-4 h-4 rounded-full"
+          className="w-4 h-4 rounded-control"
           style={{ backgroundColor: accent }}
         />
       </div>
     </div>
     {/* Tab bar */}
     {tabs && (
-      <div className="flex gap-0 border-b border-border/30 px-3 bg-muted/10">
+      <div className="flex gap-0 border-b border-border px-3 bg-background">
         {tabs.map((tab, i) => (
           <button
             key={tab}
-            className={`text-[9px] font-medium px-3 py-1.5 border-b-2 transition-colors ${
+            className={`text-xs font-medium px-3 py-1.5 border-b-2 transition-colors ${
               i === (activeTab ?? 0)
                 ? "border-current text-foreground"
                 : "border-transparent text-muted-foreground"
@@ -187,7 +165,7 @@ const DashShell = ({
     {/* Body */}
     <div className="flex min-h-[200px]">
       {sidebar && (
-        <div className="w-[120px] shrink-0 border-r border-border/20 bg-muted/20 p-2 hidden sm:block">
+        <div className="w-[120px] shrink-0 border-r border-border bg-secondary p-2 hidden sm:block">
           {sidebar}
         </div>
       )}
@@ -204,14 +182,14 @@ const LogisticsOverview = ({ accent }: MockProps) => (
     tabs={["Overview", "Exceptions", "Sync Health"]}
     activeTab={0}
     sidebar={
-      <div className="space-y-2 text-[9px]">
-        <p className="font-bold text-foreground text-[8px] uppercase tracking-wider">
+      <div className="space-y-2 text-xs">
+        <p className="font-semibold text-foreground text-xs">
           Routes
         </p>
         {["Active Routes", "Pending", "Exceptions", "Resolved"].map(
           (item, i) => (
             <div key={item} className="flex items-center gap-1.5">
-              <Dot color={i === 2 ? "#dc2626" : i === 3 ? "#16a34a" : accent} />
+              <Dot color={i === 2 ? "#B42318" : i === 3 ? "#0A7F59" : accent} />
               <span className="text-muted-foreground truncate">{item}</span>
               <span className="ml-auto font-medium text-foreground">
                 {[142, 23, 7, 89][i]}
@@ -254,16 +232,9 @@ const LogisticsOverview = ({ accent }: MockProps) => (
         />
       </div>
       {/* Map placeholder */}
-      <div className="rounded-lg bg-muted/30 border border-border/20 p-3 relative overflow-hidden h-[80px]">
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, " + accent + " 1px, transparent 1px)",
-            backgroundSize: "14px 14px",
-          }}
-        />
-        <div className="relative flex items-center gap-1 text-[9px] text-muted-foreground">
+      <div className="rounded-control bg-secondary border border-border p-3 relative overflow-hidden h-[80px]">
+        
+        <div className="relative flex items-center gap-1 text-xs text-muted-foreground">
           <MapPin className="w-3 h-3" style={{ color: accent }} />
           <span>Live route map, 142 active, 7 exceptions flagged</span>
         </div>
@@ -275,12 +246,11 @@ const LogisticsOverview = ({ accent }: MockProps) => (
         ].map((pos, i) => (
           <div
             key={i}
-            className="absolute w-2 h-2 rounded-full animate-pulse"
+            className="absolute w-2 h-2 rounded-full"
             style={{
               left: `${pos.x}%`,
               top: `${pos.y}%`,
-              backgroundColor: i === 1 ? "#dc2626" : accent,
-              opacity: 0.8,
+              backgroundColor: i === 1 ? "#B42318" : accent,
             }}
           />
         ))}
@@ -298,13 +268,13 @@ const LogisticsExceptions = ({ accent }: MockProps) => (
   >
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-[10px] font-bold text-foreground">Exception Queue</p>
-        <div className="flex items-center gap-1 text-[8px] text-muted-foreground">
+        <p className="text-xs font-semibold text-foreground">Exception Queue</p>
+        <div className="flex items-center gap-1 text-xs text-muted-foreground">
           <Filter className="w-3 h-3" /> Filter
         </div>
       </div>
       <div>
-        <div className="flex gap-2 text-[8px] font-semibold text-muted-foreground uppercase tracking-wider pb-1 border-b border-border/30">
+        <div className="flex gap-2 text-xs font-semibold text-muted-foreground pb-1 border-b border-border">
           <div className="flex-[2]">Exception</div>
           <div className="flex-1">Severity</div>
           <div className="flex-1">Status</div>
@@ -345,20 +315,20 @@ const LogisticsExceptions = ({ accent }: MockProps) => (
           <TableRow key={i} cells={row} accent={accent} />
         ))}
       </div>
-      <div className="rounded-lg bg-muted/20 border border-border/20 p-2 text-[9px] space-y-1">
-        <p className="font-bold text-foreground">AI Recommendation</p>
+      <div className="rounded-control bg-secondary border border-border p-2 text-xs space-y-1">
+        <p className="font-semibold text-foreground">AI Recommendation</p>
         <p className="text-muted-foreground">
           Reroute via Hub-Central for Route #4821. Confidence: 94%. Est. cost:
           +$12.
         </p>
         <div className="flex gap-2 mt-1">
           <button
-            className="text-[8px] px-2 py-0.5 rounded text-white font-medium"
+            className="text-xs px-2 py-0.5 rounded-chip text-foreground font-medium"
             style={{ backgroundColor: accent }}
           >
             Approve
           </button>
-          <button className="text-[8px] px-2 py-0.5 rounded border border-border text-muted-foreground font-medium">
+          <button className="text-xs px-2 py-0.5 rounded-chip border border-border text-muted-foreground font-medium">
             Modify
           </button>
         </div>
@@ -375,7 +345,7 @@ const LogisticsSyncHealth = ({ accent }: MockProps) => (
     activeTab={2}
   >
     <div className="space-y-3">
-      <p className="text-[10px] font-bold text-foreground">
+      <p className="text-xs font-semibold text-foreground">
         Integration Health
       </p>
       {[
@@ -412,24 +382,24 @@ const LogisticsSyncHealth = ({ accent }: MockProps) => (
       ].map((sys, i) => (
         <div
           key={i}
-          className="flex items-center gap-2 p-2 rounded-lg bg-muted/20 border border-border/20"
+          className="flex items-center gap-2 p-2 rounded-control bg-secondary border border-border"
         >
           <Activity
             className="w-3 h-3"
-            style={{ color: sys.status === "active" ? "#16a34a" : "#d97706" }}
+            style={{ color: sys.status === "active" ? "#0A7F59" : "#8A5A00" }}
           />
-          <span className="text-[9px] font-medium text-foreground flex-[2] truncate">
+          <span className="text-xs font-medium text-foreground flex-[2] truncate">
             {sys.name}
           </span>
           <StatusBadge status={sys.status} accent={accent} />
-          <span className="text-[8px] text-muted-foreground flex-1">
+          <span className="text-xs text-muted-foreground flex-1">
             {sys.latency}
           </span>
           <MiniBar
             pct={sys.uptime}
-            accent={sys.uptime > 98 ? "#16a34a" : "#d97706"}
+            accent={sys.uptime > 98 ? "#0A7F59" : "#8A5A00"}
           />
-          <span className="text-[8px] font-medium text-foreground w-10 text-right">
+          <span className="text-xs font-medium text-foreground w-10 text-right">
             {sys.uptime}%
           </span>
         </div>
@@ -446,13 +416,13 @@ const BpoWorkQueue = ({ accent }: MockProps) => (
     tabs={["Work Queue", "QA Review", "Client Reporting"]}
     activeTab={0}
     sidebar={
-      <div className="space-y-2 text-[9px]">
-        <p className="font-bold text-foreground text-[8px] uppercase tracking-wider">
+      <div className="space-y-2 text-xs">
+        <p className="font-semibold text-foreground text-xs">
           Queues
         </p>
         {["Priority", "Standard", "Escalated", "Completed"].map((q, i) => (
           <div key={q} className="flex items-center gap-1.5">
-            <Dot color={i === 2 ? "#dc2626" : i === 3 ? "#16a34a" : accent} />
+            <Dot color={i === 2 ? "#B42318" : i === 3 ? "#0A7F59" : accent} />
             <span className="text-muted-foreground truncate">{q}</span>
             <span className="ml-auto font-medium text-foreground">
               {[18, 47, 3, 124][i]}
@@ -494,7 +464,7 @@ const BpoWorkQueue = ({ accent }: MockProps) => (
         />
       </div>
       <div>
-        <div className="flex gap-2 text-[8px] font-semibold text-muted-foreground uppercase tracking-wider pb-1 border-b border-border/30">
+        <div className="flex gap-2 text-xs font-semibold text-muted-foreground pb-1 border-b border-border">
           <div className="flex-[2]">Case</div>
           <div className="flex-1">Priority</div>
           <div className="flex-1">SLA</div>
@@ -559,7 +529,7 @@ const BpoQaReview = ({ accent }: MockProps) => (
           accent={accent}
         />
       </div>
-      <p className="text-[10px] font-bold text-foreground">Recent Reviews</p>
+      <p className="text-xs font-semibold text-foreground">Recent Reviews</p>
       {[
         { case: "INV-2841", agent: "J. Park", score: 4.5, pass: true },
         { case: "REQ-1088", agent: "M. Chen", score: 4.0, pass: true },
@@ -568,11 +538,11 @@ const BpoQaReview = ({ accent }: MockProps) => (
       ].map((r, i) => (
         <div
           key={i}
-          className="flex items-center gap-2 p-1.5 rounded bg-muted/20 text-[9px]"
+          className="flex items-center gap-2 p-1.5 rounded-chip bg-secondary text-xs"
         >
           <span className="font-medium text-foreground flex-1">{r.case}</span>
           <span className="text-muted-foreground flex-1">{r.agent}</span>
-          <span className="font-bold text-foreground">{r.score}</span>
+          <span className="font-semibold text-foreground">{r.score}</span>
           <StatusBadge
             status={r.pass ? "resolved" : "critical"}
             accent={accent}
@@ -621,7 +591,7 @@ const BpoClientReporting = ({ accent }: MockProps) => (
           accent={accent}
         />
       </div>
-      <p className="text-[10px] font-bold text-foreground">
+      <p className="text-xs font-semibold text-foreground">
         Error Taxonomy, This Week
       </p>
       {[
@@ -630,7 +600,7 @@ const BpoClientReporting = ({ accent }: MockProps) => (
         "SLA miscalculation",
         "Data entry error",
       ].map((err, i) => (
-        <div key={i} className="flex items-center gap-2 text-[9px]">
+        <div key={i} className="flex items-center gap-2 text-xs">
           <span className="text-muted-foreground flex-[2]">{err}</span>
           <MiniBar pct={[38, 24, 22, 16][i]} accent={accent} />
           <span className="text-foreground font-medium w-6 text-right">
@@ -650,8 +620,8 @@ const EcommerceIntegrity = ({ accent }: MockProps) => (
     tabs={["Integrity", "Comms Studio", "Root Cause"]}
     activeTab={0}
     sidebar={
-      <div className="space-y-2 text-[9px]">
-        <p className="font-bold text-foreground text-[8px] uppercase tracking-wider">
+      <div className="space-y-2 text-xs">
+        <p className="font-semibold text-foreground text-xs">
           Channels
         </p>
         {["Shopify", "Amazon", "Wholesale", "D2C Web"].map((ch, i) => (
@@ -695,7 +665,7 @@ const EcommerceIntegrity = ({ accent }: MockProps) => (
         />
       </div>
       <div>
-        <div className="flex gap-2 text-[8px] font-semibold text-muted-foreground uppercase tracking-wider pb-1 border-b border-border/30">
+        <div className="flex gap-2 text-xs font-semibold text-muted-foreground pb-1 border-b border-border">
           <div className="flex-[2]">Order</div>
           <div className="flex-1">Risk</div>
           <div className="flex-1">Issue</div>
@@ -745,7 +715,7 @@ const EcommerceComms = ({ accent }: MockProps) => (
           accent={accent}
         />
       </div>
-      <p className="text-[10px] font-bold text-foreground">Draft Queue</p>
+      <p className="text-xs font-semibold text-foreground">Draft Queue</p>
       {[
         { order: "ORD-88412", type: "Delay notice", status: "draft" },
         { order: "ORD-88409", type: "Substitution offer", status: "pending" },
@@ -753,7 +723,7 @@ const EcommerceComms = ({ accent }: MockProps) => (
       ].map((msg, i) => (
         <div
           key={i}
-          className="flex items-center gap-2 p-1.5 rounded bg-muted/20 text-[9px]"
+          className="flex items-center gap-2 p-1.5 rounded-chip bg-secondary text-xs"
         >
           <span className="font-medium text-foreground flex-1">
             {msg.order}
@@ -774,7 +744,7 @@ const EcommerceRootCause = ({ accent }: MockProps) => (
     activeTab={2}
   >
     <div className="space-y-3">
-      <p className="text-[10px] font-bold text-foreground">
+      <p className="text-xs font-semibold text-foreground">
         Refund Root Causes, Last 30 Days
       </p>
       {[
@@ -784,7 +754,7 @@ const EcommerceRootCause = ({ accent }: MockProps) => (
         "Late delivery",
         "Customer changed mind",
       ].map((cause, i) => (
-        <div key={i} className="flex items-center gap-2 text-[9px]">
+        <div key={i} className="flex items-center gap-2 text-xs">
           <span className="text-muted-foreground flex-[2]">{cause}</span>
           <MiniBar pct={[32, 24, 18, 15, 11][i]} accent={accent} />
           <span className="text-foreground font-medium w-8 text-right">
@@ -792,9 +762,9 @@ const EcommerceRootCause = ({ accent }: MockProps) => (
           </span>
         </div>
       ))}
-      <div className="rounded-lg bg-muted/20 border border-border/20 p-2 text-[9px] space-y-1 mt-2">
-        <p className="font-bold text-foreground flex items-center gap-1">
-          <AlertTriangle className="w-3 h-3 text-amber-500" /> Trend Alert
+      <div className="rounded-control bg-secondary border border-border p-2 text-xs space-y-1 mt-2">
+        <p className="font-semibold text-foreground flex items-center gap-1">
+          <AlertTriangle className="w-3 h-3 text-foreground" /> Trend Alert
         </p>
         <p className="text-muted-foreground">
           Inventory sync failures increased 12% this week. Top SKUs:
@@ -844,7 +814,7 @@ const FieldDispatch = ({ accent }: MockProps) => (
           accent={accent}
         />
       </div>
-      <p className="text-[10px] font-bold text-foreground">Today's Schedule</p>
+      <p className="text-xs font-semibold text-foreground">Today's Schedule</p>
       {[
         { tech: "M. Rivera", jobs: 5, status: "active", area: "Zone A" },
         { tech: "K. Thompson", jobs: 4, status: "active", area: "Zone B" },
@@ -853,7 +823,7 @@ const FieldDispatch = ({ accent }: MockProps) => (
       ].map((t, i) => (
         <div
           key={i}
-          className="flex items-center gap-2 p-1.5 rounded bg-muted/20 text-[9px]"
+          className="flex items-center gap-2 p-1.5 rounded-chip bg-secondary text-xs"
         >
           <Users className="w-3 h-3 text-muted-foreground" />
           <span className="font-medium text-foreground flex-1">{t.tech}</span>
@@ -874,14 +844,14 @@ const FieldJobPackets = ({ accent }: MockProps) => (
     activeTab={1}
   >
     <div className="space-y-3">
-      <div className="rounded-lg border border-border/30 p-3 space-y-2">
+      <div className="rounded-control border border-border p-3 space-y-2">
         <div className="flex items-center justify-between">
-          <p className="text-[10px] font-bold text-foreground">
+          <p className="text-xs font-semibold text-foreground">
             Job #FS-4821, HVAC Compressor Replacement
           </p>
           <StatusBadge status="active" accent={accent} />
         </div>
-        <div className="grid grid-cols-2 gap-2 text-[9px]">
+        <div className="grid grid-cols-2 gap-2 text-xs">
           <div>
             <span className="text-muted-foreground">Customer:</span>{" "}
             <span className="text-foreground font-medium">
@@ -904,7 +874,7 @@ const FieldJobPackets = ({ accent }: MockProps) => (
           </div>
         </div>
       </div>
-      <p className="text-[10px] font-bold text-foreground">Procedure Steps</p>
+      <p className="text-xs font-semibold text-foreground">Procedure Steps</p>
       {[
         "Verify equipment model & serial",
         "Isolate refrigerant lines",
@@ -913,16 +883,16 @@ const FieldJobPackets = ({ accent }: MockProps) => (
         "Pressure test & charge",
         "System verification & sign-off",
       ].map((step, i) => (
-        <div key={i} className="flex items-center gap-2 text-[9px]">
+        <div key={i} className="flex items-center gap-2 text-xs">
           <span
-            className="w-4 h-4 rounded-full flex items-center justify-center text-[7px] font-bold text-white"
+            className="w-4 h-4 rounded-control flex items-center justify-center text-[7px] font-semibold text-foreground"
             style={{ backgroundColor: accent }}
           >
             {i + 1}
           </span>
           <span className="text-muted-foreground">{step}</span>
           {i < 2 && (
-            <CheckCircle className="w-3 h-3 text-emerald-500 ml-auto" />
+            <CheckCircle className="w-3 h-3 text-teal ml-auto" />
           )}
         </div>
       ))}
@@ -961,7 +931,7 @@ const FieldParts = ({ accent }: MockProps) => (
           accent={accent}
         />
       </div>
-      <p className="text-[10px] font-bold text-foreground">
+      <p className="text-xs font-semibold text-foreground">
         Predicted Needs, Next 48h
       </p>
       {[
@@ -992,7 +962,7 @@ const FieldParts = ({ accent }: MockProps) => (
       ].map((p, i) => (
         <div
           key={i}
-          className="flex items-center gap-2 p-1.5 rounded bg-muted/20 text-[9px]"
+          className="flex items-center gap-2 p-1.5 rounded-chip bg-secondary text-xs"
         >
           <Package className="w-3 h-3 text-muted-foreground" />
           <span className="font-medium text-foreground flex-[2] truncate">
@@ -1023,8 +993,8 @@ const MfgEventInbox = ({ accent }: MockProps) => (
     tabs={["Events", "RCA Workspace", "CAPA Tracker"]}
     activeTab={0}
     sidebar={
-      <div className="space-y-2 text-[9px]">
-        <p className="font-bold text-foreground text-[8px] uppercase tracking-wider">
+      <div className="space-y-2 text-xs">
+        <p className="font-semibold text-foreground text-xs">
           Filters
         </p>
         {["All Events", "Critical", "Open CAPAs", "This Week"].map((f, i) => (
@@ -1071,7 +1041,7 @@ const MfgEventInbox = ({ accent }: MockProps) => (
         />
       </div>
       <div>
-        <div className="flex gap-2 text-[8px] font-semibold text-muted-foreground uppercase tracking-wider pb-1 border-b border-border/30">
+        <div className="flex gap-2 text-xs font-semibold text-muted-foreground pb-1 border-b border-border">
           <div className="flex-[2]">Event</div>
           <div className="flex-1">Severity</div>
           <div className="flex-1">Line</div>
@@ -1118,11 +1088,11 @@ const MfgRcaWorkspace = ({ accent }: MockProps) => (
     activeTab={1}
   >
     <div className="space-y-3">
-      <div className="rounded-lg border border-border/30 p-3">
-        <p className="text-[10px] font-bold text-foreground mb-2">
+      <div className="rounded-control border border-border p-3">
+        <p className="text-xs font-semibold text-foreground mb-2">
           NCR-0891, Root Cause Analysis
         </p>
-        <p className="text-[9px] text-muted-foreground mb-2">5 Whys Analysis</p>
+        <p className="text-xs text-muted-foreground mb-2">5 Whys Analysis</p>
         {[
           "Why was dimension out of spec?  →  Tool wear exceeded threshold",
           "Why wasn't tool wear detected?  →  No automated monitoring",
@@ -1132,17 +1102,17 @@ const MfgRcaWorkspace = ({ accent }: MockProps) => (
         ].map((why, i) => (
           <div
             key={i}
-            className="flex items-center gap-2 text-[9px] py-1 border-b border-border/10"
+            className="flex items-center gap-2 text-xs py-1 border-b border-border"
           >
             <span
-              className="w-4 h-4 rounded-full flex items-center justify-center text-[7px] font-bold text-white"
-              style={{ backgroundColor: i === 4 ? "#dc2626" : accent }}
+              className="w-4 h-4 rounded-control flex items-center justify-center text-[7px] font-semibold text-foreground"
+              style={{ backgroundColor: i === 4 ? "#B42318" : accent }}
             >
               {i + 1}
             </span>
             <span
               className={
-                i === 4 ? "font-bold text-foreground" : "text-muted-foreground"
+                i === 4 ? "font-semibold text-foreground" : "text-muted-foreground"
               }
             >
               {why}
@@ -1150,8 +1120,8 @@ const MfgRcaWorkspace = ({ accent }: MockProps) => (
           </div>
         ))}
       </div>
-      <div className="rounded-lg bg-muted/20 border border-border/20 p-2 text-[9px] space-y-1">
-        <p className="font-bold text-foreground">AI Suggestion</p>
+      <div className="rounded-control bg-secondary border border-border p-2 text-xs space-y-1">
+        <p className="font-semibold text-foreground">AI Suggestion</p>
         <p className="text-muted-foreground">
           Similar pattern found in NCR-0812, NCR-0799. Consider systemic CAPA
           for tool monitoring across Lines 2–3.
@@ -1192,7 +1162,7 @@ const MfgCapaTracker = ({ accent }: MockProps) => (
           accent={accent}
         />
       </div>
-      <p className="text-[10px] font-bold text-foreground">Active CAPAs</p>
+      <p className="text-xs font-semibold text-foreground">Active CAPAs</p>
       {[
         {
           id: "CAPA-221",
@@ -1216,13 +1186,13 @@ const MfgCapaTracker = ({ accent }: MockProps) => (
           pct: 30,
         },
       ].map((c, i) => (
-        <div key={i} className="p-2 rounded bg-muted/20 space-y-1">
-          <div className="flex items-center justify-between text-[9px]">
-            <span className="font-bold text-foreground">
+        <div key={i} className="p-2 rounded-chip bg-secondary space-y-1">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-foreground">
               {c.id}, {c.desc}
             </span>
           </div>
-          <div className="flex items-center gap-2 text-[8px] text-muted-foreground">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>{c.owner}</span>
             <span>Due: {c.due}</span>
             <div className="flex-1">
@@ -1275,7 +1245,7 @@ const HealthIntake = ({ accent }: MockProps) => (
           accent={accent}
         />
       </div>
-      <p className="text-[10px] font-bold text-foreground">
+      <p className="text-xs font-semibold text-foreground">
         Incoming Referrals
       </p>
       {[
@@ -1306,7 +1276,7 @@ const HealthIntake = ({ accent }: MockProps) => (
       ].map((r, i) => (
         <div
           key={i}
-          className="flex items-center gap-2 p-1.5 rounded bg-muted/20 text-[9px]"
+          className="flex items-center gap-2 p-1.5 rounded-chip bg-secondary text-xs"
         >
           <FileText className="w-3 h-3 text-muted-foreground" />
           <span className="font-medium text-foreground flex-1">
@@ -1316,7 +1286,7 @@ const HealthIntake = ({ accent }: MockProps) => (
           <div className="w-12">
             <MiniBar
               pct={r.complete}
-              accent={r.complete === 100 ? "#16a34a" : "#d97706"}
+              accent={r.complete === 100 ? "#0A7F59" : "#8A5A00"}
             />
           </div>
           <StatusBadge status={r.status} accent={accent} />
@@ -1334,8 +1304,8 @@ const HealthAuthTimeline = ({ accent }: MockProps) => (
     activeTab={1}
   >
     <div className="space-y-3">
-      <div className="rounded-lg border border-border/30 p-3">
-        <p className="text-[10px] font-bold text-foreground mb-2">
+      <div className="rounded-control border border-border p-3">
+        <p className="text-xs font-semibold text-foreground mb-2">
           Auth Request, J. Martinez (Cardiology)
         </p>
         <div className="space-y-2">
@@ -1355,12 +1325,12 @@ const HealthAuthTimeline = ({ accent }: MockProps) => (
             { step: "Payer review", time: "Mar 4, pending", done: false },
             { step: "Authorization decision", time: "Est. Mar 5", done: false },
           ].map((s, i) => (
-            <div key={i} className="flex items-center gap-2 text-[9px]">
+            <div key={i} className="flex items-center gap-2 text-xs">
               <div
                 className={`w-3 h-3 rounded-full flex items-center justify-center ${s.done ? "" : "border border-border"}`}
                 style={s.done ? { backgroundColor: accent } : undefined}
               >
-                {s.done && <CheckCircle className="w-2 h-2 text-white" />}
+                {s.done && <CheckCircle className="w-2 h-2 text-foreground" />}
               </div>
               <span
                 className={
@@ -1371,7 +1341,7 @@ const HealthAuthTimeline = ({ accent }: MockProps) => (
               >
                 {s.step}
               </span>
-              <span className="ml-auto text-[8px] text-muted-foreground">
+              <span className="ml-auto text-xs text-muted-foreground">
                 {s.time}
               </span>
             </div>
@@ -1420,7 +1390,7 @@ const HealthOpsMetrics = ({ accent }: MockProps) => (
           accent={accent}
         />
       </div>
-      <p className="text-[10px] font-bold text-foreground">
+      <p className="text-xs font-semibold text-foreground">
         Top Denial Reasons
       </p>
       {[
@@ -1430,7 +1400,7 @@ const HealthOpsMetrics = ({ accent }: MockProps) => (
         "Duplicate request",
         "Expired referral",
       ].map((reason, i) => (
-        <div key={i} className="flex items-center gap-2 text-[9px]">
+        <div key={i} className="flex items-center gap-2 text-xs">
           <span className="text-muted-foreground flex-[2]">{reason}</span>
           <MiniBar pct={[34, 22, 20, 14, 10][i]} accent={accent} />
           <span className="text-foreground font-medium w-8 text-right">

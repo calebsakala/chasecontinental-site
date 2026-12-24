@@ -1,15 +1,15 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, User } from "lucide-react";
-import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/imageUrl";
 import type { SanityImageSource } from "@sanity/image-url";
-import aiNetwork from "@/assets/ai-network.jpg";
 import { LOCAL_ARTICLES } from "@/content/localArticles";
+import PagePicture from "@/components/PagePicture";
+import aiNetwork from "@/assets/ai-network.jpg";
 
 interface Post {
   _id: string;
@@ -77,31 +77,22 @@ const BlogPage = () => {
 
       <main className="pt-16">
         {/* Hero */}
-        <section className="relative overflow-hidden py-28 px-6">
-          <div className="absolute inset-0">
-            <img
-              src={aiNetwork}
-              alt=""
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-foreground/90" />
-          </div>
+        <section className="relative overflow-hidden pt-28 pb-4 md:pt-36 px-6">
+          
           <div className="relative z-10 mx-auto max-w-4xl text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+            <div
             >
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 backdrop-blur-sm px-5 py-2 text-sm font-medium text-gold">
+              <span className="mb-4 inline-flex items-center gap-2 rounded-chip border border-border bg-secondary px-5 py-2 text-sm font-medium text-teal">
                 Insights & Updates
               </span>
-              <h1 className="mt-6 text-primary-foreground">Our Blog</h1>
-              <p className="mt-4 text-primary-foreground/60 text-lg max-w-xl mx-auto">
+              <h1 className="mt-6 text-foreground">Our Blog</h1>
+              <p className="mt-4 text-muted-foreground text-lg max-w-xl mx-auto">
                 Thoughts on AI automation, modern software, and the future of
                 work.
               </p>
-            </motion.div>
+            </div>
           </div>
+          <PagePicture src={aiNetwork} alt="" />
         </section>
 
         {/* Posts grid */}
@@ -112,14 +103,14 @@ const BlogPage = () => {
                 {[1, 2, 3].map((i) => (
                   <div
                     key={i}
-                    className="rounded-2xl border bg-card overflow-hidden animate-pulse"
+                    className="rounded-card border bg-card overflow-hidden"
                   >
                     <div className="h-52 bg-muted" />
                     <div className="p-7 space-y-3">
-                      <div className="h-3 bg-muted rounded w-2/3" />
-                      <div className="h-5 bg-muted rounded" />
-                      <div className="h-3 bg-muted rounded w-full" />
-                      <div className="h-3 bg-muted rounded w-4/5" />
+                      <div className="h-3 bg-muted rounded-chip w-2/3" />
+                      <div className="h-5 bg-muted rounded-chip" />
+                      <div className="h-3 bg-muted rounded-chip w-full" />
+                      <div className="h-3 bg-muted rounded-chip w-4/5" />
                     </div>
                   </div>
                 ))}
@@ -128,16 +119,16 @@ const BlogPage = () => {
               <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {posts.map((post, i) => (
                   <Reveal key={post._id} delay={i * 0.1}>
-                    <article className="group relative rounded-2xl border bg-card overflow-hidden transition-all duration-500 hover:shadow-2xl hover:border-gold/20 hover:-translate-y-1 h-full flex flex-col">
+                    <article className="group relative rounded-card border bg-card overflow-hidden transition-all duration-500 hover:border-border h-full flex flex-col">
                       <div className="h-52 overflow-hidden">
                         {post.mainImage ? (
                           <img
                             src={urlFor(post.mainImage).width(600).url()}
                             alt={post.title}
-                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            className="h-full w-full object-cover transition-transform duration-700"
                           />
                         ) : (
-                          <div className="h-full w-full bg-gradient-to-br from-primary/20 to-gold/10 flex items-center justify-center">
+                          <div className="h-full w-full bg-teal flex items-center justify-center">
                             <img
                               src="/static/images/chase-continental-header-logo.png"
                               alt=""
@@ -168,7 +159,7 @@ const BlogPage = () => {
                             </span>
                           )}
                         </div>
-                        <h3 className="text-lg mb-3 text-card-foreground line-clamp-2 group-hover:text-gold transition-colors font-heading">
+                        <h3 className="text-lg mb-3 text-card-foreground line-clamp-2 group-hover:text-teal transition-colors font-heading">
                           {post.title}
                         </h3>
                         {post.excerpt && (
@@ -176,9 +167,9 @@ const BlogPage = () => {
                             {post.excerpt}
                           </p>
                         )}
-                        <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-gold">
+                        <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-teal">
                           Read Article
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          <ArrowRight className="h-4 w-4 transition-transform" />
                         </div>
                       </div>
                       <Link

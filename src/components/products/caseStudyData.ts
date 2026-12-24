@@ -24,7 +24,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Logistics & Supply Chain",
     platformName: "Route Exception Control Tower",
     outcome: "Fewer failed deliveries and faster exception resolution",
-    accentColor: "hsl(210, 100%, 56%)",
+    accentColor: "#0A7F59",
     problem:
       "Route and order changes break downstream automations daily. Carrier updates arrive via EDI, email, and portal, each in different formats. Operations teams firefight exceptions manually, burning hours every shift on calls and spreadsheets. Downstream warehouse prep, customer notifications, and billing all lag behind.",
     fix: "A control tower that ingests live changes from carriers, WMS, and OMS. It detects exceptions automatically, classifies severity, and triggers deterministic resolution workflows. AI suggests next-best actions and drafts carrier/customer comms, but approvals and execution follow rule-based paths with full audit trails.",
@@ -77,7 +77,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "BPO / Shared Operations",
     platformName: "Casework Orchestrator",
     outcome: "Shorter cycle times and more work right first time",
-    accentColor: "hsl(270, 80%, 56%)",
+    accentColor: "#0A7F59",
     problem:
       "High-volume requests arrive via email, portal, and phone, then get stuck across spreadsheets, ticketing systems, and shared inboxes. Quality drifts as teams apply inconsistent standards. SLA breaches increase during volume spikes, and clients lose visibility into case status.",
     fix: "Structured intake → AI-assisted triage → deterministic task routing → QA workflow. Incoming requests are classified and routed based on complexity, skill match, and SLA tier. AI drafts responses for review; deterministic checklists enforce quality standards. Full audit trail from intake to close.",
@@ -130,7 +130,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "E-commerce Operations",
     platformName: "Order Integrity Suite",
     outcome: "Fewer preventable refunds and lower support volume",
-    accentColor: "hsl(24, 95%, 53%)",
+    accentColor: "#0A7F59",
     problem:
       "Inventory mismatches between storefront, WMS, and carriers cause oversells and shipment gaps. Customers discover problems before support does. Refunds and chargebacks spike, and support teams waste hours on preventable issues.",
     fix: "Cross-system reconciliation engine that continuously compares storefront, WMS, carrier, and payment data. AI flags anomaly clusters and predicts at-risk orders. Deterministic workflows trigger holds, customer updates, or re-ship actions based on configurable rules.",
@@ -183,7 +183,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Field Operations",
     platformName: "Dispatch & Parts Optimizer",
     outcome: "More first-time fixes and fewer missed visits",
-    accentColor: "hsl(145, 63%, 42%)",
+    accentColor: "#0A7F59",
     problem:
       "Missed appointments and repeat visits due to poor dispatching and parts readiness. Schedulers juggle technician skills, travel windows, SLA tiers, and parts availability across disconnected systems.",
     fix: "AI recommends optimal schedules and predicts parts needs based on job type, equipment history, and failure patterns. Deterministic rules enforce constraints, skills, certifications, travel windows, SLA tiers. Job packets auto-generate with steps, parts, and safety checklists.",
@@ -236,7 +236,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Manufacturing / Quality Ops",
     platformName: "NCR & CAPA Automation System",
     outcome: "Faster CAPA closure and fewer repeat defects",
-    accentColor: "hsl(35, 95%, 50%)",
+    accentColor: "#0A7F59",
     problem:
       "Nonconformance handling is slow and paper-heavy. CAPAs get lost in email chains. Recurring defects persist because root cause analysis is inconsistent and corrective actions aren't tracked to verification.",
     fix: "Structured workflows for NCR → containment → root cause analysis → CAPA with AI-assisted root cause suggestions and document drafting. Deterministic gates and approvals enforce process discipline. Evidence attachments and verification steps create audit-ready records.",
@@ -289,7 +289,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Healthcare Provider Ops",
     platformName: "Referral & Auth Workflow Hub",
     outcome: "Faster turnaround and less documentation rework",
-    accentColor: "hsl(205, 78%, 50%)",
+    accentColor: "#0A7F59",
     problem:
       "Referrals and prior authorization processes are fragmented across fax, portal, and EHR. Delays cause patient leakage and frustration. Missing documents trigger denials.",
     fix: "Central hub that tracks each referral and prior auth request end-to-end. AI extracts data from incoming documents and drafts payer submissions. Deterministic checklists ensure completeness. Compliance logging enforces correctness.",

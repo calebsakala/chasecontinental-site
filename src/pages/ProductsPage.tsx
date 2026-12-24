@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CaseStudyCard from "@/components/products/CaseStudyCard";
 import CaseStudyModal from "@/components/products/CaseStudyModal";
 import { CASE_STUDIES } from "@/components/products/caseStudyData";
-
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const FEATURED_PRODUCTS = [
   {
@@ -58,10 +56,10 @@ const ProductsPage = () => {
       <main className="pt-20 sm:pt-24 pb-16 sm:pb-20">
         {/* Header */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-10 sm:mb-16 text-center">
-          <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-3 sm:mb-4">
+          <p className="text-xs sm:text-xs font-semibold text-muted-foreground mb-3 sm:mb-4">
             What we build
           </p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-foreground leading-[1.1] mb-4 sm:mb-5">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold font-heading text-foreground leading-[1.1] mb-4 sm:mb-5">
             Built for the messy reality
             <br className="hidden md:block" /> of operations.
           </h1>
@@ -78,12 +76,12 @@ const ProductsPage = () => {
             {FEATURED_PRODUCTS.map((product) => (
               <article
                 key={product.id}
-                className="rounded-2xl sm:rounded-3xl border border-border/60 bg-card p-6 sm:p-8 shadow-sm"
+                className="rounded-card sm:rounded-window border border-border bg-card p-6 sm:p-8"
               >
-                <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-2">
+                <p className="text-xs sm:text-xs font-semibold text-muted-foreground mb-2">
                   {product.label}
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-bold font-heading text-foreground mb-3">
+                <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-foreground mb-3">
                   {product.name}
                 </h2>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
@@ -91,7 +89,7 @@ const ProductsPage = () => {
                 </p>
                 <button
                   onClick={() => window.open(product.href, "_blank")}
-                  className="rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold px-6 h-10 text-sm transition-colors"
+                  className="rounded-control bg-foreground text-primary-foreground hover:bg-foreground/90 font-semibold px-6 h-10 text-sm transition-colors"
                 >
                   {product.ctaLabel}
                 </button>
@@ -103,7 +101,7 @@ const ProductsPage = () => {
         {/* Card Grid */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20">
           <div className="text-center mb-6 sm:mb-8">
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-xs sm:text-xs font-semibold text-muted-foreground">
               Example Systems
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
@@ -115,7 +113,6 @@ const ProductsPage = () => {
               <CaseStudyCard
                 key={study.id}
                 study={study}
-                index={i}
                 onClick={() => setActiveStudy(i)}
               />
             ))}
@@ -124,8 +121,8 @@ const ProductsPage = () => {
 
         {/* Footer CTA */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <div className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-card border border-border/50 shadow-sm">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-heading text-foreground mb-2 sm:mb-3">
+          <div className="p-6 sm:p-10 rounded-card sm:rounded-window bg-card border border-border">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold font-heading text-foreground mb-2 sm:mb-3">
               Need a product walkthrough for your team?
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground mb-5 sm:mb-6 max-w-lg mx-auto">
@@ -134,19 +131,19 @@ const ProductsPage = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
-                onClick={() => window.open(BOOK_CALL_URL, "_blank")}
-                className="w-full sm:w-auto rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold px-8 h-11 text-sm transition-colors"
+                onClick={() => window.open(BOOK_PATH, "_blank")}
+                className="w-full sm:w-auto rounded-control bg-foreground text-primary-foreground hover:bg-foreground/90 font-semibold px-8 h-11 text-sm transition-colors"
               >
                 Request Product Demo
               </button>
               <button
                 onClick={() => window.location.assign("/resources")}
-                className="w-full sm:w-auto rounded-full border border-border hover:bg-accent font-semibold px-8 h-11 text-sm text-foreground transition-colors"
+                className="w-full sm:w-auto rounded-control border border-border hover:bg-accent font-semibold px-8 h-11 text-sm text-foreground transition-colors"
               >
                 Explore Product Resources
               </button>
             </div>
-            <p className="text-[10px] sm:text-xs text-muted-foreground mt-5 sm:mt-6">
+            <p className="text-xs sm:text-xs text-muted-foreground mt-5 sm:mt-6">
               Product previews are tailored to your operating model and rollout
               constraints.
             </p>
@@ -156,7 +153,7 @@ const ProductsPage = () => {
 
       <Footer />
 
-      <AnimatePresence>
+      <>
         {activeStudy !== null && (
           <CaseStudyModal
             study={CASE_STUDIES[activeStudy]}
@@ -169,7 +166,7 @@ const ProductsPage = () => {
             hasNext={activeStudy < CASE_STUDIES.length - 1}
           />
         )}
-      </AnimatePresence>
+      </>
     </>
   );
 };

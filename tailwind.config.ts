@@ -22,21 +22,14 @@ export default {
       fontFamily: {
         sans: [
           "var(--font-sans)",
-          "Inter",
-          "ui-sans-serif",
-          "system-ui",
-          "sans-serif",
         ],
         heading: [
           "var(--font-heading)",
-          "Plus Jakarta Sans",
-          "Inter",
-          "ui-sans-serif",
-          "sans-serif",
         ],
       },
       colors: {
         border: "hsl(var(--border))",
+        stone: { DEFAULT: "hsl(var(--stone))" },
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
@@ -97,6 +90,10 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        chip: "8px",
+        control: "10px",
+        card: "16px",
+        window: "22px",
       },
       keyframes: {
         "accordion-down": {

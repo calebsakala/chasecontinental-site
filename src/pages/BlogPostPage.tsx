@@ -13,8 +13,7 @@ import { Button } from "@/components/ui/button";
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/imageUrl";
 import { getLocalArticle } from "@/content/localArticles";
-
-const BOOK_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
+import { BOOK_PATH } from "@/lib/bookings";
 
 const POST_QUERY = `*[_type == "post" && slug.current == $slug][0] {
   title,
@@ -46,7 +45,7 @@ const portableTextComponents: PortableTextComponents = {
       <h4 className="text-base font-semibold mt-6 mb-2">{children}</h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-gold pl-5 my-6 italic text-muted-foreground">
+      <blockquote className="border-l-4 border-border pl-5 my-6 italic text-muted-foreground">
         {children}
       </blockquote>
     ),
@@ -77,7 +76,7 @@ const portableTextComponents: PortableTextComponents = {
         href={typeof value?.href === "string" ? value.href : undefined}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-gold hover:underline"
+        className="text-teal hover:underline"
       >
         {children}
       </a>
@@ -85,7 +84,7 @@ const portableTextComponents: PortableTextComponents = {
   },
   types: {
     image: ({ value }) => (
-      <div className="my-8 rounded-2xl overflow-hidden border">
+      <div className="my-8 rounded-card overflow-hidden border">
         <img
           src={urlFor(value as SanityImageSource)
             .width(800)
@@ -150,12 +149,12 @@ const BlogPostPage = () => {
         <Header />
         <main className="pt-16">
           <div className="mx-auto max-w-3xl px-6 py-32">
-            <div className="animate-pulse space-y-4">
-              <div className="h-4 bg-muted rounded w-1/4" />
-              <div className="h-8 bg-muted rounded w-3/4" />
-              <div className="h-64 bg-muted rounded-2xl" />
-              <div className="h-4 bg-muted rounded w-full" />
-              <div className="h-4 bg-muted rounded w-5/6" />
+            <div className="space-y-4">
+              <div className="h-4 bg-muted rounded-chip w-1/4" />
+              <div className="h-8 bg-muted rounded-chip w-3/4" />
+              <div className="h-64 bg-muted rounded-card" />
+              <div className="h-4 bg-muted rounded-chip w-full" />
+              <div className="h-4 bg-muted rounded-chip w-5/6" />
             </div>
           </div>
         </main>
@@ -193,7 +192,7 @@ const BlogPostPage = () => {
           {/* Meta */}
           <div className="flex items-center gap-3 mb-6">
             {post.publishedAt && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1 rounded-chip bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
                 <Calendar className="h-3 w-3" />
                 {new Date(post.publishedAt).toLocaleDateString("en-US", {
                   month: "long",
@@ -203,7 +202,7 @@ const BlogPostPage = () => {
               </span>
             )}
             {post.authorName && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1 rounded-chip bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
                 <User className="h-3 w-3" />
                 {post.authorName}
               </span>
@@ -211,11 +210,11 @@ const BlogPostPage = () => {
           </div>
 
           {/* Title */}
-          <h1 className="mb-8 text-gold">{post.title}</h1>
+          <h1 className="mb-8 text-teal">{post.title}</h1>
 
           {/* Featured image */}
           {post.mainImage && (
-            <div className="mb-10 rounded-2xl border overflow-hidden">
+            <div className="mb-10 rounded-card border overflow-hidden">
               <img
                 src={urlFor(post.mainImage)
                   .width(800)
@@ -240,21 +239,21 @@ const BlogPostPage = () => {
         </article>
 
         {/* CTA */}
-        <section className="bg-gradient-to-b from-primary/5 to-gold/5 py-12 md:py-20 px-6">
+        <section className="bg-stone py-12 md:py-20 px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="mb-4 text-foreground">
               Want this in your business?
             </h2>
             <p className="mb-8 text-muted-foreground">
-              If you want AI automation that actually works day-to-day, let's
-              talk.
+              Tell us where the work slows down, and we will show you what we
+              would automate first.
             </p>
             <Button
               size="lg"
-              className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 hover-border-swipe"
-              onClick={() => window.open(BOOK_CALL_URL, "_blank")}
+              className="rounded-control hover-border-swipe"
+              onClick={() => window.open(BOOK_PATH, "_blank")}
             >
-              Start a Pilot
+              Book a meeting
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </div>

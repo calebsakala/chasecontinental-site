@@ -18,7 +18,7 @@ const NotFound = () => {
         title="This page isn't here."
         message={
           <p>
-            <span className="break-all font-medium text-white">{location.pathname}</span> doesn't
+            <span className="break-all font-medium text-foreground">{location.pathname}</span> doesn't
             exist or has moved. Everything else is still running.
           </p>
         }

@@ -6,29 +6,13 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  Download,
-  Loader2,
-  CheckCircle2,
-  ChevronDown,
-  ListChecks,
-  GitBranch,
-  BarChart3,
-  FileText,
-  Plus,
-  Trash2,
-  Zap,
-  Pencil,
-} from "lucide-react";
+import { ArrowRight, Download, Loader2, CheckCircle2, ChevronDown, ListChecks, GitBranch, BarChart3, FileText, Plus, Trash2, Pencil } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -54,11 +38,12 @@ import type { Database, Json } from "@/integrations/supabase/types";
 import { queueResourceEmail } from "@/lib/resourceEmail";
 import { toast } from "sonner";
 
+import { BOOK_PATH } from "@/lib/bookings";
+import PagePicture from "@/components/PagePicture";
 import heroImage from "@/assets/blueprint-hero.jpg";
 
 const ASSET_KEY = "deterministic-blueprint";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 
 type Lm07EventInsert = Database["public"]["Tables"]["lm07_events"]["Insert"];
 type Lm07LeadInsert = Database["public"]["Tables"]["lm07_leads"]["Insert"];
@@ -491,64 +476,42 @@ const DeterministicBlueprint = () => {
       <Header />
 
       {/* ════════ HERO ════════ */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={heroImage}
-            alt="Blueprint workflow dashboard"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[hsl(270,40%,12%)]/70 via-[hsl(270,40%,12%)]/50 to-background/95" />
-        </div>
+      <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
+        
 
-        <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-[hsl(270,60%,50%)]/10 blur-[80px] animate-pulse" />
-        <div
-          className="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-[hsl(200,100%,50%)]/10 blur-[60px] animate-pulse"
-          style={{ animationDelay: "1s" }}
-        />
+        
+        
 
-        <div className="relative z-10 mx-auto max-w-4xl text-center px-6 pt-24">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-block mb-6 rounded-full border border-[hsl(45,80%,55%)]/40 bg-[hsl(270,60%,30%)]/60 px-5 py-2 text-xs font-bold uppercase tracking-widest text-[hsl(45,80%,65%)]"
+        <div className="relative z-10 mx-auto max-w-4xl text-center px-6">
+          <span
+            className="inline-block mb-6 rounded-chip border border-border bg-secondary px-5 py-2 text-xs font-semibold text-muted-foreground"
           >
             Free Template
-          </motion.span>
+          </span>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading leading-tight mb-6 text-white"
+          <h1
+            className="text-4xl sm:text-5xl md:text-6xl font-semibold font-heading leading-tight mb-6 text-foreground"
           >
             Turn messy work into a{" "}
-            <span className="bg-gradient-to-r from-[hsl(270,80%,70%)] to-[hsl(200,100%,60%)] bg-clip-text text-transparent">
+            <span className="text-teal">
               repeatable workflow.
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8"
+          <p
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8"
           >
             Build your workflow right here, then download a blank template and
             a populated blueprint with your data.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+          <div
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Button
               size="lg"
               onClick={scrollToBuilder}
-              className="bg-gradient-to-r from-[hsl(270,70%,55%)] to-[hsl(200,100%,50%)] hover:from-[hsl(270,70%,45%)] hover:to-[hsl(200,100%,40%)] text-white font-bold px-10 py-6 text-lg rounded-xl shadow-lg shadow-[hsl(270,70%,55%)]/25 transition-all hover:scale-105"
+              className="font-semibold rounded-control"
             >
               Start building <Pencil className="ml-2 h-5 w-5" />
             </Button>
@@ -556,65 +519,47 @@ const DeterministicBlueprint = () => {
               size="lg"
               variant="outline"
               onClick={scrollToOptIn}
-              className="bg-white/95 text-[hsl(270,35%,18%)] border-white/80 hover:bg-white hover:text-[hsl(270,35%,18%)] hover:border-white backdrop-blur-sm px-8 py-6 text-lg font-semibold rounded-xl shadow-lg shadow-black/15"
+              className="rounded-control"
             >
               Get blank template <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-          </motion.div>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="text-sm text-white/50 mt-4"
+          <p
+            className="text-sm text-muted-foreground mt-4"
           >
             Instant access. No credit card.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            className="mt-16"
-          >
-            <ChevronDown className="mx-auto h-6 w-6 text-white/30 animate-bounce" />
-          </motion.div>
+          </p>
         </div>
+        <PagePicture src={heroImage} alt="" />
       </section>
 
       {/* ════════ WHAT'S INCLUDED ════════ */}
       <section className="py-14 md:py-24 px-6">
         <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-16"
           >
-            <span className="inline-block mb-4 rounded-full border border-[hsl(270,60%,50%)]/20 bg-[hsl(270,60%,50%)]/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[hsl(270,60%,50%)]">
+            <span className="inline-block mb-4 rounded-chip border border-border bg-secondary px-4 py-1.5 text-xs font-semibold text-muted-foreground">
               What's Inside
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-heading">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading">
               Everything you need to make automation{" "}
-              <span className="text-[hsl(270,60%,50%)]">predictable</span>
+              <span className="text-teal">predictable</span>
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {includedItems.map((item, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
               >
-                <Card className="h-full border-border/50 bg-card/80 backdrop-blur-sm hover:border-[hsl(270,60%,50%)]/30 transition-all hover:shadow-lg hover:shadow-[hsl(270,60%,50%)]/5">
+                <Card className="h-full border-border bg-card hover:border-border transition-all">
                   <CardContent className="p-8">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[hsl(270,60%,50%)]/15 to-[hsl(200,100%,50%)]/10 flex items-center justify-center mb-5">
-                      <item.icon className="h-7 w-7 text-[hsl(270,60%,50%)]" />
+                    <div className="w-14 h-14 rounded-card bg-secondary flex items-center justify-center mb-5">
+                      <item.icon className="h-7 w-7 text-teal" />
                     </div>
-                    <h3 className="text-lg font-bold font-heading mb-2">
+                    <h3 className="text-lg font-semibold font-heading mb-2">
                       {item.title}
                     </h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">
@@ -622,7 +567,7 @@ const DeterministicBlueprint = () => {
                     </p>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -631,34 +576,31 @@ const DeterministicBlueprint = () => {
       {/* ════════ INTERACTIVE WORKFLOW BUILDER ════════ */}
       <section
         id="workflow-builder"
-        className="py-14 md:py-24 px-6 bg-gradient-to-b from-background via-[hsl(270,20%,96%)] to-background"
+        className="py-14 md:py-24 px-6 bg-stone"
       >
         <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="text-center mb-12"
           >
-            <span className="inline-block mb-4 rounded-full border border-[hsl(200,100%,50%)]/20 bg-[hsl(200,100%,50%)]/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[hsl(200,100%,50%)]">
+            <span className="inline-block mb-4 rounded-chip border border-border bg-secondary px-4 py-1.5 text-xs font-semibold text-muted-foreground">
               Interactive Builder
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-heading">
+            <h2 className="text-3xl md:text-4xl font-semibold font-heading">
               Build your workflow{" "}
-              <span className="text-[hsl(200,100%,50%)]">right here</span>
+              <span className="text-teal">right here</span>
             </h2>
             <p className="text-muted-foreground mt-3 max-w-lg mx-auto">
               Fill in your workflow details below. When you download, you'll get
               a blank template <strong>plus</strong> a version populated with
               your data.
             </p>
-          </motion.div>
+          </div>
 
           <div className="space-y-10">
             {/* Workflow Name */}
-            <Card className="border-border/50 bg-card shadow-lg">
+            <Card className="border-border bg-card">
               <CardContent className="p-6 md:p-8">
-                <Label className="text-base font-bold mb-3 block">
+                <Label className="text-base font-semibold mb-3 block">
                   Workflow Name
                 </Label>
                 <Input
@@ -671,28 +613,26 @@ const DeterministicBlueprint = () => {
             </Card>
 
             {/* Section 1: Steps */}
-            <Card className="border-border/50 bg-card shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-[hsl(270,60%,50%)] to-[hsl(270,40%,40%)] px-6 md:px-8 py-4">
-                <h3 className="text-white font-bold flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-sm font-bold">
+            <Card className="border-border bg-card overflow-hidden">
+              <div className="bg-secondary px-6 md:px-8 py-4">
+                <h3 className="text-foreground font-semibold flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-control bg-secondary flex items-center justify-center text-sm font-semibold">
                     1
                   </span>
                   Define Your Workflow Steps
                 </h3>
-                <p className="text-white/70 text-sm mt-1">
+                <p className="text-muted-foreground text-sm mt-1">
                   List each step, who does it and what tool is used.
                 </p>
               </div>
               <CardContent className="p-6 md:p-8 space-y-4">
                 {steps.map((step, i) => (
-                  <motion.div
+                  <div
                     key={step.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
                     className="flex flex-col gap-3 md:grid md:grid-cols-12 md:items-start"
                   >
                     <div className="col-span-1 flex items-center justify-center h-10">
-                      <span className="text-sm font-bold text-muted-foreground">
+                      <span className="text-sm font-semibold text-muted-foreground">
                         {i + 1}
                       </span>
                     </div>
@@ -734,7 +674,7 @@ const DeterministicBlueprint = () => {
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
                 <Button variant="outline" onClick={addStep} className="mt-2">
                   <Plus className="mr-2 h-4 w-4" /> Add step
@@ -743,24 +683,22 @@ const DeterministicBlueprint = () => {
             </Card>
 
             {/* Section 2: Exceptions */}
-            <Card className="border-border/50 bg-card shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-[hsl(200,100%,40%)] to-[hsl(200,80%,35%)] px-6 md:px-8 py-4">
-                <h3 className="text-white font-bold flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-sm font-bold">
+            <Card className="border-border bg-card overflow-hidden">
+              <div className="bg-secondary px-6 md:px-8 py-4">
+                <h3 className="text-foreground font-semibold flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-control bg-secondary flex items-center justify-center text-sm font-semibold">
                     2
                   </span>
                   Map Exceptions &amp; Approvals
                 </h3>
-                <p className="text-white/70 text-sm mt-1">
+                <p className="text-muted-foreground text-sm mt-1">
                   What can go wrong? How should it be handled?
                 </p>
               </div>
               <CardContent className="p-6 md:p-8 space-y-4">
                 {exceptions.map((exc, i) => (
-                  <motion.div
+                  <div
                     key={exc.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
                     className="flex flex-col gap-3 md:grid md:grid-cols-12 md:items-start"
                   >
                     <div className="col-span-3">
@@ -820,7 +758,7 @@ const DeterministicBlueprint = () => {
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
                 <Button
                   variant="outline"
@@ -833,24 +771,22 @@ const DeterministicBlueprint = () => {
             </Card>
 
             {/* Section 3: Metrics */}
-            <Card className="border-border/50 bg-card shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-[hsl(45,80%,45%)] to-[hsl(35,80%,40%)] px-6 md:px-8 py-4">
-                <h3 className="text-white font-bold flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-sm font-bold">
+            <Card className="border-border bg-card overflow-hidden">
+              <div className="bg-secondary px-6 md:px-8 py-4">
+                <h3 className="text-foreground font-semibold flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-control bg-secondary flex items-center justify-center text-sm font-semibold">
                     3
                   </span>
                   Measurement Checklist
                 </h3>
-                <p className="text-white/70 text-sm mt-1">
+                <p className="text-muted-foreground text-sm mt-1">
                   How will you know this workflow is working?
                 </p>
               </div>
               <CardContent className="p-6 md:p-8 space-y-4">
                 {metrics.map((m) => (
-                  <motion.div
+                  <div
                     key={m.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
                     className="flex flex-col gap-3 md:grid md:grid-cols-12 md:items-start"
                   >
                     <div className="col-span-3">
@@ -900,7 +836,7 @@ const DeterministicBlueprint = () => {
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
                 <Button variant="outline" onClick={addMetric} className="mt-2">
                   <Plus className="mr-2 h-4 w-4" /> Add metric
@@ -909,16 +845,13 @@ const DeterministicBlueprint = () => {
             </Card>
 
             {/* Generate CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <div
               className="text-center pt-6"
             >
               <Button
                 size="lg"
                 onClick={scrollToOptIn}
-                className="bg-gradient-to-r from-[hsl(270,70%,55%)] to-[hsl(200,100%,50%)] hover:from-[hsl(270,70%,45%)] hover:to-[hsl(200,100%,40%)] text-white font-bold px-12 py-6 text-lg rounded-xl shadow-lg shadow-[hsl(270,70%,55%)]/25 transition-all hover:scale-105"
+                className="font-semibold rounded-control"
               >
                 {hasBuilderData() ? (
                   <>
@@ -935,7 +868,7 @@ const DeterministicBlueprint = () => {
                   ? "You'll get a blank template + a version populated with your data above."
                   : "Fill in the builder above to also get a populated version, or download the blank template now."}
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -943,11 +876,11 @@ const DeterministicBlueprint = () => {
       {/* ════════ FAQ ════════ */}
       <section className="py-10 md:py-16 px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl md:text-3xl font-bold font-heading mb-3">
+          <h2 className="text-2xl md:text-3xl font-semibold font-heading mb-3">
             Ready to run this as an operating layer?
           </h2>
           <p className="text-muted-foreground mb-6">
-            Explore Chase Agents first, then book a scoping call if you want
+            Explore Chase Agents first, then book a meeting if you want
             workflow-level implementation support.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -956,31 +889,28 @@ const DeterministicBlueprint = () => {
             </Button>
             <Button
               variant="outline"
-              onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+              onClick={() => window.open(BOOK_PATH, "_blank")}
             >
-              Book a scoping call
+              Book a meeting
             </Button>
           </div>
         </div>
       </section>
 
-      <section className="py-14 md:py-24 px-6 bg-card/50">
+      <section className="py-14 md:py-24 px-6 bg-stone">
         <div className="mx-auto max-w-3xl">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl font-bold font-heading text-center mb-12"
+          <h2
+            className="text-3xl font-semibold font-heading text-center mb-12"
           >
             Frequently Asked Questions
-          </motion.h2>
+          </h2>
 
           <Accordion type="single" collapsible className="space-y-3">
             {faqItems.map((item, i) => (
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="border border-border/50 rounded-xl px-6 bg-card shadow-sm"
+                className="border border-border rounded-card px-6 bg-card"
               >
                 <AccordionTrigger className="text-left font-semibold hover:no-underline text-foreground">
                   {item.q}
@@ -997,13 +927,13 @@ const DeterministicBlueprint = () => {
       <Footer />
 
       {/* ════════ LEAD CAPTURE MODAL ════════ */}
-      <AnimatePresence>
+      <>
         {showModal && (
           <Dialog open={showModal} onOpenChange={setShowModal}>
-            <DialogContent className="sm:max-w-md border-border/50 bg-card">
+            <DialogContent className="sm:max-w-md border-border bg-card">
               <DialogHeader>
                 <DialogTitle className="text-xl font-heading flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-[hsl(270,60%,50%)]" />
+                  <FileText className="h-5 w-5 text-teal" />
                   {hasBuilderData()
                     ? "Generate Your Blueprint"
                     : "Get the Blueprint"}
@@ -1092,8 +1022,8 @@ const DeterministicBlueprint = () => {
                 </div>
 
                 {hasBuilderData() && (
-                  <div className="rounded-lg bg-[hsl(270,60%,50%)]/5 border border-[hsl(270,60%,50%)]/20 p-3">
-                    <div className="flex items-center gap-2 text-sm font-medium text-[hsl(270,60%,50%)]">
+                  <div className="rounded-control bg-secondary border border-border p-3">
+                    <div className="flex items-center gap-2 text-sm font-medium text-teal">
                       <CheckCircle2 className="h-4 w-4" />
                       Your workflow data will be included
                     </div>
@@ -1110,7 +1040,7 @@ const DeterministicBlueprint = () => {
                 <Button
                   onClick={handleGeneratePdf}
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[hsl(270,70%,55%)] to-[hsl(200,100%,50%)] hover:from-[hsl(270,70%,45%)] hover:to-[hsl(200,100%,40%)] text-white font-bold py-5 rounded-xl"
+                  className="w-full font-semibold rounded-control"
                 >
                   {loading ? (
                     <>
@@ -1130,7 +1060,7 @@ const DeterministicBlueprint = () => {
             </DialogContent>
           </Dialog>
         )}
-      </AnimatePresence>
+      </>
     </div>
   );
 };

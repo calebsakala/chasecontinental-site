@@ -1,54 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import {
-  Calculator,
-  TrendingUp,
-  Clock,
-  DollarSign,
-  Target,
-  ChevronDown,
-  Download,
-  ArrowRight,
-  Sparkles,
-  BarChart3,
-  Building2,
-  Users,
-  Zap,
-  Shield,
-  CheckCircle2,
-  X,
-  Mail,
-  Factory,
-  ShoppingCart,
-  Stethoscope,
-  Truck,
-  Briefcase,
-  Landmark,
-  Server,
-  Leaf,
-  Scale,
-  HardHat,
-  Headphones,
-  Package,
-} from "lucide-react";
-import {
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
-  PieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Legend,
-  Area,
-  AreaChart,
-} from "recharts";
+import { Calculator, TrendingUp, Clock, DollarSign, Target, Download, ArrowRight, Sparkles, BarChart3, Building2, Users, Zap, Shield, CheckCircle2, Mail, Factory, ShoppingCart, Stethoscope, Truck, Landmark, Server, Leaf, Scale, HardHat, Headphones, Package } from "lucide-react";
+import { PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Area, AreaChart } from "recharts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -72,11 +25,12 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { queueResourceEmail } from "@/lib/resourceEmail";
+import { BOOK_PATH } from "@/lib/bookings";
+import PagePicture from "@/components/PagePicture";
 import heroImage from "@/assets/roi-hero-financial.jpg";
 
 const ASSET_KEY = "ai-roi-calculator";
 const CHASE_AGENTS_URL = "https://chaseagents.com";
-const BOOK_SCOPING_CALL_URL = "https://calendar.app.google/8oZYnnuHcaiH64Ky8";
 
 const ROLE_OPTIONS = [
   "C-Suite (CEO, COO, CTO, CIO)",
@@ -125,73 +79,73 @@ const SECTORS = [
     id: "healthcare",
     name: "Healthcare & Life Sciences",
     icon: Stethoscope,
-    color: "from-emerald-500 to-teal-500",
+    color: "bg-secondary",
   },
   {
     id: "financial_services",
     name: "Financial Operations & Banking",
     icon: Landmark,
-    color: "from-blue-500 to-indigo-500",
+    color: "bg-secondary",
   },
   {
     id: "manufacturing",
     name: "Manufacturing & Industrial",
     icon: Factory,
-    color: "from-orange-500 to-amber-500",
+    color: "bg-secondary",
   },
   {
     id: "retail",
     name: "Retail & E-commerce",
     icon: ShoppingCart,
-    color: "from-pink-500 to-rose-500",
+    color: "bg-secondary",
   },
   {
     id: "logistics",
     name: "Logistics & Supply Chain",
     icon: Truck,
-    color: "from-cyan-500 to-blue-500",
+    color: "bg-secondary",
   },
   {
     id: "technology",
     name: "Technology & SaaS",
     icon: Server,
-    color: "from-violet-500 to-purple-500",
+    color: "bg-secondary",
   },
   {
     id: "bpo",
     name: "BPO & Shared Operations",
     icon: Headphones,
-    color: "from-fuchsia-500 to-pink-500",
+    color: "bg-secondary",
   },
   {
     id: "legal",
     name: "Legal & Professional Operations",
     icon: Scale,
-    color: "from-slate-500 to-gray-600",
+    color: "bg-secondary",
   },
   {
     id: "insurance",
     name: "Insurance",
     icon: Shield,
-    color: "from-green-500 to-emerald-500",
+    color: "bg-secondary",
   },
   {
     id: "energy",
     name: "Energy & Utilities",
     icon: Leaf,
-    color: "from-lime-500 to-green-500",
+    color: "bg-secondary",
   },
   {
     id: "construction",
     name: "Construction & Real Estate",
     icon: HardHat,
-    color: "from-amber-500 to-yellow-500",
+    color: "bg-secondary",
   },
   {
     id: "cpg",
     name: "CPG & Distribution",
     icon: Package,
-    color: "from-red-500 to-orange-500",
+    color: "bg-secondary",
   },
 ];
 
@@ -452,7 +406,7 @@ function calculateROI(inputs: CalculationInputs): CalculationResults {
     {
       name: "Quality & error reduction",
       value: Math.round(errorSavings),
-      color: "hsl(160, 85%, 45%)",
+      color: "#0A7F59",
     },
   ];
 
@@ -745,71 +699,51 @@ const AiRoiCalculator = () => {
         <Header />
 
         {/* Hero Section - Full Bleed */}
-        <section className="relative min-h-[70vh] flex items-center overflow-hidden">
+        <section className="relative overflow-hidden pt-28 pb-4 md:pt-36">
           {/* Background Image with Overlay */}
-          <div className="absolute inset-0">
-            <img
-              src={heroImage}
-              alt="Financial growth visualization"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/40 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
-          </div>
+          
 
           {/* Content */}
-          <div className="container mx-auto px-4 relative z-10 py-32">
-            <div className="max-w-3xl rounded-2xl backdrop-blur-md bg-background/40 p-8">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="max-w-3xl">
               {/* Trust Badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+              <div
                 className="mb-6"
               >
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">
-                  <Sparkles className="w-4 h-4 text-primary" />
-                  <span className="text-sm font-medium text-primary">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-chip bg-secondary border border-border">
+                  <Sparkles className="w-4 h-4 text-foreground" />
+                  <span className="text-sm font-medium text-foreground">
                     Informed by Deloitte • Forrester • McKinsey • MIT research
                   </span>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Headline */}
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight"
+              <h1
+                className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 leading-tight"
               >
-                Calculate Your
-                <span className="block bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent">
-                  AI Automation ROI
+                Work out your
+                <span className="block text-teal">
+                  AI automation ROI
                 </span>
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
+              <p
                 className="text-xl text-muted-foreground mb-8 max-w-2xl"
               >
-                Get enterprise-grade projections based on your sector, revenue,
-                and team size. Powered by research from the world's leading
-                research firms.
-              </motion.p>
+                Pick your sector, revenue and team size, and see what automation
+                could save you. These are estimates, not a guarantee.
+              </p>
 
               {/* Quick Stats */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
+              <div
                 className="flex flex-wrap gap-6"
               >
                 {[
                   { value: "12+", label: "Sectors" },
                 ].map((stat, i) => (
                   <div key={i} className="text-center">
-                    <div className="text-3xl font-bold text-foreground">
+                    <div className="text-3xl font-semibold text-foreground">
                       {stat.value}
                     </div>
                     <div className="text-sm text-muted-foreground">
@@ -817,26 +751,24 @@ const AiRoiCalculator = () => {
                     </div>
                   </div>
                 ))}
-              </motion.div>
+              </div>
             </div>
           </div>
+          <PagePicture src={heroImage} alt="" />
         </section>
 
         {/* Calculator Section */}
-        <section className="py-16 -mt-20 relative z-20">
+        <section className="pb-16">
           <div className="container mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
+            <div
               className="max-w-6xl mx-auto"
             >
               {/* Calculator Card */}
-              <Card className="bg-card/95 backdrop-blur-xl border-border/50 shadow-2xl">
-                <CardHeader className="border-b border-border/50 pb-6">
+              <Card className="bg-card border-border">
+                <CardHeader className="border-b border-border pb-6">
                   <div className="flex items-center gap-4">
-                    <div className="p-3 rounded-2xl bg-primary/10">
-                      <Calculator className="w-7 h-7 text-primary" />
+                    <div className="p-3 rounded-card bg-secondary">
+                      <Calculator className="w-7 h-7 text-foreground" />
                     </div>
                     <div>
                       <CardTitle className="text-2xl text-foreground">
@@ -857,7 +789,7 @@ const AiRoiCalculator = () => {
                       {/* Sector Selection */}
                       <div className="space-y-3">
                         <Label className="text-base font-medium text-foreground flex items-center gap-2">
-                          <Building2 className="w-4 h-4 text-primary" />
+                          <Building2 className="w-4 h-4 text-foreground" />
                           Industry Sector
                         </Label>
                         <Select value={sector} onValueChange={setSector}>
@@ -880,7 +812,7 @@ const AiRoiCalculator = () => {
                       {/* Revenue Selection */}
                       <div className="space-y-3">
                         <Label className="text-base font-medium text-foreground flex items-center gap-2">
-                          <DollarSign className="w-4 h-4 text-primary" />
+                          <DollarSign className="w-4 h-4 text-foreground" />
                           Annual Revenue
                         </Label>
                         <Select value={revenueId} onValueChange={setRevenueId}>
@@ -900,7 +832,7 @@ const AiRoiCalculator = () => {
                       {/* Headcount Selection */}
                       <div className="space-y-3">
                         <Label className="text-base font-medium text-foreground flex items-center gap-2">
-                          <Users className="w-4 h-4 text-primary" />
+                          <Users className="w-4 h-4 text-foreground" />
                           Employee Count
                         </Label>
                         <Select
@@ -926,20 +858,14 @@ const AiRoiCalculator = () => {
                         disabled={
                           isCalculating || !sector || !revenueId || !headcountId
                         }
-                        className="w-full h-14 text-lg font-semibold bg-primary hover:bg-primary/90"
+                        className="w-full"
                       >
                         {isCalculating ? (
                           <span className="flex items-center gap-2">
-                            <motion.div
-                              animate={{ rotate: 360 }}
-                              transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                ease: "linear",
-                              }}
+                            <div
                             >
                               <Sparkles className="w-5 h-5" />
-                            </motion.div>
+                            </div>
                             Calculating...
                           </span>
                         ) : (
@@ -952,16 +878,14 @@ const AiRoiCalculator = () => {
 
                       {/* Sector Insight */}
                       {selectedSector && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="p-4 rounded-xl bg-primary/5 border border-primary/10"
+                        <div
+                          className="p-4 rounded-card bg-secondary border border-border"
                         >
                           <div className="flex items-start gap-3">
                             <div
-                              className={`p-2 rounded-lg bg-gradient-to-br ${selectedSector.color}`}
+                              className={`p-2 rounded-control bg-secondary ${selectedSector.color}`}
                             >
-                              <selectedSector.icon className="w-4 h-4 text-white" />
+                              <selectedSector.icon className="w-4 h-4 text-foreground" />
                             </div>
                             <div>
                               <p className="text-sm font-medium text-foreground">
@@ -972,23 +896,20 @@ const AiRoiCalculator = () => {
                               </p>
                             </div>
                           </div>
-                        </motion.div>
+                        </div>
                       )}
                     </div>
 
                     {/* Results Column */}
                     <div className="lg:col-span-2">
-                      <AnimatePresence mode="wait">
+                      <>
                         {results ? (
-                          <motion.div
+                          <div
                             key="results"
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
                             className="space-y-6"
                           >
                             {/* Honest caveat banner */}
-                            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                            <div className="rounded-card border border-border bg-secondary px-4 py-3 text-xs leading-relaxed text-muted-foreground">
                               <span className="font-semibold text-foreground">Illustrative estimate, not a guarantee.</span>{" "}
                               These figures assume a well-scoped, well-adopted deployment and are
                               modelled on published AI/automation ROI research (Deloitte, Forrester
@@ -1006,7 +927,7 @@ const AiRoiCalculator = () => {
                                   label: "Est. Annual Savings",
                                   value: `${formatCurrency(results.savingsLow)} – ${formatCurrency(results.savingsHigh)}`,
                                   icon: DollarSign,
-                                  color: "text-emerald-500",
+                                  color: "text-teal",
                                 },
                                 {
                                   label: "3-Year ROI (est.)",
@@ -1018,39 +939,36 @@ const AiRoiCalculator = () => {
                                   label: "Payback Period",
                                   value: `${Math.round(results.paybackMonths)} mo`,
                                   icon: Clock,
-                                  color: "text-amber-500",
+                                  color: "text-foreground",
                                 },
                                 {
                                   label: "3-Year Net Value",
                                   value: formatCurrency(results.threeYearValue),
                                   icon: Target,
-                                  color: "text-violet-500",
+                                  color: "text-teal",
                                 },
                               ].map((metric, i) => (
-                                <motion.div
+                                <div
                                   key={i}
-                                  initial={{ opacity: 0, y: 20 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  transition={{ delay: i * 0.1 }}
-                                  className="p-4 rounded-xl bg-muted/50 border border-border/50"
+                                  className="p-4 rounded-card bg-secondary border border-border"
                                 >
                                   <metric.icon
                                     className={`w-5 h-5 ${metric.color} mb-2`}
                                   />
-                                  <div className="text-2xl font-bold text-foreground">
+                                  <div className="text-2xl font-semibold text-foreground">
                                     {metric.value}
                                   </div>
                                   <div className="text-sm text-muted-foreground">
                                     {metric.label}
                                   </div>
-                                </motion.div>
+                                </div>
                               ))}
                             </div>
 
                             {/* Charts Row */}
                             <div className="grid md:grid-cols-2 gap-6">
                               {/* Savings Breakdown Pie */}
-                              <div className="p-4 rounded-xl bg-muted/30 border border-border/50">
+                              <div className="p-4 rounded-card bg-secondary border border-border">
                                 <h3 className="text-sm font-medium text-foreground mb-4">
                                   Savings Breakdown
                                 </h3>
@@ -1096,7 +1014,7 @@ const AiRoiCalculator = () => {
                               </div>
 
                               {/* Cumulative Value Projection */}
-                              <div className="p-4 rounded-xl bg-muted/30 border border-border/50">
+                              <div className="p-4 rounded-card bg-secondary border border-border">
                                 <h3 className="text-sm font-medium text-foreground mb-4">
                                   5-Year Value Projection
                                 </h3>
@@ -1167,24 +1085,24 @@ const AiRoiCalculator = () => {
 
                             {/* Additional Metrics */}
                             <div className="grid grid-cols-3 gap-4">
-                              <div className="p-4 rounded-xl bg-muted/30 border border-border/50 text-center">
-                                <div className="text-xl font-bold text-foreground">
+                              <div className="p-4 rounded-card bg-secondary border border-border text-center">
+                                <div className="text-xl font-semibold text-foreground">
                                   {formatNumber(results.hoursSavedPerYear)}
                                 </div>
                                 <div className="text-xs text-muted-foreground">
                                   Hours Saved/Year
                                 </div>
                               </div>
-                              <div className="p-4 rounded-xl bg-muted/30 border border-border/50 text-center">
-                                <div className="text-xl font-bold text-foreground">
+                              <div className="p-4 rounded-card bg-secondary border border-border text-center">
+                                <div className="text-xl font-semibold text-foreground">
                                   {formatNumber(results.fteEquivalents)}
                                 </div>
                                 <div className="text-xs text-muted-foreground">
                                   FTE-equivalents freed
                                 </div>
                               </div>
-                              <div className="p-4 rounded-xl bg-muted/30 border border-border/50 text-center">
-                                <div className="text-xl font-bold text-foreground">
+                              <div className="p-4 rounded-card bg-secondary border border-border text-center">
+                                <div className="text-xl font-semibold text-foreground">
                                   {formatCurrency(results.estimatedInvestment)}
                                 </div>
                                 <div className="text-xs text-muted-foreground">
@@ -1194,10 +1112,10 @@ const AiRoiCalculator = () => {
                             </div>
 
                             {/* Sector Insight Box */}
-                            <div className="p-5 rounded-xl bg-primary/5 border border-primary/20">
+                            <div className="p-5 rounded-card bg-secondary border border-border">
                               <div className="flex items-start gap-4">
-                                <div className="p-2 rounded-lg bg-primary/10">
-                                  <Zap className="w-5 h-5 text-primary" />
+                                <div className="p-2 rounded-control bg-secondary">
+                                  <Zap className="w-5 h-5 text-foreground" />
                                 </div>
                                 <div>
                                   <p className="font-medium text-foreground">
@@ -1215,7 +1133,7 @@ const AiRoiCalculator = () => {
                               <Button
                                 onClick={() => setShowEmailModal(true)}
                                 disabled={emailSubmitted}
-                                className="flex-1 h-12 bg-primary hover:bg-primary/90"
+                                className="flex-1"
                               >
                                 {emailSubmitted ? (
                                   <span className="flex items-center gap-2">
@@ -1237,22 +1155,19 @@ const AiRoiCalculator = () => {
                                   setRevenueId("");
                                   setHeadcountId("");
                                 }}
-                                className="h-12"
+                               
                               >
                                 <ArrowRight className="w-4 h-4 mr-2" />
                                 Start Over
                               </Button>
                             </div>
-                          </motion.div>
+                          </div>
                         ) : (
-                          <motion.div
+                          <div
                             key="placeholder"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
                             className="flex flex-col items-center justify-center h-full min-h-[400px] text-center"
                           >
-                            <div className="p-4 rounded-2xl bg-muted/30 mb-6">
+                            <div className="p-4 rounded-card bg-secondary mb-6">
                               <BarChart3 className="w-12 h-12 text-muted-foreground" />
                             </div>
                             <h3 className="text-xl font-semibold text-foreground mb-2">
@@ -1263,9 +1178,9 @@ const AiRoiCalculator = () => {
                               to see personalized AI automation projections
                               backed by enterprise research.
                             </p>
-                          </motion.div>
+                          </div>
                         )}
-                      </AnimatePresence>
+                      </>
                     </div>
                   </div>
                 </CardContent>
@@ -1292,7 +1207,7 @@ const AiRoiCalculator = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -1301,7 +1216,7 @@ const AiRoiCalculator = () => {
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Mail className="w-5 h-5 text-primary" />
+                <Mail className="w-5 h-5 text-foreground" />
                 Get Your Executive Summary
               </DialogTitle>
               <DialogDescription>
@@ -1427,24 +1342,18 @@ const AiRoiCalculator = () => {
                   type="button"
                   variant="outline"
                   className="w-full"
-                  onClick={() => window.open(BOOK_SCOPING_CALL_URL, "_blank")}
+                  onClick={() => window.open(BOOK_PATH, "_blank")}
                 >
-                  Book a scoping call
+                  Book a meeting
                 </Button>
               </div>
               <Button type="submit" disabled={isSubmitting} className="w-full">
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 1,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
+                    <div
                     >
                       <Sparkles className="w-4 h-4" />
-                    </motion.div>
+                    </div>
                     {pdfGenerating ? "Generating Report..." : "Submitting..."}
                   </span>
                 ) : (
